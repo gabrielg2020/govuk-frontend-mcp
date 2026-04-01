@@ -1,5 +1,4 @@
-import { z } from 'zod';
-import { withErrorHandling, getComponentData, createSuccessResponse } from '../utils/tool-helpers.js';
+import { getComponentData } from '../utils/tool-helpers.js';
 
 const BLOCK_ANNOTATIONS: Record<string, string> = {
   head: 'Add custom <meta> tags, additional CSS, or other <head> content here',
@@ -48,48 +47,48 @@ function annotateTemplate(template: string): string {
   return annotated;
 }
 
-export const getPageTemplateTool = {
-  name: 'get_page_template',
-  description: [
-    'Get the GOV.UK Frontend base Nunjucks page template with all available blocks',
-    'and template variables annotated. Always use this before building a new page',
-    'or setting up a new view. Use this to understand how to structure a full GOV.UK',
-    'page including header, footer, and service navigation.',
-  ].join(' '),
-  inputSchema: z.object({}),
-  handler: withErrorHandling(async () => {
-    const data = getComponentData();
+export function handlePageTemplate() {
+  const data = getComponentData();
 
-    if (!data.pageTemplate) {
-      throw new Error('Page template not found in component data');
-    }
+  if (!data.pageTemplate) {
+    throw new Error('Page template not found in component data');
+  }
 
-    const annotated = annotateTemplate(data.pageTemplate);
+  const annotated = annotateTemplate(data.pageTemplate);
 
-    return createSuccessResponse([
-      `## GOV.UK Frontend Page Template (v${data.version})`,
-      '',
-      '### How to use',
-      '```nunjucks',
-      '{% extends "govuk/template.njk" %}',
-      '',
-      '{# Set template variables #}',
-      '{% set serviceName = "My Service" %}',
-      '{% set serviceUrl = "/" %}',
-      '',
-      '{# Add your page content #}',
-      '{% block content %}',
-      '  <h1 class="govuk-heading-l">Page heading</h1>',
-      '{% endblock %}',
-      '```',
-      '',
-      '### Available blocks and variables',
-      TEMPLATE_VARIABLES,
-      '',
-      '### Full template with annotations',
-      '```nunjucks',
-      annotated,
-      '```',
-    ].join('\n'));
-  }),
-};
+  const content = [
+    `## GOV.UK Frontend Page Template (v${data.version})`,
+    '',
+    '### How to use',
+    '```nunjucks',
+    '{% extends "govuk/template.njk" %}',
+    '',
+    '{# Set template variables #}',
+    '{% set serviceName = "My Service" %}',
+    '{% set serviceUrl = "/" %}',
+    '',
+    '{# Add your page content #}',
+    '{% block content %}',
+    '  <h1 class="govuk-heading-l">Page heading</h1>',
+    '{% endblock %}',
+    '```',
+    '',
+    '### Available blocks and variables',
+    TEMPLATE_VARIABLES,
+    '',
+    '### Full template with annotations',
+    '```nunjucks',
+    annotated,
+    '```',
+  ].join('\n');
+
+  return {
+    contents: [
+      {
+        uri: 'govuk://page-template',
+        mimeType: 'text/plain',
+        text: content
+      }
+    ]
+  };
+}

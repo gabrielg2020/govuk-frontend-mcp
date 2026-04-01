@@ -1,14 +1,14 @@
 # govuk-frontend-mcp
 
-MCP server exposing GOV.UK Frontend components and page templates.
+MCP server exposing GOV.UK Frontend components and page templates as resources.
 
 ## Structure
 
 ```
 src/
-├── index.ts              # Server - registers tools
-├── tools/                # Tool implementations
-├── utils/tool-helpers.ts # Shared error handling
+├── index.ts              # Server - registers resources
+├── resources/            # Resource handlers
+├── utils/tool-helpers.ts # Shared utilities
 └── data/components.json  # Generated data (don't edit)
 
 scripts/build-data.ts     # Extracts data from govuk-frontend package
@@ -22,40 +22,60 @@ npm run build         # build:data + compile TypeScript
 npm run dev           # Run in development
 ```
 
-## Adding a New Tool
+## Available Resources
 
-**1. Create `src/tools/my-tool.ts`:**
+- `govuk://components` - List all available components
+- `govuk://component/{name}` - Get specific component details
+- `govuk://page-template` - Get the base page template
+
+## Adding a New Resource
+
+**1. Create `src/resources/my-resource.ts`:**
 
 ```typescript
-import { z } from "zod"
-import { withErrorHandling, getComponentData, createErrorResponse, createSuccessResponse } from '../utils/tool-helpers.js';
+import { getComponentData } from '../utils/tool-helpers.js';
 
-export const myTool = {
-  name: 'my_tool',
-  description: 'What this tool does',
-  inputSchema: z.object({
-    param: z.string().describe('Parameter description'),
-  }),
-  handler: withErrorHandling(async ({ param }) => {
-    if (!param) {
-      return createErrorResponse('Param is required');
-    }
-
-    const data = getComponentData();
-    
-    // Your logic here
-    
-    return createSuccessResponse('Result text');
-  })
-};
+export function handleMyResource(param?: string) {
+  const data = getComponentData();
+  
+  // Your logic here
+  
+  return {
+    contents: [
+      {
+        uri: 'govuk://my-resource',
+        mimeType: 'text/plain',
+        text: 'Result text'
+      }
+    ]
+  };
+}
 ```
 
 **2. Register in `src/index.ts`:**
 
 ```typescript
-import { myTool } from './tools/my-tool.js';
+import { handleMyResource } from './resources/my-resource.js';
 
-const tools = [listComponentsTool, getComponentTool, getPageTemplateTool, myTool];
+// Add to resource registration
+server.registerResource(
+  'govuk://my-resource',
+  {
+    description: 'What this resource provides',
+    mimeType: 'text/plain'
+  }
+);
+
+// Add to read handler
+server.onReadResource(async (request) => {
+  // ... existing cases
+  
+  if (request.uri === 'govuk://my-resource') {
+    return handleMyResource();
+  }
+  
+  throw new Error(`Unknown resource: ${request.uri}`);
+});
 ```
 
 **3. Build:**
@@ -63,33 +83,13 @@ const tools = [listComponentsTool, getComponentTool, getPageTemplateTool, myTool
 npm run build
 ```
 
-## Tool Utilities (`src/utils/tool-helpers.ts`)
+## Utilities (`src/utils/tool-helpers.ts`)
 
-- **`withErrorHandling(handler)`** - Wraps handler with automatic error handling and data validation
-- **`createSuccessResponse(text)`** - Returns `{ content: [{ type: 'text', text }] }`
-- **`createErrorResponse(message)`** - Returns error response with `isError: true`
 - **`getComponentData()`** - Returns `{ version, components, pageTemplate }`
-
-## Error Handling Pattern
-
-```typescript
-handler: withErrorHandling(async (input) => {
-  // Expected failures - return error response
-  if (!input.valid) {
-    return createErrorResponse('Validation failed');
-  }
-  
-  // Unexpected failures - throw (caught by withErrorHandling)
-  if (!data.critical) {
-    throw new Error('Critical data missing');
-  }
-  
-  return createSuccessResponse(result);
-})
-```
 
 ## Notes
 
 - All imports must use `.js` extensions (ESM requirement)
 - Component lookup needs type assertion: `data.components[name as keyof typeof data.components]`
 - `components.json` is generated - run `npm run build:data` to regenerate
+- Errors thrown in handlers will be returned to the client automatically
