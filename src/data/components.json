@@ -1,0 +1,4087 @@
+{
+  "version": "6.1.0",
+  "components": {
+    "accordion": {
+      "name": "accordion",
+      "macroName": "govukAccordion",
+      "importPath": "govuk/components/accordion/macro.njk",
+      "options": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "Must be unique across the domain of your service if `rememberExpanded` is `true` (as the expanded state of individual instances of the component persists across page loads using [session storage](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage)). Used as an `id` in the HTML for the accordion as a whole, and also as a prefix for the `id`s of the section contents and the buttons that open them, so that those `id`s can be the target of `aria-control` attributes."
+        },
+        {
+          "name": "headingLevel",
+          "type": "integer",
+          "required": false,
+          "description": "Heading level, from `1` to `6`. Default is `2`."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the accordion."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the accordion."
+        },
+        {
+          "name": "rememberExpanded",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the expanded/collapsed state of the accordion should be saved when a user leaves the page and restored when they return. Default is `true`."
+        },
+        {
+          "name": "hideAllSectionsText",
+          "type": "string",
+          "required": false,
+          "description": "The text content of the 'Hide all sections' button at the top of the accordion when all sections are expanded."
+        },
+        {
+          "name": "hideSectionText",
+          "type": "string",
+          "required": false,
+          "description": "The text content of the 'Hide' button within each section of the accordion, which is visible when the section is expanded."
+        },
+        {
+          "name": "hideSectionAriaLabelText",
+          "type": "string",
+          "required": false,
+          "description": "Text made available to assistive technologies, like screen-readers, as the final part of the toggle's accessible name when the section is expanded. Defaults to `\"Hide this section\"`."
+        },
+        {
+          "name": "showAllSectionsText",
+          "type": "string",
+          "required": false,
+          "description": "The text content of the 'Show all sections' button at the top of the accordion when at least one section is collapsed."
+        },
+        {
+          "name": "showSectionText",
+          "type": "string",
+          "required": false,
+          "description": "The text content of the 'Show' button within each section of the accordion, which is visible when the section is collapsed."
+        },
+        {
+          "name": "showSectionAriaLabelText",
+          "type": "string",
+          "required": false,
+          "description": "Text made available to assistive technologies, like screen-readers, as the final part of the toggle's accessible name when the section is collapsed. Defaults to `\"Show this section\"`."
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "description": "The sections within the accordion.",
+          "params": [
+            {
+              "name": "heading",
+              "type": "object",
+              "required": true,
+              "description": "The heading of each accordion section.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `html` is set, this is not required. The heading text of each section. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `text` is set, this is not required. The heading HTML content of each section. The header is inside the HTML `<button>` element, so you can only add [phrasing content](https://html.spec.whatwg.org/#phrasing-content) to it. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "summary",
+              "type": "object",
+              "required": false,
+              "description": "The summary line of each accordion section.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "description": "The summary line text content of each section. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": false,
+                  "description": "The summary line HTML content of each section. The summary line is inside the HTML `<button>` element, so you can only add [phrasing content](https://html.spec.whatwg.org/#phrasing-content) to it. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "content",
+              "type": "object",
+              "required": true,
+              "description": "The content of each accordion section.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `html` is set, this is not required. The text content of each section, which is hidden when the section is closed. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `text` is set, this is not required. The HTML content of each section, which is hidden when the section is closed. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "expanded",
+              "type": "boolean",
+              "required": false,
+              "description": "Sets whether the section should be expanded when the page loads for the first time. Defaults to `false`."
+            }
+          ]
+        }
+      ],
+      "example": "{% from \"govuk/components/accordion/macro.njk\" import govukAccordion %}\n\n{{ govukAccordion(}\n  id: id text,\n  items: [],\n  headingLevel: 1 {# optional #},\n  classes: classes text {# optional #}\n}) }}"
+    },
+    "back-link": {
+      "name": "back-link",
+      "macroName": "govukBackLink",
+      "importPath": "govuk/components/back-link/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "description": "Text to use within the back link component. If `html` is provided, the `text` option will be ignored. Defaults to `\"Back\"`."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": false,
+          "description": "HTML to use within the back link component. If `html` is provided, the `text` option will be ignored. Defaults to `\"Back\"`."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": true,
+          "description": "The value of the link's `href` attribute."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the anchor tag."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the anchor tag."
+        }
+      ],
+      "example": "{% from \"govuk/components/backlink/macro.njk\" import govukBackLink %}\n\n{{ govukBackLink(}\n  href: href text,\n  text: text text {# optional #},\n  html: html text {# optional #}\n}) }}"
+    },
+    "breadcrumbs": {
+      "name": "breadcrumbs",
+      "macroName": "govukBreadcrumbs",
+      "importPath": "govuk/components/breadcrumbs/macro.njk",
+      "options": [
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "description": "The items within breadcrumbs.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "If `html` is set, this is not required. Text to use within the breadcrumbs item. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "If `text` is set, this is not required. HTML to use within the breadcrumbs item. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": false,
+              "description": "Link for the breadcrumbs item. If not specified, breadcrumbs item is a normal list item."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the individual crumb."
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the breadcrumbs container."
+        },
+        {
+          "name": "collapseOnMobile",
+          "type": "boolean",
+          "required": false,
+          "description": "When true, the breadcrumbs will collapse to the first and last item only on tablet breakpoint and below."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the breadcrumbs container."
+        },
+        {
+          "name": "labelText",
+          "type": "string",
+          "required": false,
+          "description": "Plain text label identifying the landmark to screen readers. Defaults to \"Breadcrumb\"."
+        }
+      ],
+      "example": "{% from \"govuk/components/breadcrumbs/macro.njk\" import govukBreadcrumbs %}\n\n{{ govukBreadcrumbs(}\n  items: [],\n  classes: classes text {# optional #},\n  collapseOnMobile: true {# optional #}\n}) }}"
+    },
+    "button": {
+      "name": "button",
+      "macroName": "govukButton",
+      "importPath": "govuk/components/button/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text for the button. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML for the button. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Type of the button, determining its behaviour in forms – `\"button\"`, `\"submit\"` or `\"reset\"`. Defaults to `\"submit\"`. This has no effect if `href` is set."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Name of the button, sent when a form is submitted. This has no effect if `href` is set."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Value of the button, sent when a form is submitted. This has no effect if `href` is set."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the button should be disabled. `disabled` and `aria-disabled` attributes will be set automatically. This has no effect if `href` is set."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "The URL that the button should link to."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the button."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the button."
+        },
+        {
+          "name": "preventDoubleClick",
+          "type": "boolean",
+          "required": false,
+          "description": "Prevent accidental double clicks on submit buttons from submitting forms multiple times. This has no effect if `href` is set."
+        },
+        {
+          "name": "isStartButton",
+          "type": "boolean",
+          "required": false,
+          "description": "Use for the main call to action on your service's start page."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "The ID of the button."
+        }
+      ],
+      "example": "{% from \"govuk/components/button/macro.njk\" import govukButton %}\n\n{{ govukButton(}\n  text: text text,\n  html: html text,\n  type: type text {# optional #},\n  name: name text {# optional #}\n}) }}"
+    },
+    "character-count": {
+      "name": "character-count",
+      "macroName": "govukCharacterCount",
+      "importPath": "govuk/components/character-count/macro.njk",
+      "options": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "The ID of the textarea. Defaults to the value of `name`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The name of the textarea, which is submitted with the form data."
+        },
+        {
+          "name": "rows",
+          "type": "string",
+          "required": false,
+          "description": "Optional number of textarea rows (default is 5 rows)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Optional initial value of the textarea."
+        },
+        {
+          "name": "maxlength",
+          "type": "string",
+          "required": true,
+          "description": "If `maxwords` is set, this is not required. The maximum number of characters. If `maxwords` is provided, the `maxlength` option will be ignored."
+        },
+        {
+          "name": "maxwords",
+          "type": "string",
+          "required": true,
+          "description": "If `maxlength` is set, this is not required. The maximum number of words. If `maxwords` is provided, the `maxlength` option will be ignored."
+        },
+        {
+          "name": "threshold",
+          "type": "string",
+          "required": false,
+          "description": "The percentage value of the limit at which point the count message is displayed. If this attribute is set, the count message will be hidden by default."
+        },
+        {
+          "name": "label",
+          "type": "object",
+          "required": true,
+          "description": "The label used by the character count component.",
+          "isComponent": true
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to the character count component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the character count component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the character count component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before the textarea used by the character count component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before the textarea. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before the textarea. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after the textarea used by the character count component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after the textarea. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after the textarea. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the textarea."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the textarea."
+        },
+        {
+          "name": "spellcheck",
+          "type": "boolean",
+          "required": false,
+          "description": "Optional field to enable or disable the `spellcheck` attribute on the character count."
+        },
+        {
+          "name": "countMessage",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the count message used by the character count component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the count message."
+            }
+          ]
+        },
+        {
+          "name": "textareaDescriptionText",
+          "type": "string",
+          "required": false,
+          "description": "Message made available to assistive technologies to describe that the component accepts only a limited amount of content. It is visible on the page when JavaScript is unavailable. The component will replace the `%{count}` placeholder with the value of the `maxlength` or `maxwords` parameter."
+        },
+        {
+          "name": "charactersUnderLimitText",
+          "type": "object",
+          "required": false,
+          "description": "Message displayed when the number of characters is under the configured maximum, `maxlength`. This message is displayed visually and through assistive technologies. The component will replace the `%{count}` placeholder with the number of remaining characters. [Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules)."
+        },
+        {
+          "name": "charactersAtLimitText",
+          "type": "string",
+          "required": false,
+          "description": "Message displayed when the number of characters reaches the configured maximum, `maxlength`. This message is displayed visually and through assistive technologies."
+        },
+        {
+          "name": "charactersOverLimitText",
+          "type": "object",
+          "required": false,
+          "description": "Message displayed when the number of characters is over the configured maximum, `maxlength`. This message is displayed visually and through assistive technologies. The component will replace the `%{count}` placeholder with the number of characters above the maximum.[Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules)."
+        },
+        {
+          "name": "wordsUnderLimitText",
+          "type": "object",
+          "required": false,
+          "description": "Message displayed when the number of words is under the configured maximum, `maxwords`. This message is displayed visually and through assistive technologies. The component will replace the `%{count}` placeholder with the number of remaining words. [Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules)."
+        },
+        {
+          "name": "wordsAtLimitText",
+          "type": "string",
+          "required": false,
+          "description": "Message displayed when the number of words reaches the configured maximum, `maxwords`. This message is displayed visually and through assistive technologies."
+        },
+        {
+          "name": "wordsOverLimitText",
+          "type": "object",
+          "required": false,
+          "description": "Message displayed when the number of words is over the configured maximum, `maxwords`. This message is displayed visually and through assistive technologies. The component will replace the `%{count}` placeholder with the number of characters above the maximum. [Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules)."
+        }
+      ],
+      "example": "{% from \"govuk/components/charactercount/macro.njk\" import govukCharacterCount %}\n\n{{ govukCharacterCount(}\n  name: name text,\n  maxlength: maxlength text,\n  maxwords: maxwords text,\n  label: {},\n  id: id text {# optional #},\n  rows: rows text {# optional #}\n}) }}"
+    },
+    "checkboxes": {
+      "name": "checkboxes",
+      "macroName": "govukCheckboxes",
+      "importPath": "govuk/components/checkboxes/macro.njk",
+      "options": [
+        {
+          "name": "describedBy",
+          "type": "string",
+          "required": false,
+          "description": "One or more element IDs to add to the input `aria-describedby` attribute without a fieldset, used to provide additional descriptive information for screenreader users."
+        },
+        {
+          "name": "fieldset",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a fieldset to the checkboxes component.",
+          "isComponent": true
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to the checkboxes component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the checkboxes component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the checkboxes component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInputs",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before all checkbox items within the checkboxes component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before all checkbox items. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before all checkbox items. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInputs",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after all checkbox items within the checkboxes component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after all checkbox items. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after all checkbox items. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "idPrefix",
+          "type": "string",
+          "required": false,
+          "description": "Optional prefix. This is used to prefix the `id` attribute for each checkbox item input, hint and error message, separated by `-`. Defaults to the `name` option value."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Name attribute for all checkbox items."
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "description": "The checkbox items within the checkboxes component.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "If `html` is set, this is not required. Text to use within each checkbox item label. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "If `text` is set, this is not required. HTML to use within each checkbox item label. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Specific ID attribute for the checkbox item. If omitted, then component global `idPrefix` option will be applied."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": false,
+              "description": "Specific name for the checkbox item. If omitted, then component global `name` string will be applied."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": "Value for the checkbox input."
+            },
+            {
+              "name": "label",
+              "type": "object",
+              "required": false,
+              "description": "Subset of options for the label used by each checkbox item within the checkboxes component.",
+              "isComponent": true,
+              "params": [
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the label tag."
+                },
+                {
+                  "name": "attributes",
+                  "type": "object",
+                  "required": false,
+                  "description": "HTML attributes (for example data attributes) to add to the label tag."
+                }
+              ]
+            },
+            {
+              "name": "hint",
+              "type": "object",
+              "required": false,
+              "description": "Can be used to add a hint to each checkbox item within the checkboxes component.",
+              "isComponent": true
+            },
+            {
+              "name": "divider",
+              "type": "string",
+              "required": false,
+              "description": "Divider text to separate checkbox items, for example the text `\"or\"`."
+            },
+            {
+              "name": "checked",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether the checkbox should be checked when the page loads. Takes precedence over the top-level `values` option."
+            },
+            {
+              "name": "conditional",
+              "type": "object",
+              "required": false,
+              "description": "Provide additional content to reveal when the checkbox is checked.",
+              "params": [
+                {
+                  "name": "html",
+                  "type": "string",
+                  "description": "The HTML to reveal when the checkbox is checked.",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "behaviour",
+              "type": "string",
+              "required": false,
+              "description": "If set to `\"exclusive\"`, implements a 'None of these' type behaviour via JavaScript when checkboxes are clicked."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "If `true`, checkbox will be disabled."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the checkbox input tag."
+            }
+          ]
+        },
+        {
+          "name": "values",
+          "type": "array",
+          "required": false,
+          "description": "Array of values for checkboxes which should be checked when the page loads. Use this as an alternative to setting the `checked` option on each individual item."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the checkboxes container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the checkboxes container."
+        }
+      ],
+      "example": "{% from \"govuk/components/checkboxes/macro.njk\" import govukCheckboxes %}\n\n{{ govukCheckboxes(}\n  name: name text,\n  items: [],\n  describedBy: describedBy text {# optional #},\n  fieldset: {} {# optional #}\n}) }}"
+    },
+    "cookie-banner": {
+      "name": "cookie-banner",
+      "macroName": "govukCookieBanner",
+      "importPath": "govuk/components/cookie-banner/macro.njk",
+      "options": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "The text for the `aria-label` which labels the cookie banner region. This region applies to all messages that the cookie banner includes. For example, the cookie message and the confirmation message. Defaults to `\"Cookie banner\"`."
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "required": false,
+          "description": "Defaults to `false`. If you set this option to `true`, the whole cookie banner is hidden, including all messages within the banner. You can use `hidden` for client-side implementations where the cookie banner HTML is present, but hidden until the cookie banner is shown using JavaScript."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "The additional classes that you want to add to the cookie banner."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "The additional attributes that you want to add to the cookie banner. For example, data attributes."
+        },
+        {
+          "name": "messages",
+          "type": "array",
+          "required": true,
+          "description": "The different messages you can pass into the cookie banner. For example, the cookie message and the confirmation message.",
+          "params": [
+            {
+              "name": "headingText",
+              "type": "string",
+              "required": false,
+              "description": "The heading text that displays in the message. You can use any string with this option. If you set `headingHtml`, `headingText` is ignored."
+            },
+            {
+              "name": "headingHtml",
+              "type": "string",
+              "required": false,
+              "description": "The heading HTML to use within the message. You can use any string with this option. If you set `headingHtml`, `headingText` is ignored. If you are not passing HTML, use `headingText`."
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "The text for the main content within the message. You can use any string with this option. If you set `html`, `text` is not required and is ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "The HTML for the main content within the message. You can use any string with this option. If you set `html`, `text` is not required and is ignored. If you are not passing HTML, use `text`."
+            },
+            {
+              "name": "actions",
+              "type": "array",
+              "required": false,
+              "description": "The buttons and links that you want to display in the message. `actions` defaults to `\"button\"` unless you set `href`, which renders the action as a link.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "The button or link text."
+                },
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": false,
+                  "description": "The type of button – `\"button\"` or `\"submit\"`. If `href` is provided, set `type` to `\"button\"` render a link styled as a button."
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": false,
+                  "description": "The `href` for a link. Set `type` to `\"button\"` and set `href` to render a link styled as a button."
+                },
+                {
+                  "name": "name",
+                  "type": "string",
+                  "required": false,
+                  "description": "The name attribute for the button. Does not apply if you set `href`, which makes a link."
+                },
+                {
+                  "name": "value",
+                  "type": "string",
+                  "required": false,
+                  "description": "The value attribute for the button. Does not apply if you set `href`, which makes a link."
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "The additional classes that you want to add to the button or link."
+                },
+                {
+                  "name": "attributes",
+                  "type": "object",
+                  "required": false,
+                  "description": "The additional attributes that you want to add to the button or link. For example, data attributes."
+                }
+              ]
+            },
+            {
+              "name": "hidden",
+              "type": "boolean",
+              "required": false,
+              "description": "Defaults to `false`. If you set it to `true`, the message is hidden. You can use `hidden` for client-side implementations where the confirmation message HTML is present, but hidden on the page."
+            },
+            {
+              "name": "role",
+              "type": "string",
+              "required": false,
+              "description": "Set `role` to `\"alert\"` on confirmation messages to allow assistive tech to automatically read the message. You will also need to move focus to the confirmation message using JavaScript you have written yourself."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "The additional classes that you want to add to the message."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "The additional attributes that you want to add to the message. For example, data attributes."
+            }
+          ]
+        }
+      ],
+      "example": "{% from \"govuk/components/cookiebanner/macro.njk\" import govukCookieBanner %}\n\n{{ govukCookieBanner(}\n  messages: [],\n  ariaLabel: ariaLabel text {# optional #},\n  hidden: true {# optional #}\n}) }}"
+    },
+    "date-input": {
+      "name": "date-input",
+      "macroName": "govukDateInput",
+      "importPath": "govuk/components/date-input/macro.njk",
+      "options": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true,
+          "description": "This is used for the main component and to compose the ID attribute for each item."
+        },
+        {
+          "name": "namePrefix",
+          "type": "string",
+          "required": false,
+          "description": "Optional prefix. This is used to prefix each item `name`, separated by `-`."
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": false,
+          "description": "The inputs within the date input component.",
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Item-specific ID. If provided, it will be used instead of the generated ID."
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true,
+              "description": "Item-specific name attribute."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": false,
+              "description": "Item-specific label text. If provided, this will be used instead of `name` for item label text."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": false,
+              "description": "If provided, it will be used as the initial value of the input."
+            },
+            {
+              "name": "autocomplete",
+              "type": "string",
+              "required": false,
+              "description": "Attribute to meet [WCAG success criterion 1.3.5: Identify input purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html), for instance `\"bday-day\"`. See the [Autofill section in the HTML standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) section in the HTML standard for full list of attributes that can be used."
+            },
+            {
+              "name": "pattern",
+              "type": "string",
+              "required": false,
+              "description": "Attribute to [provide a regular expression pattern](https://html.spec.whatwg.org/multipage/input.html#the-pattern-attribute), used to match allowed character combinations for the input value."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to date input item."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the date input tag."
+            }
+          ]
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to a date input component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the date input component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the date input component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInputs",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before the inputs used by the date input component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before the inputs. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before the inputs. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInputs",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after the inputs used by the date input component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after the inputs. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after the inputs. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "fieldset",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a fieldset to the date input component.",
+          "isComponent": true
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the date-input container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the date-input container."
+        }
+      ],
+      "example": "{% from \"govuk/components/dateinput/macro.njk\" import govukDateInput %}\n\n{{ govukDateInput(}\n  id: id text,\n  namePrefix: namePrefix text {# optional #},\n  items: [] {# optional #}\n}) }}"
+    },
+    "details": {
+      "name": "details",
+      "macroName": "govukDetails",
+      "importPath": "govuk/components/details/macro.njk",
+      "options": [
+        {
+          "name": "summaryText",
+          "type": "string",
+          "required": true,
+          "description": "If `summmaryHtml` is set, this is not required. Text to use within the summary element (the visible part of the details element). If `summaryHtml` is provided, the `summaryText` option will be ignored."
+        },
+        {
+          "name": "summaryHtml",
+          "type": "string",
+          "required": true,
+          "description": "If `summmaryText` is set, this is not required. HTML to use within the summary element (the visible part of the details element). If `summaryHtml` is provided, the `summaryText` option will be ignored."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the disclosed part of the details element. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the disclosed part of the details element. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "caller",
+          "type": "nunjucks-block",
+          "required": false,
+          "description": "Not strictly a parameter but [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block enables you to call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you will need to wrap the entire details component in a `call` block."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "ID to add to the details element."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": false,
+          "description": "If `true`, details element will be expanded."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the `<details>` element."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the `<details>` element."
+        }
+      ],
+      "example": "{% from \"govuk/components/details/macro.njk\" import govukDetails %}\n\n{{ govukDetails(}\n  summaryText: summaryText text,\n  summaryHtml: summaryHtml text,\n  text: text text,\n  html: html text,\n  caller: caller text {# optional #},\n  id: id text {# optional #}\n}) }}"
+    },
+    "error-message": {
+      "name": "error-message",
+      "macroName": "govukErrorMessage",
+      "importPath": "govuk/components/error-message/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the error message. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the error message. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "ID attribute to add to the error message `<p>` tag."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the error message `<p>` tag."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the error message `<p>` tag."
+        },
+        {
+          "name": "visuallyHiddenText",
+          "type": "string",
+          "required": false,
+          "description": "A visually hidden prefix used before the error message. Defaults to `\"Error\"`."
+        }
+      ],
+      "example": "{% from \"govuk/components/errormessage/macro.njk\" import govukErrorMessage %}\n\n{{ govukErrorMessage(}\n  text: text text,\n  html: html text,\n  id: id text {# optional #},\n  classes: classes text {# optional #}\n}) }}"
+    },
+    "error-summary": {
+      "name": "error-summary",
+      "macroName": "govukErrorSummary",
+      "importPath": "govuk/components/error-summary/macro.njk",
+      "options": [
+        {
+          "name": "titleText",
+          "type": "string",
+          "required": true,
+          "description": "If `titleHtml` is set, this is not required. Text to use for the heading of the error summary block. If `titleHtml` is provided, `titleText` will be ignored."
+        },
+        {
+          "name": "titleHtml",
+          "type": "string",
+          "required": true,
+          "description": "If `titleText` is set, this is not required. HTML to use for the heading of the error summary block. If `titleHtml` is provided, `titleText` will be ignored."
+        },
+        {
+          "name": "descriptionText",
+          "type": "string",
+          "required": false,
+          "description": "Text to use for the description of the errors. If you set `descriptionHtml`, the component will ignore `descriptionText`."
+        },
+        {
+          "name": "descriptionHtml",
+          "type": "string",
+          "required": false,
+          "description": "HTML to use for the description of the errors. If you set this option, the component will ignore `descriptionText`."
+        },
+        {
+          "name": "caller",
+          "type": "nunjucks-block",
+          "required": false,
+          "description": "Not strictly a parameter but [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block enables you to call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you will need to wrap the entire error summary component in a `call` block."
+        },
+        {
+          "name": "errorList",
+          "type": "array",
+          "required": false,
+          "description": "A list of errors to include in the error summary.",
+          "params": [
+            {
+              "name": "href",
+              "type": "string",
+              "required": false,
+              "description": "Href attribute for the error link item. If provided item will be an anchor."
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "If `html` is set, this is not required. Text for the error link item. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "If `text` is set, this is not required. HTML for the error link item. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the error link anchor."
+            }
+          ]
+        },
+        {
+          "name": "disableAutoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "Prevent moving focus to the error summary when the page loads."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the error-summary container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the error-summary container."
+        }
+      ],
+      "example": "{% from \"govuk/components/errorsummary/macro.njk\" import govukErrorSummary %}\n\n{{ govukErrorSummary(}\n  titleText: titleText text,\n  titleHtml: titleHtml text,\n  descriptionText: descriptionText text {# optional #},\n  descriptionHtml: descriptionHtml text {# optional #}\n}) }}"
+    },
+    "exit-this-page": {
+      "name": "exit-this-page",
+      "macroName": "govukExitThisPage",
+      "importPath": "govuk/components/exit-this-page/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "description": "Text for the link. If `html` is provided, the `text` option will be ignored. Defaults to `\"Emergency Exit this page\"` with 'Emergency' visually hidden."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": false,
+          "description": "HTML for the link. If `html` is provided, the `text` option will be ignored. Defaults to `\"Emergency Exit this page\"` with 'Emergency' visually hidden."
+        },
+        {
+          "name": "redirectUrl",
+          "type": "string",
+          "required": false,
+          "description": "URL to redirect the current tab to. Defaults to `\"https://www.bbc.co.uk/weather\"`."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "ID attribute to add to the exit this page container."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the exit this page container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the exit this page container."
+        },
+        {
+          "name": "activatedText",
+          "type": "string",
+          "required": false,
+          "description": "Text announced by screen readers when Exit this Page has been activated via the keyboard shortcut. Defaults to `\"Loading.\"`."
+        },
+        {
+          "name": "timedOutText",
+          "type": "string",
+          "required": false,
+          "description": "Text announced by screen readers when the keyboard shortcut has timed out without successful activation. Defaults to `\"Exit this page expired.\"`."
+        },
+        {
+          "name": "pressTwoMoreTimesText",
+          "type": "string",
+          "required": false,
+          "description": "Text announced by screen readers when the user must press <kbd>Shift</kbd> two more times to activate the button. Defaults to `\"Shift, press 2 more times to exit.\"`."
+        },
+        {
+          "name": "pressOneMoreTimeText",
+          "type": "string",
+          "required": false,
+          "description": "Text announced by screen readers when the user must press <kbd>Shift</kbd> one more time to activate the button. Defaults to `\"Shift, press 1 more time to exit.\"`."
+        }
+      ],
+      "example": "{% from \"govuk/components/exitthispage/macro.njk\" import govukExitThisPage %}\n\n{{ govukExitThisPage(}\n  text: text text {# optional #},\n  html: html text {# optional #}\n}) }}"
+    },
+    "fieldset": {
+      "name": "fieldset",
+      "macroName": "govukFieldset",
+      "importPath": "govuk/components/fieldset/macro.njk",
+      "options": [
+        {
+          "name": "describedBy",
+          "type": "string",
+          "required": false,
+          "description": "One or more element IDs to add to the `aria-describedby` attribute, used to provide additional descriptive information for screenreader users."
+        },
+        {
+          "name": "legend",
+          "type": "object",
+          "required": false,
+          "description": "The legend for the fieldset component.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "If `html` is set, this is not required. Text to use within the legend. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "If `text` is set, this is not required. HTML to use within the legend. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the legend."
+            },
+            {
+              "name": "isPageHeading",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether the legend also acts as the heading for the page."
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the fieldset container."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "description": "Optional ARIA role attribute."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the fieldset container."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": false,
+          "description": "HTML to use/render within the fieldset element."
+        },
+        {
+          "name": "caller",
+          "type": "nunjucks-block",
+          "required": false,
+          "description": "Not strictly a parameter but [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block enables you to call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you will need to wrap the entire fieldset component in a `call` block."
+        }
+      ],
+      "example": "{% from \"govuk/components/fieldset/macro.njk\" import govukFieldset %}\n\n{{ govukFieldset(}\n  describedBy: describedBy text {# optional #},\n  legend: {} {# optional #}\n}) }}"
+    },
+    "file-upload": {
+      "name": "file-upload",
+      "macroName": "govukFileUpload",
+      "importPath": "govuk/components/file-upload/macro.njk",
+      "options": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The name of the input, which is submitted with the form data."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "The ID of the input. Defaults to the value of `name`."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "If `true`, file input will be disabled."
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "description": "If `true`, a user may select multiple files at the same time. The exact mechanism to do this differs depending on operating system."
+        },
+        {
+          "name": "describedBy",
+          "type": "string",
+          "required": false,
+          "description": "One or more element IDs to add to the `aria-describedby` attribute, used to provide additional descriptive information for screenreader users."
+        },
+        {
+          "name": "label",
+          "type": "object",
+          "required": true,
+          "description": "The label used by the file upload component.",
+          "isComponent": true
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to the file upload component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the file upload component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the file upload component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before the input used by the file upload component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before the input. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before the input. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after the input used by the file upload component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after the input. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after the input. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "javascript",
+          "type": "boolean",
+          "required": false,
+          "description": "Can be used to enable JavaScript enhancements for the component."
+        },
+        {
+          "name": "chooseFilesButtonText",
+          "type": "string",
+          "required": false,
+          "description": "The text of the button that opens the file picker. Default is `\"Choose file\"`. If `javascript` is not provided, this option will be ignored."
+        },
+        {
+          "name": "dropInstructionText",
+          "type": "string",
+          "required": false,
+          "description": "The text informing users they can drop files. Default is `\"or drop file\"`. If `javascript` is not provided, this option will be ignored."
+        },
+        {
+          "name": "multipleFilesChosenText",
+          "type": "object",
+          "required": false,
+          "description": "The text displayed when multiple files have been chosen by the user. The component will replace the `%{count}` placeholder with the number of files selected. [Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules). If `javascript` is not provided, this option will be ignored."
+        },
+        {
+          "name": "noFileChosenText",
+          "type": "string",
+          "required": false,
+          "description": "The text displayed when no file has been chosen by the user. Default is `\"No file chosen\"`. If `javascript` is not provided, this option will be ignored."
+        },
+        {
+          "name": "enteredDropZoneText",
+          "type": "string",
+          "required": false,
+          "description": "The text announced by assistive technology when user drags files and enters the drop zone. Default is `\"Entered drop zone\"`. If `javascript` is not provided, this option will be ignored."
+        },
+        {
+          "name": "leftDropZoneText",
+          "type": "string",
+          "required": false,
+          "description": "The text announced by assistive technology when user drags files and leaves the drop zone without dropping. Default is `\"Left drop zone\"`. If `javascript` is not provided, this option will be ignored."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the file upload component."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the file upload component."
+        }
+      ],
+      "example": "{% from \"govuk/components/fileupload/macro.njk\" import govukFileUpload %}\n\n{{ govukFileUpload(}\n  name: name text,\n  label: {},\n  id: id text {# optional #},\n  disabled: true {# optional #}\n}) }}"
+    },
+    "footer": {
+      "name": "footer",
+      "macroName": "govukFooter",
+      "importPath": "govuk/components/footer/macro.njk",
+      "options": [
+        {
+          "name": "meta",
+          "type": "object",
+          "required": false,
+          "description": "The meta section of the footer after any navigation, before the copyright and license information.",
+          "params": [
+            {
+              "name": "visuallyHiddenTitle",
+              "type": "string",
+              "required": false,
+              "description": "Title for a meta item section. Defaults to `\"Support links\"`."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": false,
+              "description": "HTML to add to the meta section of the footer, which will appear below any links specified using meta `items`."
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "description": "Text to add to the meta section of the footer, which will appear below any links specified using meta `items`. If meta `html` is specified, this option is ignored."
+            },
+            {
+              "name": "items",
+              "type": "array",
+              "required": false,
+              "description": "The meta `items` add content within a unordered list to the meta section of the footer component. These appear above any text or custom html in the meta section.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "List item text in the meta section of the footer."
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": true,
+                  "description": "List item link `href` attribute in the meta section of the footer."
+                },
+                {
+                  "name": "attributes",
+                  "type": "object",
+                  "required": false,
+                  "description": "HTML attributes (for example data attributes) to add to the anchor in the footer meta section."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "navigation",
+          "type": "array",
+          "required": false,
+          "description": "The navigation section of the footer before a section break and the copyright and license information.",
+          "params": [
+            {
+              "name": "title",
+              "type": "string",
+              "required": true,
+              "description": "Title for a section."
+            },
+            {
+              "name": "columns",
+              "type": "integer",
+              "required": false,
+              "description": "Amount of columns to display items in navigation section of the footer."
+            },
+            {
+              "name": "width",
+              "type": "string",
+              "required": false,
+              "description": "Width of each navigation section in the footer. You can pass any Design System grid width here – for example, `\"one-third\"`, `\"two-thirds\"` or `\"one-half\"`. Defaults to `\"full\"`."
+            },
+            {
+              "name": "items",
+              "type": "array",
+              "required": false,
+              "description": "The items within the navigation section of the footer component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "List item text in the navigation section of the footer."
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": true,
+                  "description": "List item link `href` attribute in the navigation section of the footer. Both `text` and `href` attributes need to be present to create a link."
+                },
+                {
+                  "name": "attributes",
+                  "type": "object",
+                  "required": false,
+                  "description": "HTML attributes (for example data attributes) to add to the anchor in the footer navigation section."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "contentLicence",
+          "type": "object",
+          "required": false,
+          "description": "The content licence information within the footer component. If your service provides its information under a different license than OGL, use `null` to hide both the OGL logo and licence text. Defaults to Open Government Licence (OGL) v3 licence.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "description": "If `html` is set, this is not required. If `html` is provided, the `text` option will be ignored. If neither are provided, the text for the Open Government Licence is used."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": false,
+              "description": "If `text` is set, this is not required. If `html` is provided, the `text` option will be ignored. If neither are provided, the text for the Open Government Licence is used. The content licence is inside a `<span>` element, so you can only add [phrasing content](https://html.spec.whatwg.org/#phrasing-content) to it."
+            }
+          ]
+        },
+        {
+          "name": "copyright",
+          "type": "object",
+          "required": false,
+          "description": "The copyright information in the footer component, this defaults to `\"© Crown copyright\"`.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "description": "If `html` is set, this is not required. If `html` is provided, the `text` option will be ignored. If neither are provided, `\"© Crown copyright\"` is used."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": false,
+              "description": "If `text` is set, this is not required. If `html` is provided, the `text` option will be ignored. If neither are provided, `\"© Crown copyright\"` is used. The copyright notice is inside an `<a>` element, so you can only use text formatting elements within it."
+            }
+          ]
+        },
+        {
+          "name": "containerClasses",
+          "type": "string",
+          "required": false,
+          "description": "Classes that can be added to the inner container, useful if you want to make the footer full width."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the footer component container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the footer component container."
+        }
+      ],
+      "example": "{% from \"govuk/components/footer/macro.njk\" import govukFooter %}\n\n{{ govukFooter(}\n  meta: {} {# optional #},\n  navigation: [] {# optional #}\n}) }}"
+    },
+    "header": {
+      "name": "header",
+      "macroName": "govukHeader",
+      "importPath": "govuk/components/header/macro.njk",
+      "options": [
+        {
+          "name": "homepageUrl",
+          "type": "string",
+          "required": false,
+          "description": "The URL of the homepage. Defaults to the GOV.UK homepage."
+        },
+        {
+          "name": "productName",
+          "type": "string",
+          "required": false,
+          "description": "Product name, used when the product name follows on directly from ‘GOV.UK’. For example, GOV.UK Pay or GOV.UK Design System. In most circumstances, you should use the [Service navigation component](https://design-system.service.gov.uk/components/service-navigation/)."
+        },
+        {
+          "name": "containerClasses",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the container, useful if you want to make the header fixed width."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the header container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the header container."
+        }
+      ],
+      "example": "{% from \"govuk/components/header/macro.njk\" import govukHeader %}\n\n{{ govukHeader(}\n  homepageUrl: homepageUrl text {# optional #},\n  productName: productName text {# optional #}\n}) }}"
+    },
+    "hint": {
+      "name": "hint",
+      "macroName": "govukHint",
+      "importPath": "govuk/components/hint/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the hint. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the hint. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "Optional ID attribute to add to the hint span tag."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the hint span tag."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the hint span tag."
+        }
+      ],
+      "example": "{% from \"govuk/components/hint/macro.njk\" import govukHint %}\n\n{{ govukHint(}\n  text: text text,\n  html: html text,\n  id: id text {# optional #},\n  classes: classes text {# optional #}\n}) }}"
+    },
+    "input": {
+      "name": "input",
+      "macroName": "govukInput",
+      "importPath": "govuk/components/input/macro.njk",
+      "options": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "The ID of the input. Defaults to the value of `name`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The name of the input, which is submitted with the form data."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "Type of input control to render, for example, a password input control. Defaults to `\"text\"`."
+        },
+        {
+          "name": "inputmode",
+          "type": "string",
+          "required": false,
+          "description": "Optional value for [the inputmode attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Optional initial value of the input."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "If `true`, input will be disabled."
+        },
+        {
+          "name": "describedBy",
+          "type": "string",
+          "required": false,
+          "description": "One or more element IDs to add to the `aria-describedby` attribute, used to provide additional descriptive information for screenreader users."
+        },
+        {
+          "name": "label",
+          "type": "object",
+          "required": true,
+          "description": "The label used by the text input component.",
+          "isComponent": true
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to a text input component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the text input component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "prefix",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a prefix to the text input component.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "Required. If `html` is set, this is not required. Text to use within the prefix. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "Required. If `text` is set, this is not required. HTML to use within the prefix. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the prefix."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the prefix element."
+            }
+          ]
+        },
+        {
+          "name": "suffix",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a suffix to the text input component.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "If `html` is set, this is not required. Text to use within the suffix. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "If `text` is set, this is not required. HTML to use within the suffix. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the suffix element."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the suffix element."
+            }
+          ]
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the text input component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before the input used by the text input component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before the input. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before the input. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after the input used by the text input component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after the input. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after the input. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the input."
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "required": false,
+          "description": "Attribute to meet [WCAG success criterion 1.3.5: Identify input purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html), for instance `\"bday-day\"`. See the [Autofill section in the HTML standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) section in the HTML standard for full list of attributes that can be used."
+        },
+        {
+          "name": "pattern",
+          "type": "string",
+          "required": false,
+          "description": "Attribute to [provide a regular expression pattern](https://html.spec.whatwg.org/multipage/input.html#the-pattern-attribute), used to match allowed character combinations for the input value."
+        },
+        {
+          "name": "spellcheck",
+          "type": "boolean",
+          "required": false,
+          "description": "Optional field to enable or disable the `spellcheck` attribute on the input."
+        },
+        {
+          "name": "autocapitalize",
+          "type": "string",
+          "required": false,
+          "description": "Optional field to enable or disable autocapitalisation of user input. [See the Autocapitalization section in the HTML spec](https://html.spec.whatwg.org/multipage/interaction.html#autocapitalization) for a full list of values that can be used."
+        },
+        {
+          "name": "inputWrapper",
+          "type": "object",
+          "required": false,
+          "description": "If any of `prefix`, `suffix`, `formGroup.beforeInput` or `formGroup.afterInput` have a value, a wrapping element is added around the input and inserted content. This object allows you to customise that wrapping element.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the wrapping element."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the wrapping element."
+            }
+          ]
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the input."
+        }
+      ],
+      "example": "{% from \"govuk/components/input/macro.njk\" import govukInput %}\n\n{{ govukInput(}\n  name: name text,\n  label: {},\n  id: id text {# optional #},\n  type: type text {# optional #}\n}) }}"
+    },
+    "inset-text": {
+      "name": "inset-text",
+      "macroName": "govukInsetText",
+      "importPath": "govuk/components/inset-text/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the inset text component. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the inset text component. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "caller",
+          "type": "nunjucks-block",
+          "required": false,
+          "description": "Not strictly a parameter but [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block enables you to call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you will need to wrap the entire inset text component in a `call` block."
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "ID attribute to add to the inset text container."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the inset text container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the inset text container."
+        }
+      ],
+      "example": "{% from \"govuk/components/insettext/macro.njk\" import govukInsetText %}\n\n{{ govukInsetText(}\n  text: text text,\n  html: html text,\n  caller: caller text {# optional #},\n  id: id text {# optional #}\n}) }}"
+    },
+    "label": {
+      "name": "label",
+      "macroName": "govukLabel",
+      "importPath": "govuk/components/label/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the label. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the label. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "for",
+          "type": "string",
+          "required": false,
+          "description": "The value of the `for` attribute, the ID of the input the label is associated with."
+        },
+        {
+          "name": "isPageHeading",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the label also acts as the heading for the page."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the label tag."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the label tag."
+        }
+      ],
+      "example": "{% from \"govuk/components/label/macro.njk\" import govukLabel %}\n\n{{ govukLabel(}\n  text: text text,\n  html: html text,\n  for: for text {# optional #},\n  isPageHeading: true {# optional #}\n}) }}"
+    },
+    "notification-banner": {
+      "name": "notification-banner",
+      "macroName": "govukNotificationBanner",
+      "importPath": "govuk/components/notification-banner/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "The text that displays in the notification banner. You can use any string with this option. If you set `html`, this option is not required and is ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "The HTML to use within the notification banner. You can use any string with this option. If you set `html`, `text` is not required and is ignored."
+        },
+        {
+          "name": "caller",
+          "type": "nunjucks-block",
+          "required": false,
+          "description": "Not strictly a parameter but [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block enables you to call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you will need to wrap the entire notification banner component in a `call` block."
+        },
+        {
+          "name": "titleText",
+          "type": "string",
+          "required": false,
+          "description": "The title text that displays in the notification banner. You can use any string with this option. Use this option to set text that does not contain HTML. The available default values are 'Important', 'Success', and null:\n- if you do not set `type`, `titleText` defaults to `\"Important\"`\n- if you set `type` to `success`, `titleText` defaults to `\"Success\"`\n- if you set `titleHtml`, this option is ignored\n"
+        },
+        {
+          "name": "titleHtml",
+          "type": "string",
+          "required": false,
+          "description": "The title HTML to use within the notification banner. You can use any string with this option. Use this option to set text that contains HTML. If you set `titleHtml`, the `titleText` option is ignored."
+        },
+        {
+          "name": "titleHeadingLevel",
+          "type": "string",
+          "required": false,
+          "description": "Sets heading level for the title only. You can only use values between `1` and `6` with this option. The default is `2`."
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "description": "The type of notification to render. You can use only `\"success\"` or `null` values with this option. If you set `type` to `\"success\"`, the notification banner sets `role` to `\"alert\"`. JavaScript then moves the keyboard focus to the notification banner when the page loads. If you do not set `type`, the notification banner sets `role` to `\"region\"`."
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "required": false,
+          "description": "Overrides the value of the `role` attribute for the notification banner. Defaults to `\"region\"`. If you set `type` to `\"success\"`, `role` defaults to `\"alert\"`."
+        },
+        {
+          "name": "titleId",
+          "type": "string",
+          "required": false,
+          "description": "The `id` for the banner title, and the `aria-labelledby` attribute in the banner. Defaults to `\"govuk-notification-banner-title\"`."
+        },
+        {
+          "name": "disableAutoFocus",
+          "type": "boolean",
+          "required": false,
+          "description": "If you set `type` to `\"success\"`, or `role` to `\"alert\"`, JavaScript moves the keyboard focus to the notification banner when the page loads. To disable this behaviour, set `disableAutoFocus` to `true`."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "The classes that you want to add to the notification banner."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "The HTML attributes that you want to add to the notification banner, for example, data attributes."
+        }
+      ],
+      "example": "{% from \"govuk/components/notificationbanner/macro.njk\" import govukNotificationBanner %}\n\n{{ govukNotificationBanner(}\n  text: text text,\n  html: html text,\n  caller: caller text {# optional #},\n  titleText: titleText text {# optional #}\n}) }}"
+    },
+    "pagination": {
+      "name": "pagination",
+      "macroName": "govukPagination",
+      "importPath": "govuk/components/pagination/macro.njk",
+      "options": [
+        {
+          "name": "items",
+          "type": "array",
+          "required": false,
+          "description": "The items within the pagination component.",
+          "params": [
+            {
+              "name": "number",
+              "type": "string",
+              "required": false,
+              "description": "The pagination item text – usually a page number.  Required unless the item is an ellipsis."
+            },
+            {
+              "name": "visuallyHiddenText",
+              "type": "string",
+              "required": false,
+              "description": "The visually hidden label for the pagination item, which will be applied to an `aria-label` and announced by screen readers on the pagination item link. Should include page number. Defaults to, for example \"Page 1\"."
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": false,
+              "description": "The link's URL. Required unless the item is an ellipsis."
+            },
+            {
+              "name": "current",
+              "type": "boolean",
+              "required": false,
+              "description": "Set to `true` to indicate the current page the user is on."
+            },
+            {
+              "name": "ellipsis",
+              "type": "boolean",
+              "required": false,
+              "description": "Use this option if you want to specify an ellipsis at a given point between numbers. If you set this option as `true`, any other options for the item are ignored."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "The HTML attributes (for example, data attributes) you want to add to the anchor."
+            }
+          ]
+        },
+        {
+          "name": "previous",
+          "type": "object",
+          "required": false,
+          "description": "A link to the previous page, if there is a previous page.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "description": "The text content of the link to the previous page. Defaults to `\"Previous page\"`, with 'page' being visually hidden. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": false,
+              "description": "The HTML content of the link to the previous page. Defaults to `\"Previous page\"`, with 'page' being visually hidden. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "labelText",
+              "type": "string",
+              "required": false,
+              "description": "The optional label that goes underneath the link to the previous page, providing further context for the user about where the link goes."
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": true,
+              "description": "The previous page's URL."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "The HTML attributes (for example, data attributes) you want to add to the anchor."
+            }
+          ]
+        },
+        {
+          "name": "next",
+          "type": "object",
+          "required": false,
+          "description": "A link to the next page, if there is a next page.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "description": "The text content of the link to the next page. Defaults to `\"Next page\"`, with 'page' being visually hidden. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": false,
+              "description": "The HTML content of the link to the next page. Defaults to `\"Next page\"`, with 'page' being visually hidden. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "labelText",
+              "type": "string",
+              "required": false,
+              "description": "The optional label that goes underneath the link to the next page, providing further context for the user about where the link goes."
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": true,
+              "description": "The next page's URL."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "The HTML attributes (for example, data attributes) you want to add to the anchor."
+            }
+          ]
+        },
+        {
+          "name": "landmarkLabel",
+          "type": "string",
+          "required": false,
+          "description": "The label for the navigation landmark that wraps the pagination. Defaults to `\"Pagination\"`."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "The classes you want to add to the pagination `nav` parent."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "The HTML attributes (for example, data attributes) you want to add to the pagination `nav` parent."
+        }
+      ],
+      "example": "{% from \"govuk/components/pagination/macro.njk\" import govukPagination %}\n\n{{ govukPagination(}\n  items: [] {# optional #},\n  previous: {} {# optional #}\n}) }}"
+    },
+    "panel": {
+      "name": "panel",
+      "macroName": "govukPanel",
+      "importPath": "govuk/components/panel/macro.njk",
+      "options": [
+        {
+          "name": "titleText",
+          "type": "string",
+          "required": true,
+          "description": "If `titleHtml` is set, this is not required. Text to use within the panel. If `titleHtml` is provided, the `titleText` option will be ignored."
+        },
+        {
+          "name": "titleHtml",
+          "type": "string",
+          "required": true,
+          "description": "If `titleText` is set, this is not required. HTML to use within the panel. If `titleHtml` is provided, the `titleText` option will be ignored."
+        },
+        {
+          "name": "headingLevel",
+          "type": "integer",
+          "required": false,
+          "description": "Heading level, from `1` to `6`. Default is `1`."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the panel content. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the panel content. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "caller",
+          "type": "nunjucks-block",
+          "required": false,
+          "description": "Not strictly a parameter but [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block enables you to call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you will need to wrap the entire panel component in a `call` block."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the panel container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the panel container."
+        }
+      ],
+      "example": "{% from \"govuk/components/panel/macro.njk\" import govukPanel %}\n\n{{ govukPanel(}\n  titleText: titleText text,\n  titleHtml: titleHtml text,\n  text: text text,\n  html: html text,\n  headingLevel: 1 {# optional #},\n  caller: caller text {# optional #}\n}) }}"
+    },
+    "password-input": {
+      "name": "password-input",
+      "macroName": "govukPasswordInput",
+      "importPath": "govuk/components/password-input/macro.njk",
+      "options": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "The ID of the input. Defaults to the value of `name`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The name of the input, which is submitted with the form data."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Optional initial value of the input."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "If `true`, input will be disabled."
+        },
+        {
+          "name": "describedBy",
+          "type": "string",
+          "required": false,
+          "description": "One or more element IDs to add to the `aria-describedby` attribute, used to provide additional descriptive information for screenreader users."
+        },
+        {
+          "name": "label",
+          "type": "object",
+          "required": true,
+          "description": "The label used by the text input component.",
+          "isComponent": true
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to a text input component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the text input component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the text input component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before the input used by the text input component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before the input. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before the input. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after the input used by the text input component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after the input. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after the input. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the input."
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "required": false,
+          "description": "Attribute to meet [WCAG success criterion 1.3.5: Identify input purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html). See the [Autofill section in the HTML standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) for full list of attributes that can be used. Default is `\"current-password\"`."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the input."
+        },
+        {
+          "name": "showPasswordText",
+          "type": "string",
+          "required": false,
+          "description": "Button text when the password is hidden. Defaults to `\"Show\"`."
+        },
+        {
+          "name": "hidePasswordText",
+          "type": "string",
+          "required": false,
+          "description": "Button text when the password is visible. Defaults to `\"Hide\"`."
+        },
+        {
+          "name": "showPasswordAriaLabelText",
+          "type": "string",
+          "required": false,
+          "description": "Button text exposed to assistive technologies, like screen readers, when the password is hidden. Defaults to `\"Show password\"`."
+        },
+        {
+          "name": "hidePasswordAriaLabelText",
+          "type": "string",
+          "required": false,
+          "description": "Button text exposed to assistive technologies, like screen readers, when the password is visible. Defaults to `\"Hide password\"`."
+        },
+        {
+          "name": "passwordShownAnnouncementText",
+          "type": "string",
+          "required": false,
+          "description": "Announcement made to screen reader users when their password has become visible in plain text. Defaults to `\"Your password is visible\"`."
+        },
+        {
+          "name": "passwordHiddenAnnouncementText",
+          "type": "string",
+          "required": false,
+          "description": "Announcement made to screen reader users when their password has been obscured and is not visible. Defaults to `\"Your password is hidden\"`."
+        },
+        {
+          "name": "button",
+          "type": "object",
+          "required": false,
+          "description": "Optional object allowing customisation of the toggle button.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the button."
+            }
+          ]
+        }
+      ],
+      "example": "{% from \"govuk/components/passwordinput/macro.njk\" import govukPasswordInput %}\n\n{{ govukPasswordInput(}\n  name: name text,\n  label: {},\n  id: id text {# optional #},\n  value: value text {# optional #}\n}) }}"
+    },
+    "phase-banner": {
+      "name": "phase-banner",
+      "macroName": "govukPhaseBanner",
+      "importPath": "govuk/components/phase-banner/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the phase banner. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the phase banner. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "tag",
+          "type": "object",
+          "required": true,
+          "description": "The tag used by the phase banner component.",
+          "isComponent": true
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the phase banner container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the phase banner container."
+        }
+      ],
+      "example": "{% from \"govuk/components/phasebanner/macro.njk\" import govukPhaseBanner %}\n\n{{ govukPhaseBanner(}\n  text: text text,\n  html: html text,\n  tag: {},\n  classes: classes text {# optional #},\n  attributes: {} {# optional #}\n}) }}"
+    },
+    "radios": {
+      "name": "radios",
+      "macroName": "govukRadios",
+      "importPath": "govuk/components/radios/macro.njk",
+      "options": [
+        {
+          "name": "fieldset",
+          "type": "object",
+          "required": false,
+          "description": "The fieldset used by the radios component.",
+          "isComponent": true
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to the radios component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the radios component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the radios component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInputs",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before all radio items within the radios component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before all radio items. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before all radio items. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInputs",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after all radio items within the radios component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after all radio items. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after all radio items. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "idPrefix",
+          "type": "string",
+          "required": false,
+          "description": "Optional prefix. This is used to prefix the `id` attribute for each radio input, hint and error message, separated by `-`. Defaults to the `name` option value."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Name attribute for the radio items."
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "description": "The radio items within the radios component.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "If `html` is set, this is not required. Text to use within each radio item label. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "If `text` is set, this is not required. HTML to use within each radio item label. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false,
+              "description": "Specific ID attribute for the radio item. If omitted, then `idPrefix` string will be applied."
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "required": true,
+              "description": "Value for the radio input."
+            },
+            {
+              "name": "label",
+              "type": "object",
+              "required": false,
+              "description": "Subset of options for the label used by each radio item within the radios component.",
+              "isComponent": true,
+              "params": [
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the label tag."
+                },
+                {
+                  "name": "attributes",
+                  "type": "object",
+                  "required": false,
+                  "description": "HTML attributes (for example data attributes) to add to the label tag."
+                }
+              ]
+            },
+            {
+              "name": "hint",
+              "type": "object",
+              "required": false,
+              "description": "Can be used to add a hint to each radio item within the radios component.",
+              "isComponent": true
+            },
+            {
+              "name": "divider",
+              "type": "string",
+              "required": false,
+              "description": "Divider text to separate radio items, for example the text `\"or\"`."
+            },
+            {
+              "name": "checked",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether the radio should be checked when the page loads. Takes precedence over the top-level `value` option."
+            },
+            {
+              "name": "conditional",
+              "type": "object",
+              "required": false,
+              "description": "Provide additional content to reveal when the radio is checked.",
+              "params": [
+                {
+                  "name": "html",
+                  "type": "string",
+                  "description": "The HTML to reveal when the radio is checked.",
+                  "required": true
+                }
+              ]
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "If `true`, radio will be disabled."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the radio input tag."
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The value for the radio which should be checked when the page loads. Use this as an alternative to setting the `checked` option on each individual item."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the radio container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the radio container."
+        }
+      ],
+      "example": "{% from \"govuk/components/radios/macro.njk\" import govukRadios %}\n\n{{ govukRadios(}\n  name: name text,\n  items: [],\n  fieldset: {} {# optional #},\n  hint: {} {# optional #}\n}) }}"
+    },
+    "select": {
+      "name": "select",
+      "macroName": "govukSelect",
+      "importPath": "govuk/components/select/macro.njk",
+      "options": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "ID for the select box. Defaults to the value of `name`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "Name property for the select."
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "description": "The items within the select component.",
+          "params": [
+            {
+              "name": "value",
+              "type": "string",
+              "required": false,
+              "description": "Value for the option. If this is omitted, the value is taken from the text content of the option element."
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "Text for the option item."
+            },
+            {
+              "name": "selected",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether the option should be selected when the page loads. Takes precedence over the top-level `value` option."
+            },
+            {
+              "name": "disabled",
+              "type": "boolean",
+              "required": false,
+              "description": "Sets the option item as disabled."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the option."
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Value for the option which should be selected. Use this as an alternative to setting the `selected` option on each individual item."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "If `true`, select box will be disabled. Use the `disabled` option on each individual item to only disable certain options."
+        },
+        {
+          "name": "describedBy",
+          "type": "string",
+          "required": false,
+          "description": "One or more element IDs to add to the `aria-describedby` attribute, used to provide additional descriptive information for screenreader users."
+        },
+        {
+          "name": "label",
+          "type": "object",
+          "required": true,
+          "description": "The label used by the select component.",
+          "isComponent": true
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to the select component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the select component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the select component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before the select used by the select component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before the select. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before the select. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after the select used by the select component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after the select. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after the select. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the select."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the select."
+        }
+      ],
+      "example": "{% from \"govuk/components/select/macro.njk\" import govukSelect %}\n\n{{ govukSelect(}\n  name: name text,\n  items: [],\n  label: {},\n  id: id text {# optional #},\n  value: value text {# optional #}\n}) }}"
+    },
+    "service-navigation": {
+      "name": "service-navigation",
+      "macroName": "govukServiceNavigation",
+      "importPath": "govuk/components/service-navigation/macro.njk",
+      "options": [
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the service navigation container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example, data attributes) to add to the service navigation container."
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "The text for the `aria-label` which labels the service navigation container when a service name is included. Defaults to `\"Service information\"`."
+        },
+        {
+          "name": "menuButtonText",
+          "type": "string",
+          "required": false,
+          "description": "The text of the mobile navigation menu toggle."
+        },
+        {
+          "name": "menuButtonLabel",
+          "type": "string",
+          "required": false,
+          "description": "The screen reader label for the mobile navigation menu toggle. Defaults to the same value as `menuButtonText` if not specified."
+        },
+        {
+          "name": "navigationLabel",
+          "type": "string",
+          "required": false,
+          "description": "The screen reader label for the mobile navigation menu. Defaults to the same value as `menuButtonText` if not specified."
+        },
+        {
+          "name": "navigationId",
+          "type": "string",
+          "required": false,
+          "description": "The ID used to associate the mobile navigation toggle with the navigation menu. Defaults to `navigation`."
+        },
+        {
+          "name": "navigationClasses",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the navigation menu container."
+        },
+        {
+          "name": "collapseNavigationOnMobile",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the navigation should be collapsed inside a menu on mobile. Defaults to true if there is more than one navigation item."
+        },
+        {
+          "name": "serviceName",
+          "type": "string",
+          "required": false,
+          "description": "The name of your service."
+        },
+        {
+          "name": "serviceUrl",
+          "type": "string",
+          "required": false,
+          "description": "The homepage of your service."
+        },
+        {
+          "name": "navigation",
+          "type": "array",
+          "required": true,
+          "description": "Used to add navigation to the service header.",
+          "params": [
+            {
+              "name": "current",
+              "type": "boolean",
+              "required": false,
+              "description": "If `true`, indicates that the user is currently on this page. This takes precedence over `active`."
+            },
+            {
+              "name": "active",
+              "type": "boolean",
+              "required": false,
+              "description": "If `true`, indicates that the user is within this group of pages in the navigation hierarchy."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "HTML for the navigation item. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "Text for the navigation item. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": false,
+              "description": "URL of the navigation item anchor."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the navigation item anchor."
+            }
+          ]
+        },
+        {
+          "name": "slots",
+          "type": "object",
+          "required": false,
+          "description": "Specified points for injecting custom HTML into the service header.",
+          "params": [
+            {
+              "name": "start",
+              "type": "string",
+              "required": false,
+              "description": "HTML injected at the start of the service header container."
+            },
+            {
+              "name": "end",
+              "type": "string",
+              "required": false,
+              "description": "HTML injected at the end of the service header container."
+            },
+            {
+              "name": "navigationStart",
+              "type": "string",
+              "required": false,
+              "description": "HTML injected before the first list item in the navigation list. Requires `navigation` to be set."
+            },
+            {
+              "name": "navigationEnd",
+              "type": "string",
+              "required": false,
+              "description": "HTML injected after the last list item in the navigation list. Requires `navigation` to be set."
+            }
+          ]
+        }
+      ],
+      "example": "{% from \"govuk/components/servicenavigation/macro.njk\" import govukServiceNavigation %}\n\n{{ govukServiceNavigation(}\n  navigation: [],\n  classes: classes text {# optional #},\n  attributes: {} {# optional #}\n}) }}"
+    },
+    "skip-link": {
+      "name": "skip-link",
+      "macroName": "govukSkipLink",
+      "importPath": "govuk/components/skip-link/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the skip link component. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the skip link component. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "required": false,
+          "description": "The value of the skip link’s `href` attribute. Defaults to `\"#content\"` if you do not provide a value."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the skip link."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the skip link."
+        }
+      ],
+      "example": "{% from \"govuk/components/skiplink/macro.njk\" import govukSkipLink %}\n\n{{ govukSkipLink(}\n  text: text text,\n  html: html text,\n  href: href text {# optional #},\n  classes: classes text {# optional #}\n}) }}"
+    },
+    "summary-list": {
+      "name": "summary-list",
+      "macroName": "govukSummaryList",
+      "importPath": "govuk/components/summary-list/macro.njk",
+      "options": [
+        {
+          "name": "rows",
+          "type": "array",
+          "required": true,
+          "description": "The rows within the summary list component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the row `div`."
+            },
+            {
+              "name": "key",
+              "type": "object",
+              "required": true,
+              "description": "The reference content (key) for each row item in the summary list component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `html` is set, this is not required. Text to use within each key. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `text` is set, this is not required. HTML to use within each key. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the key wrapper."
+                }
+              ]
+            },
+            {
+              "name": "value",
+              "type": "object",
+              "required": true,
+              "description": "The value for each row item in the summary list component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `html` is set, this is not required. Text to use within each value. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `text` is set, this is not required. HTML to use within each value. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the value wrapper."
+                }
+              ]
+            },
+            {
+              "name": "actions",
+              "type": "object",
+              "required": false,
+              "description": "The action link content for each row item in the summary list component.",
+              "params": [
+                {
+                  "name": "items",
+                  "type": "array",
+                  "required": false,
+                  "description": "The action link items within the row item of the summary list component.",
+                  "params": [
+                    {
+                      "name": "href",
+                      "type": "string",
+                      "required": true,
+                      "description": "The value of the link's `href` attribute for an action item."
+                    },
+                    {
+                      "name": "text",
+                      "type": "string",
+                      "required": true,
+                      "description": "If `html` is set, this is not required. Text to use within each action item. If `html` is provided, the `text` option will be ignored."
+                    },
+                    {
+                      "name": "html",
+                      "type": "string",
+                      "required": true,
+                      "description": "If `text` is set, this is not required. HTML to use within each action item. If `html` is provided, the `text` option will be ignored."
+                    },
+                    {
+                      "name": "visuallyHiddenText",
+                      "type": "string",
+                      "required": false,
+                      "description": "Actions rely on context from the surrounding content so may require additional accessible text. Text supplied to this option is appended to the end. Use `html` for more complicated scenarios."
+                    },
+                    {
+                      "name": "classes",
+                      "type": "string",
+                      "required": false,
+                      "description": "Classes to add to the action item."
+                    },
+                    {
+                      "name": "attributes",
+                      "type": "object",
+                      "required": false,
+                      "description": "HTML attributes (for example data attributes) to add to the action item."
+                    }
+                  ]
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the actions wrapper."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "card",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to wrap a summary card around the summary list component. If any of these options are present, a summary card will wrap around the summary list.",
+          "params": [
+            {
+              "name": "title",
+              "type": "object",
+              "required": false,
+              "description": "Data for the summary card header.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": false,
+                  "description": "Text to use within each title. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": false,
+                  "description": "Text to use within each title. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "headingLevel",
+                  "type": "integer",
+                  "required": false,
+                  "description": "Heading level, from `1` to `6`. Default is `2`."
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the title wrapper."
+                }
+              ]
+            },
+            {
+              "name": "actions",
+              "type": "object",
+              "required": false,
+              "description": "The action link content shown in the header of each summary card wrapped around the summary list component.",
+              "params": [
+                {
+                  "name": "items",
+                  "type": "array",
+                  "required": false,
+                  "description": "The action link items shown in the header within the summary card wrapped around the summary list component.",
+                  "params": [
+                    {
+                      "name": "href",
+                      "type": "string",
+                      "required": true,
+                      "description": "The value of the link's `href` attribute for an action item."
+                    },
+                    {
+                      "name": "text",
+                      "type": "string",
+                      "required": true,
+                      "description": "If `html` is set, this is not required. Text to use within each action item. If `html` is provided, the `text` option will be ignored."
+                    },
+                    {
+                      "name": "html",
+                      "type": "string",
+                      "required": true,
+                      "description": "If `text` is set, this is not required. HTML to use within each action item. If `html` is provided, the `text` option will be ignored."
+                    },
+                    {
+                      "name": "visuallyHiddenText",
+                      "type": "string",
+                      "required": false,
+                      "description": "Actions rely on context from the surrounding content so may require additional accessible text. Text supplied to this option is appended to the end. Use `html` for more complicated scenarios."
+                    },
+                    {
+                      "name": "classes",
+                      "type": "string",
+                      "required": false,
+                      "description": "Classes to add to the action item."
+                    },
+                    {
+                      "name": "attributes",
+                      "type": "object",
+                      "required": false,
+                      "description": "HTML attributes (for example data attributes) to add to the action item."
+                    }
+                  ]
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the actions wrapper."
+                }
+              ]
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the container."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the container."
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the container."
+        }
+      ],
+      "example": "{% from \"govuk/components/summarylist/macro.njk\" import govukSummaryList %}\n\n{{ govukSummaryList(}\n  rows: [],\n  card: {} {# optional #},\n  classes: classes text {# optional #}\n}) }}"
+    },
+    "table": {
+      "name": "table",
+      "macroName": "govukTable",
+      "importPath": "govuk/components/table/macro.njk",
+      "options": [
+        {
+          "name": "rows",
+          "type": "array",
+          "required": true,
+          "description": "The rows within the table component.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "If `html` is set, this is not required. Text for cells in table rows. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "If `text` is set, this is not required. HTML for cells in table rows. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "description": "Specify format of a cell. Currently we only use \"numeric\"."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the table row cell."
+            },
+            {
+              "name": "colspan",
+              "type": "integer",
+              "required": false,
+              "description": "Specify how many columns a cell extends."
+            },
+            {
+              "name": "rowspan",
+              "type": "integer",
+              "required": false,
+              "description": "Specify how many rows a cell extends."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the table cell."
+            }
+          ]
+        },
+        {
+          "name": "head",
+          "type": "array",
+          "required": false,
+          "description": "Can be used to add a row of table header cells (`<th>`) at the top of the table component.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": false,
+              "description": "If `html` is set, this is not required. Text for table head cells. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": false,
+              "description": "If `text` is set, this is not required. HTML for table head cells. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false,
+              "description": "Specify format of a cell. Currently we only use \"numeric\"."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the table head cell."
+            },
+            {
+              "name": "colspan",
+              "type": "integer",
+              "required": false,
+              "description": "Specify how many columns a cell extends."
+            },
+            {
+              "name": "rowspan",
+              "type": "integer",
+              "required": false,
+              "description": "Specify how many rows a cell extends."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the table cell."
+            }
+          ]
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false,
+          "description": "Caption text."
+        },
+        {
+          "name": "captionClasses",
+          "type": "string",
+          "required": false,
+          "description": "Classes for caption text size. Classes should correspond to the available typography heading classes."
+        },
+        {
+          "name": "firstCellIsHeader",
+          "type": "boolean",
+          "required": false,
+          "description": "If set to `true`, the first cell in each row will be a table header (`<th>`)."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the table container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the table container."
+        }
+      ],
+      "example": "{% from \"govuk/components/table/macro.njk\" import govukTable %}\n\n{{ govukTable(}\n  rows: [],\n  head: [] {# optional #},\n  caption: caption text {# optional #}\n}) }}"
+    },
+    "tabs": {
+      "name": "tabs",
+      "macroName": "govukTabs",
+      "importPath": "govuk/components/tabs/macro.njk",
+      "options": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "This is used for the main component and to compose the ID attribute for each item."
+        },
+        {
+          "name": "idPrefix",
+          "type": "string",
+          "required": false,
+          "description": "Optional prefix. This is used to prefix the `id` attribute for each tab item and panel, separated by `-`."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "description": "Title for the tabs table of contents."
+        },
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "description": "The individual tabs within the tabs component.",
+          "params": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true,
+              "description": "Specific ID attribute for the tab item. If omitted, then `idPrefix` string is required instead."
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "required": true,
+              "description": "The text label of a tab item."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the tab."
+            },
+            {
+              "name": "panel",
+              "description": "The contents of each tab within the tabs component. This is referenced as a panel.",
+              "type": "object",
+              "required": true,
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `html` is set, this is not required. Text to use within each tab panel. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "If `text` is set, this is not required. HTML to use within each tab panel. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "attributes",
+                  "type": "object",
+                  "required": false,
+                  "description": "HTML attributes (for example data attributes) to add to the tab panel."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the tabs component."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the tabs component."
+        }
+      ],
+      "example": "{% from \"govuk/components/tabs/macro.njk\" import govukTabs %}\n\n{{ govukTabs(}\n  items: [],\n  id: id text {# optional #},\n  idPrefix: idPrefix text {# optional #}\n}) }}"
+    },
+    "tag": {
+      "name": "tag",
+      "macroName": "govukTag",
+      "importPath": "govuk/components/tag/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the tag component. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the tag component. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the tag."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the tag."
+        }
+      ],
+      "example": "{% from \"govuk/components/tag/macro.njk\" import govukTag %}\n\n{{ govukTag(}\n  text: text text,\n  html: html text,\n  classes: classes text {# optional #},\n  attributes: {} {# optional #}\n}) }}"
+    },
+    "task-list": {
+      "name": "task-list",
+      "macroName": "govukTaskList",
+      "importPath": "govuk/components/task-list/macro.njk",
+      "options": [
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "description": "The items for each task within the task list component.",
+          "params": [
+            {
+              "name": "title",
+              "type": "object",
+              "required": true,
+              "description": "The main title for the task within the task list component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to use within the title. If `html` is provided, the `text` argument will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to use within the title. If `html` is provided, the `text` argument will be ignored."
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the title wrapper."
+                }
+              ]
+            },
+            {
+              "name": "hint",
+              "type": "object",
+              "required": false,
+              "description": "Can be used to add a hint to each task within the task list component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to use within the hint. If `html` is provided, the `text` argument will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to use within the hint. If `html` is provided, the `text` argument will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "status",
+              "type": "object",
+              "required": true,
+              "description": "The status for each task within the task list component.",
+              "params": [
+                {
+                  "name": "tag",
+                  "type": "object",
+                  "isComponent": true,
+                  "required": false,
+                  "description": "Can be used to add a tag to the status of the task within the task list component."
+                },
+                {
+                  "name": "text",
+                  "required": false,
+                  "type": "string",
+                  "description": "Text to use for the status, as an alternative to using a tag. If `html` or `tag` is provided, the `text` argument will be ignored."
+                },
+                {
+                  "name": "html",
+                  "required": false,
+                  "type": "string",
+                  "description": "HTML to use for the status, as an alternative to using a tag. If `html` or `tag` is provided, the `text` argument will be ignored."
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "Classes to add to the status container."
+                }
+              ]
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": false,
+              "description": "The value of the link’s `href` attribute for the task list item."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the item `div`."
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the `ul` container for the task list."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the `ul` container for the task list."
+        },
+        {
+          "name": "idPrefix",
+          "type": "string",
+          "required": false,
+          "description": "Optional prefix. This is used to prefix the `id` attribute for the task list item tag and hint, separated by `-`. Defaults to `\"task-list\"`."
+        }
+      ],
+      "example": "{% from \"govuk/components/tasklist/macro.njk\" import govukTaskList %}\n\n{{ govukTaskList(}\n  items: [],\n  classes: classes text {# optional #},\n  attributes: {} {# optional #}\n}) }}"
+    },
+    "textarea": {
+      "name": "textarea",
+      "macroName": "govukTextarea",
+      "importPath": "govuk/components/textarea/macro.njk",
+      "options": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "The ID of the textarea. Defaults to the value of `name`."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The name of the textarea, which is submitted with the form data."
+        },
+        {
+          "name": "spellcheck",
+          "type": "boolean",
+          "required": false,
+          "description": "Optional field to enable or disable the `spellcheck` attribute on the textarea."
+        },
+        {
+          "name": "rows",
+          "type": "string",
+          "required": false,
+          "description": "Optional number of textarea rows (default is 5 rows)."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "Optional initial value of the textarea."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "If `true`, textarea will be disabled."
+        },
+        {
+          "name": "describedBy",
+          "type": "string",
+          "required": false,
+          "description": "One or more element IDs to add to the `aria-describedby` attribute, used to provide additional descriptive information for screenreader users."
+        },
+        {
+          "name": "label",
+          "type": "object",
+          "required": true,
+          "description": "The label used by the textarea component.",
+          "isComponent": true
+        },
+        {
+          "name": "hint",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add a hint to the textarea component.",
+          "isComponent": true
+        },
+        {
+          "name": "errorMessage",
+          "type": "object",
+          "required": false,
+          "description": "Can be used to add an error message to the textarea component. The error message component will not display if you use a falsy value for `errorMessage`, for example `false` or `null`.",
+          "isComponent": true
+        },
+        {
+          "name": "formGroup",
+          "type": "object",
+          "required": false,
+          "description": "Additional options for the form group containing the textarea component.",
+          "params": [
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the form group (for example to show error state for the whole group)."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes (for example data attributes) to add to the form group."
+            },
+            {
+              "name": "beforeInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add before the textarea used by the textarea component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add before the textarea. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add before the textarea. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            },
+            {
+              "name": "afterInput",
+              "type": "object",
+              "required": false,
+              "description": "Content to add after the textarea used by the textarea component.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "Text to add after the textarea. If `html` is provided, the `text` option will be ignored."
+                },
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": true,
+                  "description": "HTML to add after the textarea. If `html` is provided, the `text` option will be ignored."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the textarea."
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "required": false,
+          "description": "Attribute to meet [WCAG success criterion 1.3.5: Identify input purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html), for instance `\"bday-day\"`. See the [Autofill section in the HTML standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill) section in the HTML standard for full list of attributes that can be used."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the textarea."
+        }
+      ],
+      "example": "{% from \"govuk/components/textarea/macro.njk\" import govukTextarea %}\n\n{{ govukTextarea(}\n  name: name text,\n  label: {},\n  id: id text {# optional #},\n  spellcheck: true {# optional #}\n}) }}"
+    },
+    "warning-text": {
+      "name": "warning-text",
+      "macroName": "govukWarningText",
+      "importPath": "govuk/components/warning-text/macro.njk",
+      "options": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "If `html` is set, this is not required. Text to use within the warning text component. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "If `text` is set, this is not required. HTML to use within the warning text component. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "iconFallbackText",
+          "type": "string",
+          "required": false,
+          "description": "The fallback text for the icon. Defaults to `\"Warning\"`."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the warning text."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the warning text."
+        }
+      ],
+      "example": "{% from \"govuk/components/warningtext/macro.njk\" import govukWarningText %}\n\n{{ govukWarningText(}\n  text: text text,\n  html: html text,\n  iconFallbackText: iconFallbackText text {# optional #},\n  classes: classes text {# optional #}\n}) }}"
+    }
+  },
+  "pageTemplate": "{% from \"./macros/attributes.njk\" import govukAttributes -%}\n{% from \"./components/skip-link/macro.njk\" import govukSkipLink -%}\n{% from \"./components/header/macro.njk\" import govukHeader -%}\n{% from \"./components/service-navigation/macro.njk\" import govukServiceNavigation -%}\n{% from \"./components/footer/macro.njk\" import govukFooter -%}\n\n{# Hardcoded value is $govuk-brand-blue -#}\n{% set themeColor = themeColor | default(\"#1d70b8\", true) -%}\n{% set assetPath = assetPath | default(\"/assets\", true) -%}\n\n<!DOCTYPE html>\n<html lang=\"{{ htmlLang | default(\"en\", true) }}\" class=\"govuk-template {%- if htmlClasses %} {{ htmlClasses }}{% endif %}\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title {%- if pageTitleLang %} lang=\"{{ pageTitleLang }}\"{% endif %}>{% block pageTitle %}GOV.UK - The best place to find government services and information{% endblock %}</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n    <meta name=\"theme-color\" content=\"{{ themeColor }}\">\n\n    {% block head %}{% endblock %}\n\n    {% block headIcons %}\n      <link rel=\"icon\" sizes=\"48x48\" href=\"{{ assetPath }}/images/favicon.ico\">\n      <link rel=\"icon\" sizes=\"any\" href=\"{{ assetPath }}/images/favicon.svg\" type=\"image/svg+xml\">\n      <link rel=\"mask-icon\" href=\"{{ assetPath }}/images/govuk-icon-mask.svg\" color=\"{{ themeColor }}\">\n      <link rel=\"apple-touch-icon\" href=\"{{ assetPath }}/images/govuk-icon-180.png\">\n      <link rel=\"manifest\" href=\"{{ assetPath }}/manifest.json\">\n    {% endblock %}\n\n    {#- OpenGraph images needs to be absolute, so we need either a URL for the image or for assetUrl to be set #}\n    {% if opengraphImageUrl or assetUrl %}\n    <meta property=\"og:image\" content=\"{{ opengraphImageUrl | default(assetUrl + \"/images/govuk-opengraph-image.png\", true) }}\">\n    {% endif %}\n  </head>\n  <body class=\"govuk-template__body {%- if bodyClasses %} {{ bodyClasses }}{% endif %}\" {{- govukAttributes(bodyAttributes) }}>\n    <script {%- if cspNonce %} nonce=\"{{ cspNonce }}\"{% endif %}>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>\n    {% block bodyStart %}{% endblock %}\n\n    {% block govukSkipLink %}\n      {%- block skipLink %}\n        {{ govukSkipLink({\n          href: '#main-content',\n          text: 'Skip to main content'\n        }) }}\n      {% endblock -%}\n    {% endblock %}\n\n    {# Only output <header> if any of its child blocks have content. #}\n    {% macro _govukTemplateHeader() %}\n      {%- if caller() | trim | length > 0 %}\n        <header class=\"govuk-template__header {%- if headerClasses %} {{ headerClasses }}{% endif %}\" {{- govukAttributes(headerAttributes)}}>\n          {{ caller() }}\n        </header>\n      {%- endif %}\n    {% endmacro %}\n\n    {% block header %}\n      {% call _govukTemplateHeader() %}\n        {% block headerStart %}{% endblock %}\n        {% block govukHeader %}\n          {{ govukHeader() }}\n        {% endblock %}\n        {% block govukServiceNavigation %}\n          {%- if serviceName %}\n            {{ govukServiceNavigation({\n              serviceName: serviceName,\n              serviceUrl: serviceUrl\n            }) }}\n          {%- endif  %}\n        {% endblock %}\n        {% block headerEnd %}{% endblock %}\n      {% endcall %}\n    {% endblock %}\n\n    {% block container %}\n      <div class=\"govuk-width-container {%- if containerClasses %} {{ containerClasses }}{% endif %}\" {{- govukAttributes(containerAttributes) }}>\n        {% block containerStart %}{% block beforeContent %}{% endblock %}{% endblock %}\n        {% block main %}\n        <main class=\"govuk-main-wrapper {%- if mainClasses %} {{ mainClasses }}{% endif %}\" id=\"main-content\" {%- if mainLang %} lang=\"{{ mainLang }}\"{% endif %} {{- govukAttributes(mainAttributes) }}>\n          {% block content %}{% endblock %}\n        </main>\n        {% endblock %}\n        {% block containerEnd %}{% endblock %}\n      </div>\n    {% endblock %}\n\n    {# Only output <footer> if any of its child blocks have content. #}\n    {% macro _govukTemplateFooter() %}\n      {%- if caller() | trim | length > 0 %}\n        <footer class=\"govuk-template__footer {%- if footerClasses %} {{ footerClasses }}{% endif %}\" {{- govukAttributes(footerAttributes)}}>\n          {{ caller() }}\n        </footer>\n      {%- endif %}\n    {% endmacro %}\n\n    {% block footer %}\n      {% call _govukTemplateFooter() %}\n        {% block footerStart %}{% endblock %}\n        {% block govukFooter %}\n          {{ govukFooter() }}\n        {% endblock %}\n        {% block footerEnd %}{% endblock %}\n      {% endcall %}\n    {% endblock %}\n\n    {% block bodyEnd %}{% endblock %}\n  </body>\n</html>\n"
+}
