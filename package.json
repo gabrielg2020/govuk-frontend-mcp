@@ -14,7 +14,7 @@
   },
   "keywords": [],
   "author": "Gabriel Guimaraes",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
