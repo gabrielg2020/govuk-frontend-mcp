@@ -13,10 +13,12 @@ const tools = [listComponentsTool, getComponentTool, getPageTemplateTool];
 
 try {
   for (const tool of tools) {
-    server.tool(
+    server.registerTool(
       tool.name,
-      tool.description,
-      tool.inputSchema.shape,
+      {
+        description: tool.description,
+        inputSchema: tool.inputSchema.shape
+      },
       tool.handler
     );
   }
