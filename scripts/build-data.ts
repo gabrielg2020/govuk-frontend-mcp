@@ -51,7 +51,7 @@ function toMacroName(componentName: string): string {
     .join('');
 }
 
-function generateExample(macroName: string, options: MacroOption[]): string {
+function generateExample(componentName: string, macroName: string, options: MacroOption[]): string {
   const required = options.filter(o => o.required);
   const optional = options.filter(o => !o.required).slice(0, 2);
 
@@ -61,16 +61,16 @@ function generateExample(macroName: string, options: MacroOption[]): string {
         : o.type === 'integer' ? '1'
           : o.type === 'array' ? '[]'
             : o.type === 'object' ? '{}'
-              : `${o.name} text`;
+              : `'${o.name} value'`;
       const comment = o.required ? '' : ' {# optional #}';
       return `  ${o.name}: ${value}${comment}`;
     })
     .join(',\n');
 
   return [
-    `{% from "govuk/components/${macroName.replace('govuk', '').toLowerCase()}/macro.njk" import ${macroName} %}`,
+    `{% from "govuk/components/${componentName}/macro.njk" import ${macroName} %}`,
     '',
-    `{{ ${macroName}(}`,
+    `{{ ${macroName}({`,
     params,
     `}) }}`
   ].join('\n');
@@ -99,11 +99,31 @@ for (const name of componentDirs) {
       macroName,
       importPath: `govuk/components/${name}/macro.njk`,
       options,
-      example: generateExample(macroName, options),
+      example: generateExample(name, macroName, options),
     };
   } catch (error) {
     skipped.push(name);
   }
+}
+
+function resolveComponentParams(options: MacroOption[]): MacroOption[] {
+  return options.map(option => {
+    if ((option as any).isComponent === true && !option.params) {
+      const referencedName = option.name.replace(/([A-Z])/g, '-$1').toLowerCase();
+      const referenced = components[referencedName];
+      if (referenced) {
+        return { ...option, params: referenced.options };
+      }
+    }
+    if (option.params) {
+      return { ...option, params: resolveComponentParams(option.params) };
+    }
+    return option;
+  });
+}
+
+for (const component of Object.values(components)) {
+  component.options = resolveComponentParams(component.options);
 }
 
 if (skipped.length > 0) {
@@ -129,6 +149,3 @@ try {
   console.error('Error writing components.json:', error);
   process.exit(1);
 }
-
-
-

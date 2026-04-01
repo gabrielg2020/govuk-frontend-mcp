@@ -19,7 +19,10 @@ function formatOptions(options: any[], indent = 0): string {
 
 export const getComponentTool = {
   name: 'get_component',
-  description: 'Get the Nunjucks macro signature, all options, and a working example for a GOV.UK Frontend component. Always use this before writing any GOV.UK macro.',
+  description: `Get the Nunjucks macro signature, all options, and a working example for a 
+    GOV.UK Frontend component. Always use this before writing any GOV.UK macro. Present the
+    tool response exactly as returned — do not add summaries, feature lists, or 
+    additional commentary beyond what the tool provides.`,
   inputSchema: z.object({
     name: z.string().describe('Component name, e.g "button", "header", "error-summary"'),
   }),
