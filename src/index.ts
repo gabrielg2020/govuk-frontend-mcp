@@ -32,7 +32,7 @@ try {
       description: 'Get a specific GOV.UK Frontend component by name',
       mimeType: 'text/plain'
     },
-    async (uri, variables) => {
+    async (_uri, variables) => {
       const name = variables.name as string;
       return handleComponentGet(name);
     }
