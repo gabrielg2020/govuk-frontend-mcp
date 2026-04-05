@@ -1,5 +1,6 @@
 import data from '../data/components.json' with { type: "json" }
 import patternData from '../data/patterns.json' with { type: "json" }
+import styleData from '../data/styles.json' with { type: "json" }
 
 type ToolResponse = {
   content: Array<{ type: 'text'; text: string }>;
@@ -37,6 +38,16 @@ export function validatePatternData(): void {
 
 export function getPatternData() {
   return patternData;
+}
+
+export function validateStyleData(): void {
+  if (!styleData || !styleData.styles) {
+    throw new Error('Style data not loaded or invalid');
+  }
+}
+
+export function getStyleData() {
+  return styleData;
 }
 
 export function withErrorHandling<T extends any[], R>(

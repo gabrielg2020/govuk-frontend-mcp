@@ -1,6 +1,6 @@
 # govuk-frontend-mcp
 
-MCP server exposing GOV.UK Frontend components, page templates and Design System patterns as resources.
+MCP server exposing GOV.UK Frontend components, Design System patterns and styles as resources.
 
 ## Structure
 
@@ -10,10 +10,12 @@ src/
 ├── resources/            # Resource handlers
 ├── utils/tool-helpers.ts # Shared utilities
 ├── data/components.json  # Generated data (don't edit)
-└── data/patterns.json    # Generated data (don't edit)
+├── data/patterns.json    # Generated data (don't edit)
+└── data/styles.json      # Generated data (don't edit)
 
 scripts/build-data.ts     # Extracts data from govuk-frontend package
 scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, v5 branch)
+scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-design-system, v5 branch)
 ```
 
 ## Commands
@@ -21,7 +23,8 @@ scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-des
 ```bash
 npm run build:data      # Extract component data from node_modules
 npm run build:patterns  # Fetch pattern data from GitHub
-npm run build           # build:data + build:patterns + compile TypeScript
+npm run build:styles    # Fetch style data from GitHub
+npm run build           # build:data + build:patterns + build:styles + compile TypeScript
 npm run dev             # Run in development
 ```
 
@@ -31,7 +34,8 @@ npm run dev             # Run in development
 - `govuk://component/{name}` - Get specific component details
 - `govuk://patterns` - List all available Design System patterns
 - `govuk://pattern/{name}` - Get specific pattern guidance
-- `govuk://page-template` - Get the base page template
+- `govuk://styles` - List all available Design System styles
+- `govuk://style/{name}` - Get specific style guidance (`govuk://style/page-template` includes the annotated Nunjucks template)
 
 ## Adding a New Resource
 
@@ -92,6 +96,7 @@ npm run build
 
 - **`getComponentData()`** - Returns `{ version, components, pageTemplate }`
 - **`getPatternData()`** - Returns `{ version, patterns }`
+- **`getStyleData()`** - Returns `{ version, styles }`
 
 ## Notes
 
@@ -99,5 +104,6 @@ npm run build
 - Component lookup needs type assertion: `data.components[name as keyof typeof data.components]`
 - `components.json` is generated - run `npm run build:data` to regenerate
 - `patterns.json` is generated - run `npm run build:patterns` to regenerate (requires network access)
-- Pattern data is fetched from the `v5` branch of `alphagov/govuk-design-system`
+- Pattern and style data is fetched from the `v5` branch of `alphagov/govuk-design-system`
+- `styles.json` is generated - run `npm run build:styles` to regenerate (requires network access)
 - Errors thrown in handlers will be returned to the client automatically

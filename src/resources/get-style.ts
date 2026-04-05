@@ -1,4 +1,4 @@
-import { getComponentData } from '../utils/tool-helpers.js';
+import { getStyleData, getComponentData } from '../utils/tool-helpers.js';
 
 const BLOCK_ANNOTATIONS: Record<string, string> = {
   head: 'Add custom <meta> tags, additional CSS, or other <head> content here',
@@ -47,45 +47,58 @@ function annotateTemplate(template: string): string {
   return annotated;
 }
 
-export function handlePageTemplate() {
-  const data = getComponentData();
-
-  if (!data.pageTemplate) {
-    throw new Error('Page template not found in component data');
+export function handleStyleGet(name: string) {
+  if (!name || typeof name !== 'string') {
+    throw new Error('Style name is required and must be a string');
   }
 
-  const annotated = annotateTemplate(data.pageTemplate);
+  const data = getStyleData();
+  const normalised = name.toLowerCase().trim().replace(/\s+/g, '-');
+  const style = data.styles[normalised as keyof typeof data.styles];
 
-  const content = [
-    `## GOV.UK Frontend Page Template (v${data.version})`,
+  if (!style) {
+    const allStyles = Object.keys(data.styles);
+    const close = allStyles
+      .filter(k => k.includes(normalised) || normalised.includes(k));
+
+    const message = close.length
+      ? `Style "${name}" not found. Did you mean: ${close.join(', ')}?`
+      : `Style "${name}" not found. Available styles: ${allStyles.join(', ')}`;
+
+    throw new Error(message);
+  }
+
+  const parts = [
+    `## ${style.title}`,
+    style.description,
     '',
-    '### How to use',
-    '```nunjucks',
-    '{% extends "govuk/template.njk" %}',
+    'theme' in style && style.theme ? `Theme: ${style.theme}` : '',
     '',
-    '{# Set template variables #}',
-    '{% set serviceName = "My Service" %}',
-    '{% set serviceUrl = "/" %}',
-    '',
-    '{# Add your page content #}',
-    '{% block content %}',
-    '  <h1 class="govuk-heading-l">Page heading</h1>',
-    '{% endblock %}',
-    '```',
-    '',
-    '### Available blocks and variables',
-    TEMPLATE_VARIABLES,
-    '',
-    '### Full template with annotations',
-    '```nunjucks',
-    annotated,
-    '```',
-  ].join('\n');
+    style.content
+  ].filter(Boolean);
+
+  if (normalised === 'page-template') {
+    const componentData = getComponentData();
+
+    if (componentData.pageTemplate) {
+      const annotated = annotateTemplate(componentData.pageTemplate);
+      parts.push(
+        '',
+        '### Annotated template',
+        TEMPLATE_VARIABLES,
+        '```nunjucks',
+        annotated,
+        '```'
+      );
+    }
+  }
+
+  const content = parts.join('\n');
 
   return {
     contents: [
       {
-        uri: 'govuk://page-template',
+        uri: `govuk://style/${normalised}`,
         mimeType: 'text/plain',
         text: content
       }

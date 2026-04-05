@@ -3,9 +3,11 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { handleComponentList } from './resources/list-components.js';
 import { handleComponentGet } from './resources/get-component.js';
-import { handlePageTemplate } from './resources/get-page-template.js';
 import { handlePatternList } from './resources/list-patterns.js';
 import { handlePatternGet } from './resources/get-pattern.js';
+import { handleStyleList } from './resources/list-styles.js';
+import { handleStyleGet } from './resources/get-style.js';
+import { getComponentData, getPatternData, getStyleData } from './utils/tool-helpers.js';
 
 const server = new McpServer({
   name: 'govuk-frontend-mcp',
@@ -28,7 +30,16 @@ try {
   server.registerResource(
     'component',
     new ResourceTemplate('govuk://component/{name}', {
-      list: undefined
+      list: async () => ({
+        resources: Object.keys(getComponentData().components).map(name => ({
+          uri: `govuk://component/${name}`,
+          name,
+        }))
+      }),
+      complete: {
+        name: (value) => Object.keys(getComponentData().components)
+          .filter(n => n.startsWith(value))
+      }
     }),
     {
       description: 'Get a specific GOV.UK Frontend component by name',
@@ -55,7 +66,16 @@ try {
   server.registerResource(
     'pattern',
     new ResourceTemplate('govuk://pattern/{name}', {
-      list: undefined
+      list: async () => ({
+        resources: Object.keys(getPatternData().patterns).map(name => ({
+          uri: `govuk://pattern/${name}`,
+          name,
+        }))
+      }),
+      complete: {
+        name: (value) => Object.keys(getPatternData().patterns)
+          .filter(n => n.startsWith(value))
+      }
     }),
     {
       description: 'Get a specific GOV.UK Design System pattern by name',
@@ -67,15 +87,40 @@ try {
     }
   );
 
-  // Page template
+  // List all styles
   server.registerResource(
-    'page-template',
-    'govuk://page-template',
+    'styles',
+    'govuk://styles',
     {
-      description: 'Get the GOV.UK Frontend base page template',
+      description: 'List all available GOV.UK Design System styles',
       mimeType: 'text/plain'
     },
-    async () => handlePageTemplate()
+    async () => handleStyleList()
+  );
+
+  // Get individual style by name
+  server.registerResource(
+    'style',
+    new ResourceTemplate('govuk://style/{name}', {
+      list: async () => ({
+        resources: Object.keys(getStyleData().styles).map(name => ({
+          uri: `govuk://style/${name}`,
+          name,
+        }))
+      }),
+      complete: {
+        name: (value) => Object.keys(getStyleData().styles)
+          .filter(n => n.startsWith(value))
+      }
+    }),
+    {
+      description: 'Get a specific GOV.UK Design System style by name',
+      mimeType: 'text/plain'
+    },
+    async (_uri, variables) => {
+      const name = variables.name as string;
+      return handleStyleGet(name);
+    }
   );
 
   const transport = new StdioServerTransport();

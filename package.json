@@ -6,7 +6,8 @@
   "scripts": {
     "build:data": "tsx scripts/build-data.ts",
     "build:patterns": "tsx scripts/build-patterns.ts",
-    "build": "npm run build:data && npm run build:patterns && tsc",
+    "build:styles": "tsx scripts/build-styles.ts",
+    "build": "npm run build:data && npm run build:patterns && npm run build:styles && tsc",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts"
   },
