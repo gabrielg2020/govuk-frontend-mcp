@@ -4,6 +4,8 @@ import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { handleComponentList } from './resources/list-components.js';
 import { handleComponentGet } from './resources/get-component.js';
 import { handlePageTemplate } from './resources/get-page-template.js';
+import { handlePatternList } from './resources/list-patterns.js';
+import { handlePatternGet } from './resources/get-pattern.js';
 
 const server = new McpServer({
   name: 'govuk-frontend-mcp',
@@ -35,6 +37,33 @@ try {
     async (_uri, variables) => {
       const name = variables.name as string;
       return handleComponentGet(name);
+    }
+  );
+
+  // List all patterns
+  server.registerResource(
+    'patterns',
+    'govuk://patterns',
+    {
+      description: 'List all available GOV.UK Design System patterns',
+      mimeType: 'text/plain'
+    },
+    async () => handlePatternList()
+  );
+
+  // Get individual pattern by name
+  server.registerResource(
+    'pattern',
+    new ResourceTemplate('govuk://pattern/{name}', {
+      list: undefined
+    }),
+    {
+      description: 'Get a specific GOV.UK Design System pattern by name',
+      mimeType: 'text/plain'
+    },
+    async (_uri, variables) => {
+      const name = variables.name as string;
+      return handlePatternGet(name);
     }
   );
 
