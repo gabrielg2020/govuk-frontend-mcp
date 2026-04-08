@@ -21,12 +21,14 @@ scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-desig
 ## Commands
 
 ```bash
-npm run build:data      # Extract component data from node_modules
-npm run build:patterns  # Fetch pattern data from GitHub
-npm run build:styles    # Fetch style data from GitHub
-npm run build           # build:data + build:patterns + build:styles + compile TypeScript
-npm run dev             # Run in development
+npm run build:data -- <version>       # Extract component data from node_modules (optionally install govuk-frontend@<version> first, unsaved)
+npm run build:patterns -- <branch>    # Fetch pattern data from GitHub (defaults to v5)
+npm run build:styles -- <branch>      # Fetch style data from GitHub (defaults to v5)
+npm run build                         # build:data + build:patterns + build:styles + compile TypeScript
+npm run dev                           # Run in development
 ```
+
+Note: the `--` separator before the branch argument is required — without it, npm swallows the argument and it never reaches the script.
 
 ## Available Resources
 

@@ -1,7 +1,19 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
 
-const BRANCH = 'v5';
+const DEFAULT_BRANCH = 'v5';
+const BRANCH_PATTERN = /^[A-Za-z0-9._/-]+$/;
+
+function parseBranchArg(): string {
+  const raw = (process.argv[2] ?? '').trim();
+  if (!raw) return DEFAULT_BRANCH;
+  if (!BRANCH_PATTERN.test(raw)) {
+    throw new Error(`Invalid branch name "${raw}": only letters, digits, dots, underscores, slashes and hyphens are allowed.`);
+  }
+  return raw;
+}
+
+const BRANCH = parseBranchArg();
 const GITHUB_API_BASE = 'https://api.github.com/repos/alphagov/govuk-design-system';
 const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/alphagov/govuk-design-system';
 const PATTERNS_PATH = 'src/patterns';
@@ -77,7 +89,7 @@ async function fetchDirectoryListing(): Promise<DirectoryEntry[]> {
   const url = `${GITHUB_API_BASE}/contents/${PATTERNS_PATH}?ref=${BRANCH}`;
   const response = await fetch(url, { headers });
   if (!response.ok) {
-    throw new Error(`Failed to fetch pattern directory listing: ${response.status} ${response.statusText}`);
+    throw new Error(`Failed to fetch patterns from branch "${BRANCH}": HTTP ${response.status} ${response.statusText}`);
   }
   const entries = (await response.json()) as DirectoryEntry[];
   return entries.filter(entry => entry.type === 'dir');
@@ -87,7 +99,7 @@ async function fetchPatternMarkdown(name: string): Promise<string> {
   const url = `${GITHUB_RAW_BASE}/${BRANCH}/${PATTERNS_PATH}/${name}/index.md`;
   const response = await fetch(url, { headers: { 'User-Agent': 'govuk-frontend-mcp' } });
   if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`);
+    throw new Error(`HTTP ${response.status} ${response.statusText}`);
   }
   return response.text();
 }
@@ -130,7 +142,7 @@ async function main() {
     console.log(`Skipped ${skipped.length} patterns: ${skipped.join(', ')}`);
   }
 
-  const output = { version: BRANCH, patterns };
+  const output = { version: BRANCH, branch: BRANCH, patterns };
 
   try {
     const outputPath = join(process.cwd(), 'src/data/patterns.json');

@@ -1,5 +1,32 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
+import { spawnSync } from 'child_process';
+
+const VERSION_PATTERN = /^[A-Za-z0-9._^~/-]+$/;
+
+function parseVersionArg(): string | undefined {
+  const raw = (process.argv[2] ?? '').trim();
+  if (!raw) return undefined;
+  if (!VERSION_PATTERN.test(raw)) {
+    throw new Error(`Invalid version "${raw}": only letters, digits, dots, underscores, carets, tildes, slashes and hyphens are allowed.`);
+  }
+  return raw;
+}
+
+const REQUESTED_VERSION = parseVersionArg();
+
+if (REQUESTED_VERSION) {
+  console.log(`Installing govuk-frontend@${REQUESTED_VERSION} (temporary, not saved to package.json)...`);
+  const result = spawnSync(
+    'npm',
+    ['install', `govuk-frontend@${REQUESTED_VERSION}`, '--no-save', '--no-package-lock'],
+    { stdio: 'inherit', shell: false }
+  );
+  if (result.status !== 0) {
+    console.error(`Failed to install govuk-frontend@${REQUESTED_VERSION}: npm exited with status ${result.status ?? 'unknown'}`);
+    process.exit(1);
+  }
+}
 
 const GOVUK_PACKAGE_PATH = join(process.cwd(), 'node_modules/govuk-frontend/package.json');
 const GOVUK_PATH = join(
