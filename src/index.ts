@@ -1,3 +1,6 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -7,11 +10,17 @@ import { handlePatternList } from './resources/list-patterns.js';
 import { handlePatternGet } from './resources/get-pattern.js';
 import { handleStyleList } from './resources/list-styles.js';
 import { handleStyleGet } from './resources/get-style.js';
+import { handleVersionGet } from './resources/get-version.js';
 import { getComponentData, getPatternData, getStyleData } from './utils/tool-helpers.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(
+  readFileSync(join(__dirname, '../package.json'), 'utf8')
+) as { version: string };
 
 const server = new McpServer({
   name: 'govuk-frontend-mcp',
-  version: '6.1.0',
+  version: pkg.version,
 });
 
 try {
@@ -121,6 +130,17 @@ try {
       const name = variables.name as string;
       return handleStyleGet(name);
     }
+  );
+
+  // Version metadata
+  server.registerResource(
+    'version',
+    'govuk://version',
+    {
+      description: 'Version metadata for the MCP server, the wrapped govuk-frontend package, and the design-system branches used for patterns and styles',
+      mimeType: 'application/json'
+    },
+    async () => handleVersionGet()
   );
 
   const transport = new StdioServerTransport();

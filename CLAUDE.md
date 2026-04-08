@@ -39,6 +39,7 @@ Note: the `--` separator before the branch argument is required — without it, 
 - `govuk://pattern/{name}` - Get specific pattern guidance
 - `govuk://styles` - List all available Design System styles
 - `govuk://style/{name}` - Get specific style guidance (`govuk://style/page-template` includes the annotated Nunjucks template)
+- `govuk://version` - Version metadata for the server, components package and design-system branches
 
 ## Adding a New Resource
 

@@ -1,0 +1,41 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { getComponentData, getPatternData, getStyleData } from '../utils/tool-helpers.js';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(
+  readFileSync(join(__dirname, '../../package.json'), 'utf8')
+) as { version: string };
+
+export function handleVersionGet() {
+  const componentData = getComponentData();
+  const patternData = getPatternData() as { version?: string; branch?: string };
+  const styleData = getStyleData() as { version?: string; branch?: string };
+
+  const payload = {
+    server: pkg.version,
+    components: {
+      source: 'govuk-frontend npm package',
+      version: componentData.version
+    },
+    patterns: {
+      source: 'alphagov/govuk-design-system',
+      branch: patternData.branch ?? patternData.version ?? 'unknown'
+    },
+    styles: {
+      source: 'alphagov/govuk-design-system',
+      branch: styleData.branch ?? styleData.version ?? 'unknown'
+    }
+  };
+
+  return {
+    contents: [
+      {
+        uri: 'govuk://version',
+        mimeType: 'application/json',
+        text: JSON.stringify(payload, null, 2)
+      }
+    ]
+  };
+}
