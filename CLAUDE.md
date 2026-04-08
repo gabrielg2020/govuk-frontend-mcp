@@ -25,6 +25,7 @@ npm run build:data -- <version>       # Extract component data from node_modules
 npm run build:patterns -- <branch>    # Fetch pattern data from GitHub (defaults to v5)
 npm run build:styles -- <branch>      # Fetch style data from GitHub (defaults to v5)
 npm run build                         # build:data + build:patterns + build:styles + compile TypeScript
+npm run typecheck                     # Type-check src/ and scripts/ without emitting
 npm run dev                           # Run in development
 ```
 
