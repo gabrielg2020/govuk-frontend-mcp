@@ -1,2 +1,6 @@
 node_modules/
 dist/
+
+# Local debug output
+*.log
+logs.md

@@ -3,15 +3,20 @@
   "version": "0.1.0",
   "description": "An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System patterns and styles as resources.",
   "main": "dist/index.js",
+  "files": [
+    "dist"
+  ],
   "bin": {
-    "govuk-frontend-mcp": "./dist/index.js"
+    "govuk-frontend-mcp": "dist/index.js"
   },
   "type": "module",
   "scripts": {
+    "clean": "rm -rf dist",
     "build:data": "tsx scripts/build-data.ts",
     "build:patterns": "tsx scripts/build-patterns.ts",
     "build:styles": "tsx scripts/build-styles.ts",
-    "build": "npm run build:data && npm run build:patterns && npm run build:styles && tsc",
+    "build": "npm run clean && npm run build:data && npm run build:patterns && npm run build:styles && tsc",
+    "prepublishOnly": "npm run build",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts"
@@ -36,6 +41,9 @@
   "homepage": "https://github.com/gabrielg2020/govuk-frontend-mcp#readme",
   "bugs": {
     "url": "https://github.com/gabrielg2020/govuk-frontend-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.20"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

@@ -1,5 +1,7 @@
 # govuk-frontend-mcp
 
+[![npm version](https://img.shields.io/npm/v/govuk-frontend-mcp.svg)](https://www.npmjs.com/package/govuk-frontend-mcp)
+
 An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System patterns and styles as resources.
 
 > **Note:** This is an unofficial, third-party tool and is not affiliated with or endorsed by GOV.UK or the UK Government.
