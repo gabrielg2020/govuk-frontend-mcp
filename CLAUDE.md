@@ -26,11 +26,14 @@ npm run build:data -- <version>       # Extract component data from node_modules
 npm run build:patterns -- <branch>    # Fetch pattern data from GitHub (defaults to v5)
 npm run build:styles -- <branch>      # Fetch style data from GitHub (defaults to v5)
 npm run build                         # clean + build:data + build:patterns + build:styles + compile TypeScript
-npm run typecheck                     # Type-check src/ and scripts/ without emitting
+npm run typecheck                     # Type-check src/, scripts/ and test/ without emitting
+npm test                              # Smoke test the server over stdio (test/resources.test.ts)
 npm run dev                           # Run in development
 ```
 
 Note: the `--` separator before the branch argument is required — without it, npm swallows the argument and it never reaches the script.
+
+CI (`.github/workflows/ci.yml`) runs `typecheck`, `test` and `npx tsc` on the minimum supported and current LTS Node versions. It never runs `npm run build`, which refetches live data.
 
 ## Available Resources
 
