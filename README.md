@@ -42,19 +42,29 @@ npm install
 npm run build
 ```
 
-The build step fetches data from both sources and compiles TypeScript, so it must be run before starting the server.
+The build step compiles TypeScript using the data committed in `src/data/`, so it needs no network access. Run it before starting the server.
 
-## Building against a different version or branch
-
-By default, `npm run build` uses the `govuk-frontend` version pinned in `package.json` and the `main` branch of `govuk-design-system`. You can override either independently:
+## Refreshing the data
 
 ```bash
-npm run build:data -- 6.1.0       # build components from govuk-frontend@6.0.0
+npm run build:all-data   # refresh components, patterns and styles in src/data/
+```
+
+This uses the `govuk-frontend` version in `node_modules` and the `main` branch of `govuk-design-system`, so run `npm ci` first. Patterns and styles need network access. Review and commit the changes to `src/data/`, then run `npm run build`.
+
+If any page or component cannot be fetched or processed, the command stops with an error that names each one, and leaves that data file unchanged. Files refreshed earlier in the same run keep their new data.
+
+### Using a different version or branch
+
+`build:all-data` takes no arguments. To use another version or branch, run the individual scripts:
+
+```bash
+npm run build:data -- 6.1.0       # build components from govuk-frontend@6.1.0
 npm run build:patterns -- v5      # fetch patterns from the v5 branch
 npm run build:styles -- v5        # fetch styles from the v5 branch
 ```
 
-`build:data` installs the requested version with `npm install --no-save --no-package-lock`, so your `package.json` is not modified.
+`build:data` installs the requested version with `npm install --no-save --no-package-lock`, so your `package.json` is not modified. Run `npm ci` afterwards to go back to the pinned version.
 
 Heads-up: the `--` separator before the argument is required. Without it, npm swallows the value and the script never sees it.
 
@@ -81,10 +91,10 @@ Replace the path with the absolute path to `dist/index.js` in your checkout. Res
 npm run dev         # run the server with tsx, no build step
 npm run start       # run the compiled server from dist/
 npm run typecheck   # type-check src/, scripts/ and test/ without emitting
-npm test            # smoke test the server over stdio
+npm test            # run the tests, including a smoke test of the server over stdio
 ```
 
-CI runs the type-check, smoke test and a compile on every pull request and push to `main`. It uses the committed data rather than refetching it.
+CI runs the type-check, tests and build on every pull request and push to `main`. Publishing to npm runs the same steps first. Both use the committed data rather than refetching it.
 
 ## Licence
 

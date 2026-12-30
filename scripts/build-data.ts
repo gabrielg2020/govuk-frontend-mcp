@@ -3,6 +3,8 @@ import { join } from 'path';
 import { spawnSync } from 'child_process';
 import { selectExamples } from './component-examples.js';
 import type { ComponentExample, Fixture } from './component-examples.js';
+import { parseMacroOptions } from './component-options.js';
+import type { MacroOption } from './component-options.js';
 
 const VERSION_PATTERN = /^[A-Za-z0-9._^~/-]+$/;
 
@@ -57,14 +59,6 @@ try {
   process.exit(1);
 }
 
-type MacroOption = {
-  name: string;
-  type: string;
-  required: boolean;
-  description: string;
-  params?: MacroOption[];
-};
-
 type Component = {
   name: string;
   macroName: string;
@@ -100,23 +94,37 @@ try {
 
 const components: Record<string, Component> = {};
 const skipped: string[] = [];
+const failures: string[] = [];
 
 for (const name of componentDirs) {
   const optionsPath = join(GOVUK_PATH, name, 'macro-options.json');
+  if (!existsSync(optionsPath)) {
+    skipped.push(name);
+    continue;
+  }
+
   const macroName = toMacroName(name);
-  const examples = loadExamples(name, macroName);
   try {
-    const options: MacroOption[] = JSON.parse(readFileSync(optionsPath, 'utf8'));
     components[name] = {
       name,
       macroName,
       importPath: `govuk/components/${name}/macro.njk`,
-      options,
-      examples,
+      options: parseMacroOptions(readFileSync(optionsPath, 'utf8')),
+      examples: loadExamples(name, macroName),
     };
   } catch (error) {
-    skipped.push(name);
+    failures.push(`- ${name}: ${error instanceof Error ? error.message : String(error)}`);
   }
+}
+
+if (failures.length > 0) {
+  console.error(`Error: Could not process ${failures.length} components:\n${failures.join('\n')}`);
+  process.exit(1);
+}
+
+if (Object.keys(components).length === 0) {
+  console.error('Error: No components found in:', GOVUK_PATH);
+  process.exit(1);
 }
 
 function resolveComponentParams(options: MacroOption[]): MacroOption[] {
@@ -154,6 +162,10 @@ const TEMPLATE_PATH = join(
 );
 
 const pageTemplate = readFileSync(TEMPLATE_PATH, 'utf-8');
+if (!pageTemplate.trim()) {
+  console.error('Error: Page template is empty:', TEMPLATE_PATH);
+  process.exit(1);
+}
 
 const output = { version: GOVUK_VERSION, components, pageTemplate };
 

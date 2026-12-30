@@ -18,6 +18,7 @@ src/
 test/                     # node:test tests, run against the server over stdio
 
 scripts/component-examples.ts # Selects and formats component examples from govuk-frontend fixtures
+scripts/component-options.ts  # Parses and validates component macro options
 scripts/guidance-content.ts   # Fetches and renders the examples, tables and notices in design system pages, for patterns and styles
 scripts/build-data.ts     # Extracts data from govuk-frontend package
 scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, main branch)
@@ -31,15 +32,18 @@ npm run clean                         # Remove the dist/ directory
 npm run build:data -- <version>       # Extract component data from node_modules (optionally install govuk-frontend@<version> first, unsaved)
 npm run build:patterns -- <branch>    # Fetch pattern data from GitHub (defaults to main)
 npm run build:styles -- <branch>      # Fetch style data from GitHub (defaults to main)
-npm run build                         # clean + build:data + build:patterns + build:styles + compile TypeScript
+npm run build:all-data                # Refresh all three data files (build:data + build:patterns + build:styles, takes no arguments)
+npm run build                         # clean + compile TypeScript from the committed data, no network access
 npm run typecheck                     # Type-check src/, scripts/ and test/ without emitting
-npm test                              # Smoke test the server over stdio (test/resources.test.ts)
+npm test                              # Run the tests, including smoke tests of the server over stdio
 npm run dev                           # Run in development
 ```
 
 Note: the `--` separator before the branch argument is required — without it, npm swallows the argument and it never reaches the script.
 
-CI (`.github/workflows/ci.yml`) runs `typecheck`, `test` and `npx tsc` on the minimum supported and current LTS Node versions. It never runs `npm run build`, which refetches live data.
+CI (`.github/workflows/ci.yml`) runs `typecheck`, `test` and `build` on the minimum supported and current LTS Node versions. `prepublishOnly` runs the same three steps, so releases contain the committed data.
+
+The data scripts exit with an error that names every page or component that is missing, empty or invalid, and leave their data file unchanged.
 
 ## Available Resources
 

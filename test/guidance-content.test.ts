@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { afterEach, describe, it, mock } from 'node:test';
 import {
-  fetchPages,
+  assertComplete,
+  fetchFiles,
   fetchSources,
   listSourcePaths,
   mapWithLimit,
@@ -236,11 +237,43 @@ describe('fetching', () => {
 
   it('fails when an example cannot be fetched', async () => {
     mock.method(globalThis, 'fetch', async () => new Response('', { status: 404 }));
-    await assert.rejects(fetchSources('abc123', [EXAMPLE_CALL]), /Failed to fetch src\/patterns\/names\/default\/index\.njk.*404/);
+    await assert.rejects(fetchSources('abc123', [EXAMPLE_CALL]), /src\/patterns\/names\/default\/index\.njk: HTTP 404/);
   });
 
-  it('reports pages that cannot be fetched without rejecting', async () => {
-    mock.method(globalThis, 'fetch', async () => new Response('', { status: 500 }));
-    assert.equal((await fetchPages('abc123', ['src/patterns/names/index.md']))[0].status, 'rejected');
+  it('names every file that is missing, empty or unreachable', async () => {
+    mock.method(globalThis, 'fetch', async (url: string) => {
+      if (url.endsWith('missing.md')) return new Response('', { status: 404 });
+      if (url.endsWith('empty.md')) return new Response(' \n');
+      if (url.endsWith('offline.md')) throw new TypeError('fetch failed');
+      return new Response('content');
+    });
+
+    await assert.rejects(fetchFiles('abc123', ['missing.md', 'fine.md', 'empty.md', 'offline.md']), {
+      message: [
+        '3 of 4 files could not be fetched at abc123:',
+        '- empty.md: file is empty',
+        '- missing.md: HTTP 404',
+        '- offline.md: fetch failed'
+      ].join('\n')
+    });
+  });
+});
+
+describe('assertComplete', () => {
+  const page = { title: 'Names', content: 'Ask for names' };
+
+  it('accepts pages with a title and content', () => {
+    assert.doesNotThrow(() => assertComplete('patterns', { names: page }));
+  });
+
+  it('rejects an empty collection', () => {
+    assert.throws(() => assertComplete('patterns', {}), /No patterns found/);
+  });
+
+  it('names every page without a title or content', () => {
+    assert.throws(
+      () => assertComplete('styles', { names: page, colour: { ...page, title: '' }, layout: { ...page, content: ' ' } }),
+      /Missing title or content in styles: colour, layout$/
+    );
   });
 });
