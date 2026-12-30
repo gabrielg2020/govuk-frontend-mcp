@@ -133,7 +133,11 @@ npm run build:component-guidance -- v5   # fetch component guidance from the v5 
 
 `build:data` installs the requested version with `npm install --no-save --no-package-lock`, so your `package.json` is not modified. Run `npm ci` afterwards to go back to the pinned version.
 
-Heads-up: the `--` separator before the argument is required. Without it, npm swallows the value and the script never sees it.
+## Contributing
+
+AI tools are allowed, but a human must check and test every change before it is merged. Read the [AI code of conduct](AI_CODE_OF_CONDUCT.md) before you open a pull request.
+
+Instructions for coding agents are in [AGENTS.md](AGENTS.md).
 
 ## Licence
 
