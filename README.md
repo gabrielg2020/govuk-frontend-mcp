@@ -37,6 +37,8 @@ Sass design tokens, component JavaScript behaviours and GOV.UK Service Manual co
 
 ## Setup
 
+You need Node.js 22.12 or later.
+
 ```bash
 npm install
 npm run build
