@@ -1,3 +1,5 @@
+import { isRetired } from '../utils/guidance-pages.js';
+import type { GuidancePage } from '../utils/guidance-pages.js';
 import { stripCode } from '../utils/markdown.js';
 import { getComponentData, getComponentGuidance, getPatternData, getStyleData } from '../utils/tool-helpers.js';
 import type { ComponentOption } from '../utils/tool-helpers.js';
@@ -14,8 +16,6 @@ type SearchEntry = SearchResult & {
   descriptionWords: string[];
   bodyWords: string[];
 };
-
-type GuidancePage = { content: string; theme?: string };
 
 type Score = {
   isDemoted: boolean;
@@ -58,11 +58,6 @@ function flattenOptions(options: ComponentOption[]): string {
   return options
     .map(option => `${option.name} ${option.description} ${flattenOptions(option.params ?? [])}`)
     .join(' ');
-}
-
-// Upstream leaves retired pages, which only point to their replacements, out of its themed navigation
-function isRetired({ theme }: GuidancePage): boolean {
-  return !theme;
 }
 
 const RETIRED_PATTERNS = Object.values(getPatternData().patterns).filter(isRetired);

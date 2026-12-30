@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 import type { EntryType } from '../src/services/catalogue.js';
 import { searchGovuk } from '../src/services/search.js';
 import { SYNONYMS } from '../src/services/synonyms.js';
+import { isRetired } from '../src/utils/guidance-pages.js';
 import { getComponentData, getComponentGuidance, getPatternData } from '../src/utils/tool-helpers.js';
 
 function findRank(query: string, type: EntryType, name: string): number {
@@ -71,7 +72,7 @@ describe('search relevance', () => {
 
   it('finds retired pages first by name', () => {
     for (const [name, page] of Object.entries(getPatternData().patterns)) {
-      if (!('theme' in page)) assertRank(name, 'pattern', name, 1);
+      if (isRetired(page)) assertRank(name, 'pattern', name, 1);
     }
   });
 });

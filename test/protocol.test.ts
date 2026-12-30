@@ -43,7 +43,7 @@ for (const [generation, era, options] of generations) {
       assert.equal(client.getProtocolEra(), era);
       assert.equal(client.getServerVersion()?.name, pkg.name);
       assert.equal(client.getServerVersion()?.version, pkg.version);
-      assert.match(client.getInstructions() ?? '', /search_govuk.*get_govuk/s);
+      assert.match(client.getInstructions() ?? '', /get_govuk.*search_govuk/s);
     });
 
     it('lists and calls the tools', async () => {

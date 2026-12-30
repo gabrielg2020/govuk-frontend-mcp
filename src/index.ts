@@ -66,7 +66,12 @@ function createServer(): McpServer {
     name: 'govuk-frontend-mcp',
     version: pkg.version,
   }, {
-    instructions: 'Look up GOV.UK Frontend components and GOV.UK Design System patterns and styles. Call search_govuk to find the type and exact name of what you need, then get_govuk for its guidance and, for components, its options and examples.',
+    instructions: [
+      'Before writing or changing a GOV.UK page, form or Nunjucks template, look up each GOV.UK Frontend component you use with get_govuk, including simple ones such as buttons, and start from its examples rather than from memory.',
+      'If you do not know the exact name, find it with search_govuk.',
+      'When asking users for something, such as a name, address or date, also check for a GOV.UK Design System pattern.',
+      'get_govuk returns guidance for components, patterns and styles, plus options and examples for components.'
+    ].join(' '),
   });
 
   // List all components
