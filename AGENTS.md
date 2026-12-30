@@ -82,7 +82,7 @@ After `build:data` with a version, run `npm ci` to go back to the pinned version
 - `registerEntries` turns the not-found errors from `findEntry` into the invalid params error (`-32602`) that the specification requires. Any other error in a resource handler becomes an internal error
 - The server instructions in `src/index.ts` say when to look things up, because some clients show the model only these and the tool names at first. Keep them short, with the most important sentence first
 - `get_govuk` reuses the resource handlers, so change formatting there
-- Look entries up by name with `findEntry` from `src/utils/lookup.ts`
+- Look entries up by name with `findEntry` from `src/utils/lookup.ts`. Components can also be found by the name of their guidance page, such as `text-input` for `input`
 - Errors thrown in resource handlers are returned to the client automatically. `get_govuk` catches them and returns an error result
 - In search, name and title matches outrank description matches, which outrank body matches. A whole alias ranks just below a name or title that matches as many words
 - Retired pattern pages, which only point to a replacement, rank last unless the query is their exact name or title. Their replacements are also found by the old title. `isRetired` in `src/utils/guidance-pages.ts` identifies them by their missing theme

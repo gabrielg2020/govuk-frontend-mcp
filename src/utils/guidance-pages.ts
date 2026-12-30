@@ -7,6 +7,11 @@ const RENAMED_PAGES: Record<string, string> = {
   input: 'text-input'
 };
 
+// Lets people and models use the design system's name for a component
+export const COMPONENT_ALIASES: ReadonlyMap<string, string> = new Map(
+  Object.entries(RENAMED_PAGES).map(([componentName, pageName]) => [pageName, componentName])
+);
+
 export function getGuidancePageName(componentName: string): string {
   return RENAMED_PAGES[componentName] ?? componentName;
 }
