@@ -1,7 +1,7 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
 
-const DEFAULT_BRANCH = 'v5';
+const DEFAULT_BRANCH = 'main';
 const BRANCH_PATTERN = /^[A-Za-z0-9._/-]+$/;
 
 function parseBranchArg(): string {
@@ -70,14 +70,17 @@ function parseFrontmatter(raw: string): { frontmatter: StyleFrontmatter; body: s
 }
 
 function cleanMarkdown(body: string): string {
-  // 0. Convert {% raw %}...{% endraw %} blocks into fenced code blocks
-  let cleaned = body.replace(
-    /\{%-?\s*raw\s*-?%\}\s*\n?([\s\S]*?)\{%-?\s*endraw\s*-?%\}/g,
-    (_match, inner: string) => `\`\`\`njk\n${inner.trim()}\n\`\`\``
-  );
+  // Keep the contents of {% raw %} blocks as they are: these are code samples
+  return body
+    .split(/\{%-?\s*raw\s*-?%\}\n?([\s\S]*?)\{%-?\s*endraw\s*-?%\}\n?/)
+    .map((part, index) => index % 2 === 1 ? part : cleanNunjucks(part))
+    .join('')
+    .trim();
+}
 
+function cleanNunjucks(source: string): string {
   // 1. Remove {% from ... %} import lines
-  cleaned = cleaned.replace(/^\{%-?\s*from\s+.*-?%\}\s*\n?/gm, '');
+  let cleaned = source.replace(/^\{%-?\s*from\s+.*-?%\}\s*\n?/gm, '');
 
   // 2. Replace {{ example({ ... }) }} calls with placeholders
   cleaned = cleaned.replace(
@@ -97,15 +100,32 @@ function cleanMarkdown(body: string): string {
     (_match, text: string) => `> ${text}`
   );
 
+  // 3b. Convert {% call govukInsetText() %} blocks into blockquotes
+  cleaned = cleaned.replace(
+    /^\{%-?\s*call\s+govukInsetText\(\)\s*-?%\}\s*([\s\S]*?)\s*\{%-?\s*endcall\s*-?%\}/gm,
+    (_match, text: string) => text.replace(/^/gm, '> ')
+  );
+
+  // 3c. Convert page template option groups and options into headings
+  cleaned = cleaned.replace(
+    /^\{%-?\s*call\(options\)\s*nunjucksOptions\("([^"]*)"\)\s*-?%\}\n?/gm,
+    (_match, title: string) => `#### ${title}\n\n`
+  );
+  cleaned = cleaned.replace(
+    /^\{%-?\s*call\s+addNunjucksOption\(options, '(\w+)', '(\w+)'\)\s*-?%\}\n?/gm,
+    (_match, name: string, type: string) => `##### \`${name}\` (${type})\n\n`
+  );
+  cleaned = cleaned.replace(/^\{%-?\s*endcall\s*-?%\}\n?/gm, '');
+
   // 4. Strip {% include "..." %} lines
   cleaned = cleaned.replace(/^\{%-?\s*include\s+.*-?%\}\s*\n?/gm, '');
 
   // 5. Strip {% set variableName %}...{% endset %} blocks (multiline)
   cleaned = cleaned.replace(/\{%-?\s*set\s+\w+\s*-?%\}[\s\S]*?\{%-?\s*endset\s*-?%\}\s*\n?/g, '');
 
-  // 6. Strip {{ govukTable(...) }} and {{ govukDetails(...) }} macro calls
+  // 6. Strip {{ govukTable(...) }}, {{ colourTable(...) }} and {{ govukDetails(...) }} macro calls
   cleaned = cleaned.replace(
-    /\{\{\s*govukTable\([\s\S]*?\)\s*\}\}/g,
+    /\{\{\s*(?:govukTable|colourTable)\([\s\S]*?\)\s*\}\}/g,
     '[Table: see Design System]'
   );
   cleaned = cleaned.replace(
@@ -119,6 +139,9 @@ function cleanMarkdown(body: string): string {
     '[Table: refer to the GOV.UK Design System website for visual reference]'
   );
 
+  // 7b. Strip HTML comments
+  cleaned = cleaned.replace(/<!--[\s\S]*?-->\s*\n?/g, '');
+
   // 8. Strip any remaining {{ ... }} Nunjucks expressions
   cleaned = cleaned.replace(/\{\{[\s\S]*?\}\}/g, '');
 
@@ -128,11 +151,21 @@ function cleanMarkdown(body: string): string {
   // 9. Clean up excessive blank lines (3+ newlines to 2)
   cleaned = cleaned.replace(/\n{3,}/g, '\n\n');
 
-  return cleaned.trim();
+  return cleaned;
 }
 
-async function fetchDirectoryListing(): Promise<DirectoryEntry[]> {
-  const url = `${GITHUB_API_BASE}/contents/${STYLES_PATH}?ref=${BRANCH}`;
+async function fetchCommit(): Promise<string> {
+  const response = await fetch(`${GITHUB_API_BASE}/commits/${BRANCH}`, {
+    headers: { ...headers, Accept: 'application/vnd.github.sha' },
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to resolve branch "${BRANCH}": HTTP ${response.status} ${response.statusText}`);
+  }
+  return (await response.text()).trim();
+}
+
+async function fetchDirectoryListing(commit: string): Promise<DirectoryEntry[]> {
+  const url = `${GITHUB_API_BASE}/contents/${STYLES_PATH}?ref=${commit}`;
   const response = await fetch(url, { headers });
   if (!response.ok) {
     throw new Error(`Failed to fetch styles from branch "${BRANCH}": HTTP ${response.status} ${response.statusText}`);
@@ -141,8 +174,8 @@ async function fetchDirectoryListing(): Promise<DirectoryEntry[]> {
   return entries.filter(entry => entry.type === 'dir');
 }
 
-async function fetchStyleMarkdown(name: string): Promise<string> {
-  const url = `${GITHUB_RAW_BASE}/${BRANCH}/${STYLES_PATH}/${name}/index.md`;
+async function fetchStyleMarkdown(commit: string, name: string): Promise<string> {
+  const url = `${GITHUB_RAW_BASE}/${commit}/${STYLES_PATH}/${name}/index.md`;
   const response = await fetch(url, { headers: { 'User-Agent': 'govuk-frontend-mcp' } });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} ${response.statusText}`);
@@ -151,11 +184,13 @@ async function fetchStyleMarkdown(name: string): Promise<string> {
 }
 
 async function main() {
+  let commit: string;
   let directories: DirectoryEntry[];
   try {
-    directories = await fetchDirectoryListing();
+    commit = await fetchCommit();
+    directories = await fetchDirectoryListing(commit);
   } catch (error) {
-    console.error('Error: Could not fetch styles directory listing.', error);
+    console.error('Error: Could not fetch styles commit or directory listing.', error);
     process.exit(1);
   }
 
@@ -164,7 +199,7 @@ async function main() {
 
   for (const dir of directories) {
     try {
-      const raw = await fetchStyleMarkdown(dir.name);
+      const raw = await fetchStyleMarkdown(commit, dir.name);
       const { frontmatter, body } = parseFrontmatter(raw);
       const content = cleanMarkdown(body);
 
@@ -191,12 +226,12 @@ async function main() {
     console.log(`Skipped ${skipped.length} styles: ${skipped.join(', ')}`);
   }
 
-  const output = { version: BRANCH, branch: BRANCH, styles };
+  const output = { version: BRANCH, branch: BRANCH, commit, styles };
 
   try {
     const outputPath = join(process.cwd(), 'src/data/styles.json');
     writeFileSync(outputPath, JSON.stringify(output, null, 2));
-    console.log(`✓ Built ${Object.keys(styles).length} styles from govuk-design-system ${BRANCH}`);
+    console.log(`✓ Built ${Object.keys(styles).length} styles from govuk-design-system ${BRANCH} (${commit})`);
   } catch (error) {
     console.error('Error writing styles.json:', error);
     process.exit(1);

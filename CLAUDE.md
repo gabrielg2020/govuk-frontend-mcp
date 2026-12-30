@@ -18,8 +18,8 @@ src/
 test/                     # node:test tests, run against the server over stdio
 
 scripts/build-data.ts     # Extracts data from govuk-frontend package
-scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, v5 branch)
-scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-design-system, v5 branch)
+scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, main branch)
+scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-design-system, main branch)
 ```
 
 ## Commands
@@ -27,8 +27,8 @@ scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-desig
 ```bash
 npm run clean                         # Remove the dist/ directory
 npm run build:data -- <version>       # Extract component data from node_modules (optionally install govuk-frontend@<version> first, unsaved)
-npm run build:patterns -- <branch>    # Fetch pattern data from GitHub (defaults to v5)
-npm run build:styles -- <branch>      # Fetch style data from GitHub (defaults to v5)
+npm run build:patterns -- <branch>    # Fetch pattern data from GitHub (defaults to main)
+npm run build:styles -- <branch>      # Fetch style data from GitHub (defaults to main)
 npm run build                         # clean + build:data + build:patterns + build:styles + compile TypeScript
 npm run typecheck                     # Type-check src/, scripts/ and test/ without emitting
 npm test                              # Smoke test the server over stdio (test/resources.test.ts)
@@ -47,7 +47,7 @@ CI (`.github/workflows/ci.yml`) runs `typecheck`, `test` and `npx tsc` on the mi
 - `govuk://pattern/{name}` - Get specific pattern guidance
 - `govuk://styles` - List all available Design System styles
 - `govuk://style/{name}` - Get specific style guidance (`govuk://style/page-template` includes the annotated Nunjucks template)
-- `govuk://version` - Version metadata for the server, components package and design-system branches
+- `govuk://version` - Version metadata for the server, components package and design-system branches and commits
 
 ## Available Tools
 
@@ -123,6 +123,6 @@ npm run build
 - Component lookup needs type assertion: `data.components[name as keyof typeof data.components]`
 - `components.json` is generated - run `npm run build:data` to regenerate
 - `patterns.json` is generated - run `npm run build:patterns` to regenerate (requires network access)
-- Pattern and style data is fetched from the `v5` branch of `alphagov/govuk-design-system`
+- Pattern and style data is fetched from the `main` branch of `alphagov/govuk-design-system`
 - `styles.json` is generated - run `npm run build:styles` to regenerate (requires network access)
 - Errors thrown in handlers will be returned to the client automatically

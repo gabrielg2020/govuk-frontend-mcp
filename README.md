@@ -11,7 +11,7 @@ An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System p
 Data is pulled from two independent sources, each with its own release cadence:
 
 - **Components** come from the [`govuk-frontend`](https://www.npmjs.com/package/govuk-frontend) npm package.
-- **Patterns and styles** come from the [`alphagov/govuk-design-system`](https://github.com/alphagov/govuk-design-system) GitHub repository, from the `v5` branch by default.
+- **Patterns and styles** come from the [`alphagov/govuk-design-system`](https://github.com/alphagov/govuk-design-system) GitHub repository, from the `main` branch by default.
 
 These are separate projects with separate versioning — do not expect a single version number to describe both.
 
@@ -46,12 +46,12 @@ The build step fetches data from both sources and compiles TypeScript, so it mus
 
 ## Building against a different version or branch
 
-By default, `npm run build` uses the `govuk-frontend` version pinned in `package.json` and the `v5` branch of `govuk-design-system`. You can override either independently:
+By default, `npm run build` uses the `govuk-frontend` version pinned in `package.json` and the `main` branch of `govuk-design-system`. You can override either independently:
 
 ```bash
 npm run build:data -- 6.1.0       # build components from govuk-frontend@6.0.0
-npm run build:patterns -- main    # fetch patterns from the main branch
-npm run build:styles -- main      # fetch styles from the main branch
+npm run build:patterns -- v5      # fetch patterns from the v5 branch
+npm run build:styles -- v5        # fetch styles from the v5 branch
 ```
 
 `build:data` installs the requested version with `npm install --no-save --no-package-lock`, so your `package.json` is not modified.

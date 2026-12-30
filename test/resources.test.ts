@@ -67,6 +67,26 @@ test('version resource reports the package version', async (): Promise<void> => 
   assert.equal(version.server, pkg.version);
 });
 
+test('version resource reports the design-system commits', async (): Promise<void> => {
+  const { patterns, styles } = JSON.parse(await readText('govuk://version')) as
+    Record<'patterns' | 'styles', { branch: string; commit: string }>;
+
+  assert.match(patterns.commit, /^[0-9a-f]{40}$/);
+  assert.match(styles.commit, /^[0-9a-f]{40}$/);
+  assert.equal(patterns.commit, patternData.commit);
+  assert.equal(styles.commit, styleData.commit);
+});
+
+test('guidance has no leftover Nunjucks outside code samples', (): void => {
+  const entries = Object.entries({ ...patternData.patterns, ...styleData.styles });
+
+  for (const [name, { content }] of entries) {
+    const prose = content.replace(/^```[\s\S]*?^```/gm, '');
+    assert.doesNotMatch(prose, /\{%|\{\{/, `${name} has leftover Nunjucks`);
+    assert.doesNotMatch(content, /^```\w*\n\s*```/m, `${name} has an empty code sample`);
+  }
+});
+
 test('unknown component is rejected with the available names', async (): Promise<void> => {
   const [knownName] = Object.keys(componentData.components);
 
