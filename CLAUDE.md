@@ -18,6 +18,7 @@ src/
 test/                     # node:test tests, run against the server over stdio
 
 scripts/component-examples.ts # Selects and formats component examples from govuk-frontend fixtures
+scripts/guidance-content.ts   # Fetches and renders the examples, tables and notices in design system pages, for patterns and styles
 scripts/build-data.ts     # Extracts data from govuk-frontend package
 scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, main branch)
 scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-design-system, main branch)
@@ -126,4 +127,6 @@ npm run build
 - `patterns.json` is generated - run `npm run build:patterns` to regenerate (requires network access)
 - Pattern and style data is fetched from the `main` branch of `alphagov/govuk-design-system`
 - `styles.json` is generated - run `npm run build:styles` to regenerate (requires network access)
+- Pattern and style examples come from the design system's own example files. A repeated example is shown once, and one that is too long or has no code becomes a link. A failed example fetch fails the build
+- Search ignores fenced code in patterns and styles, so example code does not affect ranking
 - Errors thrown in handlers will be returned to the client automatically

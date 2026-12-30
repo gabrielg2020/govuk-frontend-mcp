@@ -1,5 +1,6 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
+import { fetchPages, fetchSources, restoreContent } from './guidance-content.js';
 
 const DEFAULT_BRANCH = 'main';
 const BRANCH_PATTERN = /^[A-Za-z0-9._/-]+$/;
@@ -15,7 +16,6 @@ function parseBranchArg(): string {
 
 const BRANCH = parseBranchArg();
 const GITHUB_API_BASE = 'https://api.github.com/repos/alphagov/govuk-design-system';
-const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/alphagov/govuk-design-system';
 const PATTERNS_PATH = 'src/patterns';
 
 const headers: Record<string, string> = {
@@ -70,18 +70,6 @@ function cleanMarkdown(body: string): string {
   // Remove {% from ... %} lines (including {%- trimmed variants)
   let cleaned = body.replace(/^\{%-?\s*from\s+.*-?%\}\s*\n?/gm, '');
 
-  // Replace {{ example({ ... }) }} calls (possibly multi-line) with placeholders
-  cleaned = cleaned.replace(
-    /\{\{\s*example\(\s*\{([\s\S]*?)\}\s*\)\s*\}\}/g,
-    (_match, inner: string) => {
-      const itemMatch = inner.match(/item\s*:\s*"([^"]+)"/);
-      const exampleMatch = inner.match(/example\s*:\s*"([^"]+)"/);
-      const item = itemMatch?.[1] ?? 'unknown';
-      const example = exampleMatch?.[1] ?? 'unknown';
-      return `[Example: ${item}/${example}]`;
-    }
-  );
-
   // Convert {% call govukInsetText() %} blocks into blockquotes
   cleaned = cleaned.replace(
     /^\{%-?\s*call\s+govukInsetText\(\)\s*-?%\}\s*([\s\S]*?)\s*\{%-?\s*endcall\s*-?%\}/gm,
@@ -111,16 +99,7 @@ async function fetchDirectoryListing(commit: string): Promise<DirectoryEntry[]> 
   return entries.filter(entry => entry.type === 'dir');
 }
 
-async function fetchPatternMarkdown(commit: string, name: string): Promise<string> {
-  const url = `${GITHUB_RAW_BASE}/${commit}/${PATTERNS_PATH}/${name}/index.md`;
-  const response = await fetch(url, { headers: { 'User-Agent': 'govuk-frontend-mcp' } });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} ${response.statusText}`);
-  }
-  return response.text();
-}
-
-async function main() {
+async function main(): Promise<void> {
   let commit: string;
   let directories: DirectoryEntry[];
   try {
@@ -134,26 +113,28 @@ async function main() {
   const patterns: Record<string, Pattern> = {};
   const skipped: string[] = [];
 
-  for (const dir of directories) {
-    try {
-      const raw = await fetchPatternMarkdown(commit, dir.name);
-      const { frontmatter, body } = parseFrontmatter(raw);
-      const content = cleanMarkdown(body);
+  const results = await fetchPages(commit, directories.map(dir => `${PATTERNS_PATH}/${dir.name}/index.md`));
+  const pages = results.flatMap((result, index) => {
+    const { name } = directories[index];
+    if (result.status === 'fulfilled') return [{ name, ...parseFrontmatter(result.value) }];
 
-      const pattern: Pattern = {
-        title: frontmatter.title ?? dir.name,
-        description: frontmatter.description ?? '',
-        content,
-      };
-      if (frontmatter.theme) {
-        pattern.theme = frontmatter.theme;
-      }
+    console.warn(`Warning: Skipping pattern "${name}":`, result.reason);
+    skipped.push(name);
+    return [];
+  });
+  const sources = await fetchSources(commit, pages.map(({ body }) => body));
 
-      patterns[dir.name] = pattern;
-    } catch (error) {
-      console.warn(`Warning: Skipping pattern "${dir.name}":`, error);
-      skipped.push(dir.name);
+  for (const { name, frontmatter, body } of pages) {
+    const pattern: Pattern = {
+      title: frontmatter.title ?? name,
+      description: frontmatter.description ?? '',
+      content: restoreContent(body, sources, cleanMarkdown),
+    };
+    if (frontmatter.theme) {
+      pattern.theme = frontmatter.theme;
     }
+
+    patterns[name] = pattern;
   }
 
   if (skipped.length > 0) {
@@ -172,4 +153,7 @@ async function main() {
   }
 }
 
-main();
+main().catch((error: unknown) => {
+  console.error('Error: Could not build patterns.', error);
+  process.exit(1);
+});
