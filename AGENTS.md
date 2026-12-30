@@ -32,7 +32,8 @@ src/
 ├── tools/                      # One file per tool - schema, handler, registration
 ├── services/
 │   ├── catalogue.ts            # Name, title and description of every entry
-│   └── search.ts               # Search and ranking, independent of the transport
+│   ├── search.ts               # Search and ranking, independent of the transport
+│   └── synonyms.ts             # Hand-written search terms that upstream aliases miss
 ├── utils/
 │   ├── tool-helpers.ts         # Data access and tool responses
 │   ├── lookup.ts               # Finds an entry by name, with not-found errors
@@ -80,7 +81,9 @@ After `build:data` with a version, run `npm ci` to go back to the pinned version
 - `get_govuk` reuses the resource handlers, so change formatting there
 - Look entries up by name with `findEntry` from `src/utils/lookup.ts`
 - Errors thrown in resource handlers are returned to the client automatically. `get_govuk` catches them and returns an error result
-- In search, name and title matches always outrank description matches, which outrank body matches
+- In search, name and title matches outrank description matches, which outrank body matches. A whole alias ranks just below a name or title that matches as many words
+- Retired pattern pages, which only point to a replacement, rank last unless the query is their exact name or title. Their replacements are also found by the old title
+- Only add a term to `src/services/synonyms.ts` if the entry's own guidance covers it
 - Search ignores fenced code in guidance, so example code does not affect ranking
 - Component text shows guidance first. If there is guidance, an example from the fixtures is only added if it uses an option that no example above it uses
 - Guidance examples come from the design system's own example files. A repeated example is shown once. One that is too long or has no code becomes a link
