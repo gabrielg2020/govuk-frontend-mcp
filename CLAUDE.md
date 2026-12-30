@@ -24,6 +24,8 @@ scripts/component-examples.ts # Selects and formats component examples from govu
 scripts/component-options.ts  # Parses and validates component macro options
 scripts/guidance-content.ts   # Fetches and renders the examples, tables and notices in design system pages
 scripts/guidance-builder.ts   # Shared fetch, parse and write flow for the three guidance scripts
+scripts/refresh-summary.ts    # Compares two sets of data and describes the changes
+scripts/print-refresh-summary.ts # Prints that summary for the refresh pull request, or nothing if there are no changes
 scripts/build-data.ts     # Extracts data from govuk-frontend package
 scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, main branch)
 scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-design-system, main branch)
@@ -49,7 +51,9 @@ Note: the `--` separator before the branch argument is required — without it, 
 
 CI (`.github/workflows/ci.yml`) runs `typecheck`, `test` and `build` on the minimum supported and current LTS Node versions. `prepublishOnly` runs the same three steps, so releases contain the committed data.
 
-The data scripts exit with an error that names every page or component that is missing, empty or invalid, and leave their data file unchanged.
+`.github/workflows/refresh-data.yml` refreshes the data weekly and opens or updates one pull request from `feat/refresh-design-system-data`. It owns `govuk-frontend` updates within the current major version, because the package and `components.json` must change together.
+
+The data scripts send `GITHUB_TOKEN`, if set, to `api.github.com` only. They exit with an error that names every page or component that is missing, empty or invalid, and leave their data file unchanged.
 
 ## Available Resources
 
