@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/govuk-frontend-mcp.svg)](https://www.npmjs.com/package/govuk-frontend-mcp)
 
-An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System patterns and styles as resources.
+An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System patterns and styles as tools and resources.
 
 > **Note:** This is an unofficial, third-party tool and is not affiliated with or endorsed by GOV.UK or the UK Government.
 
@@ -14,6 +14,13 @@ Data is pulled from two independent sources, each with its own release cadence:
 - **Patterns and styles** come from the [`alphagov/govuk-design-system`](https://github.com/alphagov/govuk-design-system) GitHub repository, from the `v5` branch by default.
 
 These are separate projects with separate versioning — do not expect a single version number to describe both.
+
+## Available tools
+
+Models can call these by themselves to look things up:
+
+- `search_govuk` — search components, patterns and styles by keyword. Takes a `query` and returns up to five matches, best first.
+- `get_govuk` — get one component, pattern or style. Takes a `type` (`component`, `pattern` or `style`) and a `name`, and returns the same text as the matching resource.
 
 ## Available resources
 
