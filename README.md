@@ -56,6 +56,16 @@ This uses the `govuk-frontend` version in `node_modules` and the `main` branch o
 
 If any page or component cannot be fetched or processed, the command stops with an error that names each one, and leaves that data file unchanged. Files refreshed earlier in the same run keep their new data.
 
+GitHub limits anonymous API requests by IP address. If you hit that limit, set `GITHUB_TOKEN` and the scripts will use it for `api.github.com` only.
+
+### Scheduled refresh
+
+The [Refresh data](.github/workflows/refresh-data.yml) workflow runs every Tuesday morning, and on demand from the Actions tab. It updates `govuk-frontend` within its current major version, rebuilds the data, runs the checks, then opens or updates a single pull request from `feat/refresh-design-system-data`. It does nothing if only the upstream commit changed. If a check fails, the run fails and the pull request is left as it was.
+
+- The workflow can only open pull requests if **Settings > Actions > General > Allow GitHub Actions to create and approve pull requests** is on.
+- To run CI on the pull request, select **Approve workflows to run** on it.
+- New major versions of `govuk-frontend` are mentioned in the pull request but need a manual upgrade.
+
 ### Using a different version or branch
 
 `build:all-data` takes no arguments. To use another version or branch, run the individual scripts:

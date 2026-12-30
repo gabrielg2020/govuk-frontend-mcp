@@ -68,9 +68,14 @@ export function cleanMarkdown(body: string): string {
   return quoteInsetText(removeImports(body)).trim();
 }
 
-async function fetchFromApi(path: string, accept: string): Promise<Response> {
+export async function fetchFromApi(path: string, accept: string): Promise<Response> {
+  const token = process.env.GITHUB_TOKEN;
   const response = await fetch(`${GITHUB_API_BASE}/${path}`, {
-    headers: { 'User-Agent': 'govuk-frontend-mcp', Accept: accept },
+    headers: {
+      'User-Agent': 'govuk-frontend-mcp',
+      Accept: accept,
+      ...(token && { Authorization: `Bearer ${token}` })
+    },
   });
   if (!response.ok) {
     throw new Error(`Failed to fetch ${path}: HTTP ${response.status} ${response.statusText}`);

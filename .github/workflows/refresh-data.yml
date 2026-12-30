@@ -1,0 +1,75 @@
+name: Refresh data
+
+on:
+  schedule:
+    - cron: '23 7 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Update govuk-frontend within its current major version
+        run: npm update govuk-frontend --save
+      - name: Rebuild the data
+        run: npm run build:all-data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Summarise the changes
+        id: summary
+        run: |
+          latest="$(npm view govuk-frontend dist-tags.latest)"
+          node --import tsx scripts/print-refresh-summary.ts "$latest" > "$RUNNER_TEMP/summary.md"
+          if [ -s "$RUNNER_TEMP/summary.md" ]; then
+            cat "$RUNNER_TEMP/summary.md" >> "$GITHUB_STEP_SUMMARY"
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No content changes.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: steps.summary.outputs.changed == 'true'
+        run: npm run typecheck
+      - if: steps.summary.outputs.changed == 'true'
+        run: npm test
+      - if: steps.summary.outputs.changed == 'true'
+        run: npm run build
+      - name: Open or update the pull request
+        if: steps.summary.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: feat/refresh-design-system-data
+          TITLE: 'feat: refresh design system data'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -C "$BRANCH"
+          git add package.json package-lock.json src/data
+          git commit -m "$TITLE"
+          gh auth setup-git
+          git push --force origin "$BRANCH"
+
+          # Forks can use the same branch name, so only match pull requests from this repository
+          number="$(gh pr list --head "$BRANCH" --base main --state open --json number,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "$TITLE" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$RUNNER_TEMP/summary.md"
+          fi
