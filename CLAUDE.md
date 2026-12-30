@@ -1,17 +1,21 @@
 # govuk-frontend-mcp
 
-MCP server exposing GOV.UK Frontend components, Design System patterns and styles as resources.
+MCP server exposing GOV.UK Frontend components, Design System patterns and styles as tools and resources.
 
 ## Structure
 
 ```
 src/
-├── index.ts              # Server - registers resources
+├── index.ts              # Server - registers resources and tools
 ├── resources/            # Resource handlers
+├── tools/                # One file per tool - schema, handler, registration
+├── services/search.ts    # Search and ranking, independent of the transport
 ├── utils/tool-helpers.ts # Shared utilities
 ├── data/components.json  # Generated data (don't edit)
 ├── data/patterns.json    # Generated data (don't edit)
 └── data/styles.json      # Generated data (don't edit)
+
+test/                     # node:test tests, run against the server over stdio
 
 scripts/build-data.ts     # Extracts data from govuk-frontend package
 scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, v5 branch)
@@ -44,6 +48,13 @@ CI (`.github/workflows/ci.yml`) runs `typecheck`, `test` and `npx tsc` on the mi
 - `govuk://styles` - List all available Design System styles
 - `govuk://style/{name}` - Get specific style guidance (`govuk://style/page-template` includes the annotated Nunjucks template)
 - `govuk://version` - Version metadata for the server, components package and design-system branches
+
+## Available Tools
+
+- `search_govuk` - Ranked keyword search across components, patterns and styles. Name and title matches always outrank description matches, which outrank body matches
+- `get_govuk` - Get one component, pattern or style by `type` and `name`. Reuses the resource handlers, so change formatting there
+
+Register new tools from `src/index.ts` with a `register...(server)` function exported from `src/tools/`.
 
 ## Adding a New Resource
 

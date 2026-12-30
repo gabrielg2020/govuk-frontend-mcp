@@ -12,6 +12,8 @@ import { handlePatternGet } from './resources/get-pattern.js';
 import { handleStyleList } from './resources/list-styles.js';
 import { handleStyleGet } from './resources/get-style.js';
 import { handleVersionGet } from './resources/get-version.js';
+import { registerSearchGovuk } from './tools/search-govuk.js';
+import { registerGetGovuk } from './tools/get-govuk.js';
 import { getComponentData, getPatternData, getStyleData } from './utils/tool-helpers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -22,6 +24,8 @@ const pkg = JSON.parse(
 const server = new McpServer({
   name: 'govuk-frontend-mcp',
   version: pkg.version,
+}, {
+  instructions: 'Look up GOV.UK Frontend components and GOV.UK Design System patterns and styles. Call search_govuk to find the type and exact name of what you need, then get_govuk for its options, example or guidance.',
 });
 
 try {
@@ -143,6 +147,9 @@ try {
     },
     async () => handleVersionGet()
   );
+
+  registerSearchGovuk(server);
+  registerGetGovuk(server);
 
   const transport = new StdioServerTransport();
   transport.onerror = (error: Error) => {
