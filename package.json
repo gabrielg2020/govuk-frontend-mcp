@@ -18,6 +18,7 @@
     "build": "npm run clean && npm run build:data && npm run build:patterns && npm run build:styles && tsc",
     "prepublishOnly": "npm run build",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.scripts.json",
+    "test": "node --import tsx --test test/*.test.ts",
     "start": "node dist/index.js",
     "dev": "tsx src/index.ts"
   },

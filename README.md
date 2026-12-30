@@ -73,8 +73,11 @@ Replace the path with the absolute path to `dist/index.js` in your checkout. Res
 ```bash
 npm run dev         # run the server with tsx, no build step
 npm run start       # run the compiled server from dist/
-npm run typecheck   # type-check src/ and scripts/ without emitting
+npm run typecheck   # type-check src/, scripts/ and test/ without emitting
+npm test            # smoke test the server over stdio
 ```
+
+CI runs the type-check, smoke test and a compile on every pull request and push to `main`. It uses the committed data rather than refetching it.
 
 ## Licence
 
