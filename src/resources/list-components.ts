@@ -9,7 +9,7 @@ export function handleComponentList() {
   }
 
   const content = [
-    `GOV.UK Frontend v${data.version} - ${names.length} components:`,
+    `GOV.UK Frontend - ${names.length} components:`,
     '',
     names.map(n => `- ${n} (${data.components[n as keyof typeof data.components].macroName})`).join('\n')
   ].join('\n');

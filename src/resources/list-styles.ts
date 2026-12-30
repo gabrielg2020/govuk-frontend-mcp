@@ -38,7 +38,7 @@ export function handleStyleList() {
     : '';
 
   const content = [
-    `GOV.UK Design System Styles (${data.version}) - ${names.length} styles:`,
+    `GOV.UK Design System Styles - ${names.length} styles:`,
     '',
     themed + unthemed
   ].join('\n');
