@@ -1,7 +1,7 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
 
-const DEFAULT_BRANCH = 'v5';
+const DEFAULT_BRANCH = 'main';
 const BRANCH_PATTERN = /^[A-Za-z0-9._/-]+$/;
 
 function parseBranchArg(): string {
@@ -82,11 +82,27 @@ function cleanMarkdown(body: string): string {
     }
   );
 
+  // Convert {% call govukInsetText() %} blocks into blockquotes
+  cleaned = cleaned.replace(
+    /^\{%-?\s*call\s+govukInsetText\(\)\s*-?%\}\s*([\s\S]*?)\s*\{%-?\s*endcall\s*-?%\}/gm,
+    (_match, text: string) => text.replace(/^/gm, '> ')
+  );
+
   return cleaned.trim();
 }
 
-async function fetchDirectoryListing(): Promise<DirectoryEntry[]> {
-  const url = `${GITHUB_API_BASE}/contents/${PATTERNS_PATH}?ref=${BRANCH}`;
+async function fetchCommit(): Promise<string> {
+  const response = await fetch(`${GITHUB_API_BASE}/commits/${BRANCH}`, {
+    headers: { ...headers, Accept: 'application/vnd.github.sha' },
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to resolve branch "${BRANCH}": HTTP ${response.status} ${response.statusText}`);
+  }
+  return (await response.text()).trim();
+}
+
+async function fetchDirectoryListing(commit: string): Promise<DirectoryEntry[]> {
+  const url = `${GITHUB_API_BASE}/contents/${PATTERNS_PATH}?ref=${commit}`;
   const response = await fetch(url, { headers });
   if (!response.ok) {
     throw new Error(`Failed to fetch patterns from branch "${BRANCH}": HTTP ${response.status} ${response.statusText}`);
@@ -95,8 +111,8 @@ async function fetchDirectoryListing(): Promise<DirectoryEntry[]> {
   return entries.filter(entry => entry.type === 'dir');
 }
 
-async function fetchPatternMarkdown(name: string): Promise<string> {
-  const url = `${GITHUB_RAW_BASE}/${BRANCH}/${PATTERNS_PATH}/${name}/index.md`;
+async function fetchPatternMarkdown(commit: string, name: string): Promise<string> {
+  const url = `${GITHUB_RAW_BASE}/${commit}/${PATTERNS_PATH}/${name}/index.md`;
   const response = await fetch(url, { headers: { 'User-Agent': 'govuk-frontend-mcp' } });
   if (!response.ok) {
     throw new Error(`HTTP ${response.status} ${response.statusText}`);
@@ -105,11 +121,13 @@ async function fetchPatternMarkdown(name: string): Promise<string> {
 }
 
 async function main() {
+  let commit: string;
   let directories: DirectoryEntry[];
   try {
-    directories = await fetchDirectoryListing();
+    commit = await fetchCommit();
+    directories = await fetchDirectoryListing(commit);
   } catch (error) {
-    console.error('Error: Could not fetch pattern directory listing.', error);
+    console.error('Error: Could not fetch pattern commit or directory listing.', error);
     process.exit(1);
   }
 
@@ -118,7 +136,7 @@ async function main() {
 
   for (const dir of directories) {
     try {
-      const raw = await fetchPatternMarkdown(dir.name);
+      const raw = await fetchPatternMarkdown(commit, dir.name);
       const { frontmatter, body } = parseFrontmatter(raw);
       const content = cleanMarkdown(body);
 
@@ -142,12 +160,12 @@ async function main() {
     console.log(`Skipped ${skipped.length} patterns: ${skipped.join(', ')}`);
   }
 
-  const output = { version: BRANCH, branch: BRANCH, patterns };
+  const output = { version: BRANCH, branch: BRANCH, commit, patterns };
 
   try {
     const outputPath = join(process.cwd(), 'src/data/patterns.json');
     writeFileSync(outputPath, JSON.stringify(output, null, 2));
-    console.log(`✓ Built ${Object.keys(patterns).length} patterns from govuk-design-system ${BRANCH}`);
+    console.log(`✓ Built ${Object.keys(patterns).length} patterns from govuk-design-system ${BRANCH} (${commit})`);
   } catch (error) {
     console.error('Error writing patterns.json:', error);
     process.exit(1);

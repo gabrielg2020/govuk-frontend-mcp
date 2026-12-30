@@ -10,8 +10,8 @@ const pkg = JSON.parse(
 
 export function handleVersionGet() {
   const componentData = getComponentData();
-  const patternData = getPatternData() as { version?: string; branch?: string };
-  const styleData = getStyleData() as { version?: string; branch?: string };
+  const patternData = getPatternData() as { version?: string; branch?: string; commit?: string };
+  const styleData = getStyleData() as { version?: string; branch?: string; commit?: string };
 
   const payload = {
     server: pkg.version,
@@ -21,11 +21,13 @@ export function handleVersionGet() {
     },
     patterns: {
       source: 'alphagov/govuk-design-system',
-      branch: patternData.branch ?? patternData.version ?? 'unknown'
+      branch: patternData.branch ?? patternData.version ?? 'unknown',
+      commit: patternData.commit ?? 'unknown'
     },
     styles: {
       source: 'alphagov/govuk-design-system',
-      branch: styleData.branch ?? styleData.version ?? 'unknown'
+      branch: styleData.branch ?? styleData.version ?? 'unknown',
+      commit: styleData.commit ?? 'unknown'
     }
   };
 

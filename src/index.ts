@@ -142,7 +142,7 @@ try {
     'version',
     'govuk://version',
     {
-      description: 'Version metadata for the MCP server, the wrapped govuk-frontend package, and the design-system branches used for patterns and styles',
+      description: 'Version metadata for the MCP server, the wrapped govuk-frontend package, and the design-system branches and commits used for patterns and styles',
       mimeType: 'application/json'
     },
     async () => handleVersionGet()
