@@ -3,6 +3,7 @@ export type MacroOption = {
   type: string;
   required: boolean;
   description: string;
+  isComponent?: boolean;
   params?: MacroOption[];
 };
 

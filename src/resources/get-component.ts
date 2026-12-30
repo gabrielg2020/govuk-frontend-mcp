@@ -3,7 +3,13 @@ import { extractCode, nestHeadings } from '../utils/markdown.js';
 import { getComponentData, getComponentGuidance } from '../utils/tool-helpers.js';
 import type { ComponentOption } from '../utils/tool-helpers.js';
 
-function formatOptions(options: any[], indent = 0): string {
+type DetailedOption = Omit<ComponentOption, 'params'> & {
+  type: string;
+  required: boolean;
+  params?: DetailedOption[];
+};
+
+function formatOptions(options: DetailedOption[], indent = 0): string {
   return options.map(opt => {
     const pad = '  '.repeat(indent);
     const required = opt.required ? ' (required)' : ' (optional)';
