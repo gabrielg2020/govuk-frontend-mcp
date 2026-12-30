@@ -88,7 +88,9 @@ CI runs the type-check, smoke test and a compile on every pull request and push 
 
 ## Licence
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see [LICENCE.md](LICENCE.md) for details.
+
+It includes content from `govuk-frontend` and the GOV.UK Design System, which have their own licences - see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 
