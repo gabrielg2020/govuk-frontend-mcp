@@ -1,3 +1,4 @@
+import { findEntry } from '../utils/lookup.js';
 import { getStyleData, getComponentData } from '../utils/tool-helpers.js';
 
 const BLOCK_ANNOTATIONS: Record<string, string> = {
@@ -53,20 +54,7 @@ export function handleStyleGet(name: string) {
   }
 
   const data = getStyleData();
-  const normalised = name.toLowerCase().trim().replace(/\s+/g, '-');
-  const style = data.styles[normalised as keyof typeof data.styles];
-
-  if (!style) {
-    const allStyles = Object.keys(data.styles);
-    const close = allStyles
-      .filter(k => k.includes(normalised) || normalised.includes(k));
-
-    const message = close.length
-      ? `Style "${name}" not found. Did you mean: ${close.join(', ')}?`
-      : `Style "${name}" not found. Available styles: ${allStyles.join(', ')}`;
-
-    throw new Error(message);
-  }
+  const { key, entry: style } = findEntry('Style', data.styles, name);
 
   const parts = [
     `## ${style.title}`,
@@ -77,7 +65,7 @@ export function handleStyleGet(name: string) {
     style.content
   ].filter(Boolean);
 
-  if (normalised === 'page-template') {
+  if (key === 'page-template') {
     const componentData = getComponentData();
 
     if (componentData.pageTemplate) {
@@ -98,7 +86,7 @@ export function handleStyleGet(name: string) {
   return {
     contents: [
       {
-        uri: `govuk://style/${normalised}`,
+        uri: `govuk://style/${key}`,
         mimeType: 'text/plain',
         text: content
       }

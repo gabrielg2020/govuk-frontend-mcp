@@ -127,3 +127,54 @@ describe('get_govuk', () => {
     assert.equal(text, 'Component "date" not found. Did you mean: date-input?');
   });
 });
+
+describe('name lookup', () => {
+  const spacedNames: [type: string, spaced: string, canonical: string][] = [
+    ['component', 'date input', 'date-input'],
+    ['pattern', 'confirm a phone number', 'confirm-a-phone-number'],
+    ['style', 'page template', 'page-template']
+  ];
+
+  for (const [type, spaced, canonical] of spacedNames) {
+    for (const requested of [spaced, encodeURIComponent(spaced)]) {
+      it(`reads the ${canonical} ${type} resource as "${requested}"`, async () => {
+        const uri = `govuk://${type}/${canonical}`;
+        const { contents: [content] } = await client.readResource({ uri: `govuk://${type}/${requested}` });
+        assert.equal(content.uri, uri);
+        assert.ok('text' in content);
+        assert.equal(content.text, await readResource(uri));
+      });
+    }
+  }
+
+  for (const type of ['component', 'pattern', 'style']) {
+    const label = `${type[0].toUpperCase()}${type.slice(1)}`;
+    const notFound = (name: string): string => `${label} "${name}" not found. Available ${type}s: `;
+
+    it(`gives the not-found error for a malformed ${type} encoding`, async () => {
+      await assert.rejects(readResource(`govuk://${type}/%E0%A4%A`), (error: Error) => {
+        assert.ok(error.message.includes(notFound('%E0%A4%A')), error.message);
+        return true;
+      });
+    });
+
+    it(`does not decode a ${type} name given to get_govuk`, async () => {
+      const { text, isError } = await callTool('get_govuk', { type, name: 'zzz%20zzz' });
+      assert.equal(isError, true);
+      assert.ok(text.startsWith(notFound('zzz%20zzz')), text);
+    });
+
+    for (const name of ['constructor', 'toString', '__proto__']) {
+      it(`gives the not-found error for a ${type} named ${name}`, async () => {
+        await assert.rejects(readResource(`govuk://${type}/${name}`), (error: Error) => {
+          assert.ok(error.message.includes(notFound(name)), error.message);
+          return true;
+        });
+
+        const { text, isError } = await callTool('get_govuk', { type, name });
+        assert.equal(isError, true);
+        assert.ok(text.startsWith(notFound(name)), text);
+      });
+    }
+  }
+});

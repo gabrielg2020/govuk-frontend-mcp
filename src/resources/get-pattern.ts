@@ -1,3 +1,4 @@
+import { findEntry } from '../utils/lookup.js';
 import { getPatternData } from '../utils/tool-helpers.js';
 
 export function handlePatternGet(name: string) {
@@ -6,20 +7,7 @@ export function handlePatternGet(name: string) {
   }
 
   const data = getPatternData();
-  const normalised = name.toLowerCase().trim().replace(/\s+/g, '-');
-  const pattern = data.patterns[normalised as keyof typeof data.patterns];
-
-  if (!pattern) {
-    const allPatterns = Object.keys(data.patterns);
-    const close = allPatterns
-      .filter(k => k.includes(normalised) || normalised.includes(k));
-
-    const message = close.length
-      ? `Pattern "${name}" not found. Did you mean: ${close.join(', ')}?`
-      : `Pattern "${name}" not found. Available patterns: ${allPatterns.join(', ')}`;
-
-    throw new Error(message);
-  }
+  const { key, entry: pattern } = findEntry('Pattern', data.patterns, name);
 
   const content = [
     `## ${pattern.title}`,
@@ -33,7 +21,7 @@ export function handlePatternGet(name: string) {
   return {
     contents: [
       {
-        uri: `govuk://pattern/${normalised}`,
+        uri: `govuk://pattern/${key}`,
         mimeType: 'text/plain',
         text: content
       }
