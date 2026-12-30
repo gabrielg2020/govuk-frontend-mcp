@@ -50,9 +50,10 @@ describe('server', () => {
     }
   });
 
-  it('describes the tools in its instructions', () => {
+  it('says when to use the tools in short instructions', () => {
     const instructions = client.getInstructions() ?? '';
-    assert.match(instructions, /search_govuk.*get_govuk/s);
+    assert.match(instructions, /^Before writing or changing a GOV\.UK page.*get_govuk.*search_govuk/s);
+    assert.ok(instructions.length < 600, `instructions are ${instructions.length} characters`);
   });
 
   it('still lists resources', async () => {

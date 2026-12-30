@@ -7,6 +7,7 @@ import styleData from '../src/data/styles.json' with { type: 'json' };
 import { handleComponentGet } from '../src/resources/get-component.js';
 import { handlePatternGet } from '../src/resources/get-pattern.js';
 import { handleStyleGet } from '../src/resources/get-style.js';
+import { isRetired } from '../src/utils/guidance-pages.js';
 
 const SITE = 'https://design-system.service.gov.uk';
 
@@ -41,13 +42,19 @@ describe('page links', () => {
     });
   }
 
-  for (const [name, { description }] of Object.entries(patternData.patterns)) {
-    it(`${description ? 'links' : 'does not link'} the ${name} pattern to a page`, () => {
+  for (const [name, page] of Object.entries(patternData.patterns)) {
+    it(`${isRetired(page) ? 'does not link' : 'links'} the ${name} pattern to a page`, () => {
       const text = getText(handlePatternGet(name));
-      if (description) assertSource(text, `${SITE}/patterns/${name}/`);
-      else assert.deepEqual(listSources(text), []);
+      if (isRetired(page)) assert.deepEqual(listSources(text), []);
+      else assertSource(text, `${SITE}/patterns/${name}/`);
     });
   }
+
+  it('tells retired pages by their missing theme, not a missing description', () => {
+    const page = { title: 'Page', description: '', content: 'Guidance' };
+    assert.equal(isRetired(page), true);
+    assert.equal(isRetired({ ...page, theme: 'Pages' }), false);
+  });
 
   it('has no link for a retired pattern', () => {
     assert.ok(!getText(handlePatternGet('start-pages')).includes(`${SITE}/patterns/start-pages/`));
