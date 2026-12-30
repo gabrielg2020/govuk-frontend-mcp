@@ -138,6 +138,8 @@ For a resource with a `{name}` in its URI, see `registerEntries` in `src/index.t
 
 ## Releasing
 
+The [Versioning](README.md#versioning) section of the README says what counts as a breaking change.
+
 Release Please keeps a release PR open with the next version and `CHANGELOG.md`. Merging it creates the tag and GitHub release, then publishes to npm through trusted publishing (`.github/workflows/release-please.yml`). Don't bump the version or edit `CHANGELOG.md` by hand.
 
 - `feat`, `fix`, `perf`, `revert` and breaking changes appear in the changelog. Other types are hidden and don't trigger a release

@@ -63,6 +63,23 @@ Models can call these by themselves to look things up. The tools need version 0.
 
 Sass design tokens, component JavaScript behaviours and GOV.UK Service Manual content are out of scope.
 
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/). From 1.0.0, these only change in a major version:
+
+- tool names and their inputs
+- resource addresses, such as `govuk://component/{name}`
+- the fields in `govuk://version`
+- the minimum Node.js version
+
+New tools, optional inputs and fields can arrive in a minor version.
+
+These can change in any version, so do not write code that relies on them:
+
+- the wording and layout of the text that tools and resources return
+- the order of search results
+- which components, patterns and styles exist, and their names, because these come from GOV.UK
+
 ## Development
 
 To run the server from a checkout, using Node.js 22.12 or later:
