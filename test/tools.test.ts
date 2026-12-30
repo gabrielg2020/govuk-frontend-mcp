@@ -122,6 +122,15 @@ describe('get_govuk', () => {
     assert.match(text, /^## govukDateInput/);
   });
 
+  it('accepts the name of a guidance page that differs from the component name', async () => {
+    const [byPage, byComponent] = await Promise.all(
+      ['Text input', 'input'].map(name => callTool('get_govuk', { type: 'component', name }))
+    );
+    assert.equal(byPage.isError, false);
+    assert.equal(byPage.text, byComponent.text);
+    assert.equal(await readResource('govuk://component/text-input'), byComponent.text);
+  });
+
   it('returns an error with suggestions for an unknown name', async () => {
     const { text, isError } = await callTool('get_govuk', { type: 'component', name: 'date' });
     assert.equal(isError, true);

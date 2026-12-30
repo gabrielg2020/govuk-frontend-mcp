@@ -1,4 +1,4 @@
-import { formatSource, getGuidancePageName } from '../utils/guidance-pages.js';
+import { COMPONENT_ALIASES, formatSource, getGuidancePageName } from '../utils/guidance-pages.js';
 import { findEntry } from '../utils/lookup.js';
 import { extractCode, nestHeadings } from '../utils/markdown.js';
 import { getComponentData, getComponentGuidance } from '../utils/tool-helpers.js';
@@ -80,7 +80,7 @@ export function handleComponentGet(name: string) {
   }
 
   const data = getComponentData();
-  const { key, entry: component } = findEntry('Component', data.components, name);
+  const { key, entry: component } = findEntry('Component', data.components, name, COMPONENT_ALIASES);
 
   if (!component.options || !component.examples) {
     throw new Error(`Component "${name}" is missing required data (options or examples)`);

@@ -13,9 +13,11 @@ export function decodeUriName(name: string): string {
 export function findEntry<T extends object>(
   label: EntryLabel,
   entries: T,
-  name: string
+  name: string,
+  aliases: ReadonlyMap<string, string> = new Map()
 ): { key: string; entry: T[keyof T] } {
-  const key = name.toLowerCase().trim().replace(/\s+/g, '-');
+  const requested = name.toLowerCase().trim().replace(/\s+/g, '-');
+  const key = aliases.get(requested) ?? requested;
 
   if (Object.prototype.hasOwnProperty.call(entries, key)) {
     return { key, entry: entries[key as keyof T] };
