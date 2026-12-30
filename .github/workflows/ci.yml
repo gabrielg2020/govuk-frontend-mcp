@@ -25,8 +25,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      # Not `npm run build`, which refetches live upstream data
-      - run: npx tsc
+      - run: npm run build
       - name: Check the compiled server responds
         run: |
           echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0.0.0"}}}' \

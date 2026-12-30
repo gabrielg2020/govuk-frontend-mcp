@@ -75,21 +75,41 @@ export async function mapWithLimit<Item, Result>(
 async function fetchSource(commit: string, path: string): Promise<string> {
   const response = await fetch(`${RAW_BASE}/${commit}/${path}`);
   if (!response.ok) {
-    throw new Error(`Failed to fetch ${path} at ${commit}: HTTP ${response.status} ${response.statusText}`);
+    throw new Error(`HTTP ${response.status} ${response.statusText}`.trim());
   }
-  return response.text();
+  const content = await response.text();
+  if (!content.trim()) throw new Error('file is empty');
+  return content;
 }
 
-export async function fetchPages(commit: string, paths: string[]): Promise<PromiseSettledResult<string>[]> {
-  return mapWithLimit(paths, MAX_CONCURRENT_FETCHES, async path => {
-    const [result] = await Promise.allSettled([fetchSource(commit, path)]);
-    return result;
+export async function fetchFiles(commit: string, paths: string[]): Promise<string[]> {
+  const failures: string[] = [];
+  const contents = await mapWithLimit(paths, MAX_CONCURRENT_FETCHES, async path => {
+    try {
+      return await fetchSource(commit, path);
+    } catch (error) {
+      failures.push(`- ${path}: ${error instanceof Error ? error.message : String(error)}`);
+      return '';
+    }
   });
+
+  if (failures.length > 0) {
+    throw new Error(`${failures.length} of ${paths.length} files could not be fetched at ${commit}:\n${failures.sort().join('\n')}`);
+  }
+  return contents;
+}
+
+export function assertComplete(kind: string, guidance: Record<string, { title: string; content: string }>): void {
+  const entries = Object.entries(guidance);
+  if (entries.length === 0) throw new Error(`No ${kind} found`);
+
+  const incomplete = entries.filter(([, { title, content }]) => !title || !content.trim()).map(([name]) => name);
+  if (incomplete.length > 0) throw new Error(`Missing title or content in ${kind}: ${incomplete.join(', ')}`);
 }
 
 export async function fetchSources(commit: string, pages: string[]): Promise<Sources> {
   const paths = [...new Set(pages.flatMap(listSourcePaths))];
-  const contents = await mapWithLimit(paths, MAX_CONCURRENT_FETCHES, path => fetchSource(commit, path));
+  const contents = await fetchFiles(commit, paths);
   return new Map(paths.map((path, index) => [path, contents[index]]));
 }
 

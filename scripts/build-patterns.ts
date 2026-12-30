@@ -1,6 +1,6 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
-import { fetchPages, fetchSources, restoreContent } from './guidance-content.js';
+import { assertComplete, fetchFiles, fetchSources, restoreContent } from './guidance-content.js';
 
 const DEFAULT_BRANCH = 'main';
 const BRANCH_PATTERN = /^[A-Za-z0-9._/-]+$/;
@@ -111,22 +111,14 @@ async function main(): Promise<void> {
   }
 
   const patterns: Record<string, Pattern> = {};
-  const skipped: string[] = [];
 
-  const results = await fetchPages(commit, directories.map(dir => `${PATTERNS_PATH}/${dir.name}/index.md`));
-  const pages = results.flatMap((result, index) => {
-    const { name } = directories[index];
-    if (result.status === 'fulfilled') return [{ name, ...parseFrontmatter(result.value) }];
-
-    console.warn(`Warning: Skipping pattern "${name}":`, result.reason);
-    skipped.push(name);
-    return [];
-  });
+  const contents = await fetchFiles(commit, directories.map(dir => `${PATTERNS_PATH}/${dir.name}/index.md`));
+  const pages = directories.map(({ name }, index) => ({ name, ...parseFrontmatter(contents[index]) }));
   const sources = await fetchSources(commit, pages.map(({ body }) => body));
 
   for (const { name, frontmatter, body } of pages) {
     const pattern: Pattern = {
-      title: frontmatter.title ?? name,
+      title: frontmatter.title ?? '',
       description: frontmatter.description ?? '',
       content: restoreContent(body, sources, cleanMarkdown),
     };
@@ -137,9 +129,7 @@ async function main(): Promise<void> {
     patterns[name] = pattern;
   }
 
-  if (skipped.length > 0) {
-    console.log(`Skipped ${skipped.length} patterns: ${skipped.join(', ')}`);
-  }
+  assertComplete('patterns', patterns);
 
   const output = { version: BRANCH, branch: BRANCH, commit, patterns };
 
@@ -154,6 +144,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((error: unknown) => {
-  console.error('Error: Could not build patterns.', error);
+  console.error('Error: Could not build patterns.', error instanceof Error ? error.message : error);
   process.exit(1);
 });
