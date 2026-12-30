@@ -16,6 +16,25 @@ function formatOptions(options: any[], indent = 0): string {
   }).join('\n');
 }
 
+type ExampleSource = {
+  macroName: string;
+  importPath: string;
+  examples: { name: string; code: string }[];
+};
+
+export function formatExamples({ macroName, importPath, examples }: ExampleSource): string {
+  if (examples.length === 0) {
+    return 'No example is available for this component. Build the macro call from the options above.';
+  }
+
+  return [
+    '```nunjucks',
+    `{% from "${importPath}" import ${macroName} %}`,
+    ...examples.map(({ name, code }) => `\n{# ${name} #}\n${code}`),
+    '```'
+  ].join('\n');
+}
+
 export function handleComponentGet(name: string) {
   if (!name || typeof name !== 'string') {
     throw new Error('Component name is required and must be a string');
@@ -37,8 +56,8 @@ export function handleComponentGet(name: string) {
     throw new Error(message);
   }
 
-  if (!component.options || !component.example) {
-    throw new Error(`Component "${name}" is missing required data (options or example)`);
+  if (!component.options || !component.examples) {
+    throw new Error(`Component "${name}" is missing required data (options or examples)`);
   }
 
   const content = [
@@ -48,10 +67,8 @@ export function handleComponentGet(name: string) {
     '### Options',
     formatOptions(component.options),
     '',
-    '### Example',
-    '```nunjucks',
-    component.example,
-    '```'
+    '### Examples',
+    formatExamples(component)
   ].join('\n');
 
   return {

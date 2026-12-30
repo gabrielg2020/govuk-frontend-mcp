@@ -1,5 +1,5 @@
 {
-  "version": "6.1.0",
+  "version": "6.6.0",
   "components": {
     "accordion": {
       "name": "accordion",
@@ -147,7 +147,20 @@
           ]
         }
       ],
-      "example": "{% from \"govuk/components/accordion/macro.njk\" import govukAccordion %}\n\n{{ govukAccordion({\n  id: 'id value',\n  items: [],\n  headingLevel: 1 {# optional #},\n  classes: 'classes value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukAccordion({\n  id: \"default-example\",\n  items: [\n    {\n      heading: {\n        text: \"Section A\"\n      },\n      content: {\n        text: \"We need to know your nationality so we can work out which elections you’re entitled to vote in. If you cannot provide your nationality, you’ll have to send copies of identity documents through the post.\"\n      }\n    },\n    {\n      heading: {\n        text: \"Section B\"\n      },\n      content: {\n        html: '<ul class=\"govuk-list govuk-list--bullet\">\n  <li>Example item 2</li>\n</ul>\n'\n      }\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with additional descriptions",
+          "code": "{{ govukAccordion({\n  id: \"with-descriptions\",\n  items: [\n    {\n      heading: {\n        text: \"Test\"\n      },\n      summary: {\n        text: \"Additional description\"\n      },\n      content: {\n        html: '<p class=\"govuk-body\">\n  We need to know your nationality so we can work out which elections you’re entitled to vote in. If you cannot provide your nationality, you’ll have to send copies of identity documents through the post.\n</p>\n<ul class=\"govuk-list govuk-list--bullet\">\n  <li>Example item 1</li>\n</ul>\n'\n      }\n    },\n    {\n      heading: {\n        text: \"Test 2\"\n      },\n      summary: {\n        html: '<span class=\"govuk-!-font-weight-regular\">Additional description (wrapped in span)</span>'\n      },\n      content: {\n        html: '<ul class=\"govuk-list govuk-list--bullet\">\n  <li>Example item 2</li>\n</ul>\n'\n      }\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with all sections already open",
+          "code": "{{ govukAccordion({\n  id: \"all-sections-open-example\",\n  items: [\n    {\n      heading: {\n        text: \"Section A\"\n      },\n      expanded: true,\n      content: {\n        html: '<ul class=\"govuk-list govuk-list--bullet\">\n  <li>Example item 1</li>\n</ul>\n'\n      }\n    },\n    {\n      heading: {\n        text: \"Section B\"\n      },\n      expanded: true,\n      content: {\n        html: '<ul class=\"govuk-list govuk-list--bullet\">\n  <li>Example item 2</li>\n</ul>\n'\n      }\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "back-link": {
       "name": "back-link",
@@ -185,7 +198,16 @@
           "description": "HTML attributes (for example data attributes) to add to the anchor tag."
         }
       ],
-      "example": "{% from \"govuk/components/back-link/macro.njk\" import govukBackLink %}\n\n{{ govukBackLink({\n  href: 'href value',\n  text: 'text value' {# optional #},\n  html: 'html value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukBackLink({}) }}"
+        },
+        {
+          "name": "inverse",
+          "code": "{{ govukBackLink({\n  classes: \"govuk-back-link--inverse\"\n}) }}"
+        }
+      ]
     },
     "breadcrumbs": {
       "name": "breadcrumbs",
@@ -249,7 +271,20 @@
           "description": "Plain text label identifying the landmark to screen readers. Defaults to \"Breadcrumb\"."
         }
       ],
-      "example": "{% from \"govuk/components/breadcrumbs/macro.njk\" import govukBreadcrumbs %}\n\n{{ govukBreadcrumbs({\n  items: [],\n  classes: 'classes value' {# optional #},\n  collapseOnMobile: true {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukBreadcrumbs({\n  items: [\n    {\n      text: \"Home\",\n      href: \"/\"\n    },\n    {\n      text: \"Section\",\n      href: \"/section\"\n    },\n    {\n      text: \"Sub-section\",\n      href: \"/section/sub-section\"\n    },\n    {\n      text: \"Sub Sub-section\",\n      href: \"/section/sub-section/sub-sub-section\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "inverse",
+          "code": "{{ govukBreadcrumbs({\n  classes: \"govuk-breadcrumbs--inverse\",\n  items: [\n    {\n      text: \"Home\",\n      href: \"/\"\n    },\n    {\n      text: \"Passports, travel and living abroad\",\n      href: \"/browse/abroad\"\n    },\n    {\n      text: \"Travel abroad\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with collapse on mobile",
+          "code": "{{ govukBreadcrumbs({\n  collapseOnMobile: true,\n  items: [\n    {\n      text: \"Home\",\n      href: \"/\"\n    },\n    {\n      text: \"Education, training and skills\",\n      href: \"/education\"\n    },\n    {\n      text: \"Special educational needs and disability (SEND) and high needs\",\n      href: \"/education/special-educational-needs-and-disability-send-and-high-needs\"\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "button": {
       "name": "button",
@@ -329,7 +364,28 @@
           "description": "The ID of the button."
         }
       ],
-      "example": "{% from \"govuk/components/button/macro.njk\" import govukButton %}\n\n{{ govukButton({\n  text: 'text value',\n  html: 'html value',\n  type: 'type value' {# optional #},\n  name: 'name value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukButton({\n  text: \"Save and continue\"\n}) }}"
+        },
+        {
+          "name": "secondary",
+          "code": "{{ govukButton({\n  name: \"secondary\",\n  text: \"Secondary button\",\n  classes: \"govuk-button--secondary\"\n}) }}"
+        },
+        {
+          "name": "warning",
+          "code": "{{ govukButton({\n  name: \"Warning\",\n  text: \"Warning button\",\n  classes: \"govuk-button--warning\"\n}) }}"
+        },
+        {
+          "name": "inverse",
+          "code": "{{ govukButton({\n  name: \"Inverse\",\n  text: \"Inverse button\",\n  classes: \"govuk-button--inverse\"\n}) }}"
+        },
+        {
+          "name": "link",
+          "code": "{{ govukButton({\n  text: \"Link button\",\n  href: \"/\"\n}) }}"
+        }
+      ]
     },
     "character-count": {
       "name": "character-count",
@@ -364,19 +420,26 @@
           "name": "maxlength",
           "type": "string",
           "required": true,
-          "description": "If `maxwords` is set, this is not required. The maximum number of characters. If `maxwords` is provided, the `maxlength` option will be ignored."
+          "description": "The maximum number of characters (or words if `countType` is set to `\"words\"`)."
         },
         {
           "name": "maxwords",
           "type": "string",
           "required": true,
-          "description": "If `maxlength` is set, this is not required. The maximum number of words. If `maxwords` is provided, the `maxlength` option will be ignored."
+          "description": "The maximum number of words. Replaced by the `maxlength` and `countType: \"words\"` options.",
+          "deprecated": "6.6.0"
         },
         {
           "name": "threshold",
           "type": "string",
           "required": false,
           "description": "The percentage value of the limit at which point the count message is displayed. If this attribute is set, the count message will be hidden by default."
+        },
+        {
+          "name": "countType",
+          "type": "string",
+          "required": false,
+          "description": "The count type used to count the text – `\"length\"` or `\"words\"`. Defaults to `\"length\"`."
         },
         {
           "name": "label",
@@ -603,7 +666,7 @@
           "name": "textareaDescriptionText",
           "type": "string",
           "required": false,
-          "description": "Message made available to assistive technologies to describe that the component accepts only a limited amount of content. It is visible on the page when JavaScript is unavailable. The component will replace the `%{count}` placeholder with the value of the `maxlength` or `maxwords` parameter."
+          "description": "Message made available to assistive technologies to describe that the component accepts only a limited amount of content. It is visible on the page if `countType` is not supported or JavaScript is unavailable. The component will replace the `%{count}` placeholder with the value of the `maxlength` parameter."
         },
         {
           "name": "charactersUnderLimitText",
@@ -627,22 +690,43 @@
           "name": "wordsUnderLimitText",
           "type": "object",
           "required": false,
-          "description": "Message displayed when the number of words is under the configured maximum, `maxwords`. This message is displayed visually and through assistive technologies. The component will replace the `%{count}` placeholder with the number of remaining words. [Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules)."
+          "description": "Message displayed when the number of words is under the configured maximum, `maxlength` with `countType: \"words\"`. This message is displayed visually and through assistive technologies. The component will replace the `%{count}` placeholder with the number of remaining words. [Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules)."
         },
         {
           "name": "wordsAtLimitText",
           "type": "string",
           "required": false,
-          "description": "Message displayed when the number of words reaches the configured maximum, `maxwords`. This message is displayed visually and through assistive technologies."
+          "description": "Message displayed when the number of words reaches the configured maximum, `maxlength` with `countType: \"words\"`. This message is displayed visually and through assistive technologies."
         },
         {
           "name": "wordsOverLimitText",
           "type": "object",
           "required": false,
-          "description": "Message displayed when the number of words is over the configured maximum, `maxwords`. This message is displayed visually and through assistive technologies. The component will replace the `%{count}` placeholder with the number of characters above the maximum. [Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules)."
+          "description": "Message displayed when the number of words is over the configured maximum, `maxlength` with `countType: \"words\"`. This message is displayed visually and through assistive technologies. The component will replace the `%{count}` placeholder with the number of words above the maximum. [Our pluralisation rules apply to this macro option](https://frontend.design-system.service.gov.uk/localise-govuk-frontend/#understanding-pluralisation-rules)."
         }
       ],
-      "example": "{% from \"govuk/components/character-count/macro.njk\" import govukCharacterCount %}\n\n{{ govukCharacterCount({\n  name: 'name value',\n  maxlength: 'maxlength value',\n  maxwords: 'maxwords value',\n  label: {},\n  id: 'id value' {# optional #},\n  rows: 'rows value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukCharacterCount({\n  name: \"more-detail\",\n  maxlength: 10,\n  label: {\n    text: \"Can you provide more detail?\"\n  }\n}) }}"
+        },
+        {
+          "name": "with hint and error",
+          "code": "{{ govukCharacterCount({\n  name: \"with-error\",\n  id: \"with-error\",\n  maxlength: 10,\n  label: {\n    text: \"Can you provide more detail?\"\n  },\n  errorMessage: {\n    text: \"Please provide more detail\"\n  },\n  hint: {\n    text: \"Don't include personal or financial information, eg your National Insurance number or credit card details.\"\n  }\n}) }}"
+        },
+        {
+          "name": "with count type 'words' and threshold",
+          "code": "{{ govukCharacterCount({\n  id: \"with-count-type-words-threshold\",\n  name: \"example\",\n  countType: \"words\",\n  maxlength: 51,\n  threshold: 30,\n  label: {\n    text: \"Enter a job description\"\n  },\n  value: \"Type another word into this field after this message to see the threshold feature\"\n}) }}"
+        },
+        {
+          "name": "with label as page heading",
+          "code": "{{ govukCharacterCount({\n  id: \"textarea-with-page-heading\",\n  name: \"address\",\n  maxlength: 10,\n  label: {\n    text: \"Full address\",\n    classes: \"govuk-label--l\",\n    isPageHeading: true\n  }\n}) }}"
+        },
+        {
+          "name": "with maxwords",
+          "code": "{{ govukCharacterCount({\n  id: \"maxwords\",\n  name: \"maxwords\",\n  maxwords: 10,\n  label: {\n    text: \"Full address\"\n  }\n}) }}"
+        }
+      ]
     },
     "checkboxes": {
       "name": "checkboxes",
@@ -1049,7 +1133,28 @@
           "description": "HTML attributes (for example data attributes) to add to the checkboxes container."
         }
       ],
-      "example": "{% from \"govuk/components/checkboxes/macro.njk\" import govukCheckboxes %}\n\n{{ govukCheckboxes({\n  name: 'name value',\n  items: [],\n  describedBy: 'describedBy value' {# optional #},\n  fieldset: {} {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukCheckboxes({\n  name: \"nationality\",\n  fieldset: {\n    legend: {\n      text: \"What is your nationality?\"\n    }\n  },\n  items: [\n    {\n      value: \"british\",\n      text: \"British\"\n    },\n    {\n      value: \"irish\",\n      text: \"Irish\"\n    },\n    {\n      value: \"other\",\n      text: \"Citizen of another country\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with error message",
+          "code": "{{ govukCheckboxes({\n  name: \"waste\",\n  errorMessage: {\n    text: \"Please select an option\"\n  },\n  fieldset: {\n    legend: {\n      text: \"Which types of waste do you transport regularly?\"\n    }\n  },\n  items: [\n    {\n      value: \"animal\",\n      text: \"Waste from animal carcasses\",\n      hint: {\n        text: \"Nullam id dolor id nibh ultricies vehicula ut id elit.\"\n      }\n    },\n    {\n      value: \"mines\",\n      text: \"Waste from mines or quarries\",\n      hint: {\n        text: \"Nullam id dolor id nibh ultricies vehicula ut id elit.\"\n      }\n    },\n    {\n      value: \"farm\",\n      text: \"Farm or agricultural waste\",\n      hint: {\n        text: \"Nullam id dolor id nibh ultricies vehicula ut id elit.\"\n      }\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with legend as a page heading",
+          "code": "{{ govukCheckboxes({\n  name: \"waste\",\n  fieldset: {\n    legend: {\n      text: \"Which types of waste do you transport regularly?\",\n      classes: \"govuk-fieldset__legend--l\",\n      isPageHeading: true\n    }\n  },\n  hint: {\n    text: \"Select all that apply\"\n  },\n  items: [\n    {\n      value: \"animal\",\n      text: \"Waste from animal carcasses\"\n    },\n    {\n      value: \"mines\",\n      text: \"Waste from mines or quarries\"\n    },\n    {\n      value: \"farm\",\n      text: \"Farm or agricultural waste\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "small",
+          "code": "{{ govukCheckboxes({\n  idPrefix: \"nationality\",\n  name: \"nationality\",\n  classes: \"govuk-checkboxes--small\",\n  fieldset: {\n    legend: {\n      text: \"Filter by\"\n    }\n  },\n  items: [\n    {\n      value: \"a\",\n      text: \"a thing\"\n    },\n    {\n      value: \"b\",\n      text: \"another thing\"\n    },\n    {\n      value: \"c\",\n      text: \"this thing\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with divider and None",
+          "code": "{{ govukCheckboxes({\n  name: \"with-divider-and-none\",\n  fieldset: {\n    legend: {\n      text: \"Which types of waste do you transport regularly?\"\n    }\n  },\n  items: [\n    {\n      value: \"animal\",\n      text: \"Waste from animal carcasses\"\n    },\n    {\n      value: \"mines\",\n      text: \"Waste from mines or quarries\"\n    },\n    {\n      value: \"farm\",\n      text: \"Farm or agricultural waste\"\n    },\n    {\n      divider: \"or\"\n    },\n    {\n      value: \"none\",\n      text: \"None of these\",\n      behaviour: \"exclusive\"\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "cookie-banner": {
       "name": "cookie-banner",
@@ -1187,7 +1292,20 @@
           ]
         }
       ],
-      "example": "{% from \"govuk/components/cookie-banner/macro.njk\" import govukCookieBanner %}\n\n{{ govukCookieBanner({\n  messages: [],\n  ariaLabel: 'ariaLabel value' {# optional #},\n  hidden: true {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukCookieBanner({\n  messages: [\n    {\n      headingText: \"Cookies on this government service\",\n      text: \"We use analytics cookies to help understand how users use our service.\",\n      actions: [\n        {\n          text: \"Accept analytics cookies\",\n          type: \"submit\",\n          name: \"cookies\",\n          value: \"accept\"\n        },\n        {\n          text: \"Reject analytics cookies\",\n          type: \"submit\",\n          name: \"cookies\",\n          value: \"reject\"\n        },\n        {\n          text: \"View cookie preferences\",\n          href: \"/cookie-preferences\"\n        }\n      ]\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "accepted confirmation banner",
+          "code": "{{ govukCookieBanner({\n  messages: [\n    {\n      text: \"Your cookie preferences have been saved. You have accepted cookies.\",\n      role: \"alert\",\n      actions: [\n        {\n          text: \"Hide cookie message\",\n          type: \"button\"\n        }\n      ]\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with html",
+          "code": "{{ govukCookieBanner({\n  messages: [\n    {\n      headingHtml: \"Cookies on <span>my service</span>\",\n      html: '<p class=\"govuk-body\">We use cookies in <span>our service</span>.</p>\n<p class=\"govuk-body\">We’d like to use analytics cookies so we can understand how you use the Design System and make improvements.</p>\n',\n      actions: [\n        {\n          text: \"Accept analytics cookies\",\n          type: \"submit\",\n          name: \"cookies\",\n          value: \"accept\"\n        },\n        {\n          text: \"Reject analytics cookies\",\n          type: \"submit\",\n          name: \"cookies\",\n          value: \"reject\"\n        },\n        {\n          text: \"View cookie preferences\",\n          href: \"/cookie-preferences\"\n        }\n      ]\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "date-input": {
       "name": "date-input",
@@ -1235,6 +1353,12 @@
               "type": "string",
               "required": false,
               "description": "If provided, it will be used as the initial value of the input."
+            },
+            {
+              "name": "error",
+              "type": "boolean",
+              "required": false,
+              "description": "If set to `true`, it will show a red error border on the item input. If provided, you must set the top-level `errorMessage` option to add an error message to the date input component."
             },
             {
               "name": "autocomplete",
@@ -1484,6 +1608,50 @@
           ]
         },
         {
+          "name": "day",
+          "type": "object",
+          "required": false,
+          "description": "Options for the day input within the date input component. See items."
+        },
+        {
+          "name": "month",
+          "type": "object",
+          "required": false,
+          "description": "Options for the month input within the date input component. See items."
+        },
+        {
+          "name": "year",
+          "type": "object",
+          "required": false,
+          "description": "Options for the year input within the date input component. See items."
+        },
+        {
+          "name": "values",
+          "type": "object",
+          "required": false,
+          "description": "Specify `value` attributes for the date parts without setting items. You can also use the `name` for the fields as keys, including any `namePrefix`.",
+          "params": [
+            {
+              "name": "day",
+              "type": "string",
+              "required": false,
+              "description": "The `value` attribute for the day input."
+            },
+            {
+              "name": "month",
+              "type": "string",
+              "required": false,
+              "description": "The `value` attribute for the month input."
+            },
+            {
+              "name": "year",
+              "type": "string",
+              "required": false,
+              "description": "The `value` attribute for the year input."
+            }
+          ]
+        },
+        {
           "name": "classes",
           "type": "string",
           "required": false,
@@ -1496,7 +1664,28 @@
           "description": "HTML attributes (for example data attributes) to add to the date-input container."
         }
       ],
-      "example": "{% from \"govuk/components/date-input/macro.njk\" import govukDateInput %}\n\n{{ govukDateInput({\n  id: 'id value',\n  namePrefix: 'namePrefix value' {# optional #},\n  items: [] {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukDateInput({\n  id: \"dob\",\n  fieldset: {\n    legend: {\n      text: \"What is your date of birth?\"\n    }\n  },\n  hint: {\n    text: \"For example, 31 3 1980\"\n  }\n}) }}"
+        },
+        {
+          "name": "with error message and hint",
+          "code": "{{ govukDateInput({\n  id: \"dob-errors\",\n  fieldset: {\n    legend: {\n      text: \"What is your date of birth?\"\n    }\n  },\n  hint: {\n    text: \"For example, 31 3 1980\"\n  },\n  errorMessage: {\n    text: \"Error message goes here\"\n  }\n}) }}"
+        },
+        {
+          "name": "with values, name prefix and custom names",
+          "code": "{{ govukDateInput({\n  id: \"with-values-name-prefix-custom\",\n  namePrefix: \"dob\",\n  fieldset: {\n    legend: {\n      text: \"What is your date of birth?\"\n    }\n  },\n  hint: {\n    text: \"For example, 31 3 1980\"\n  },\n  day: {\n    label: \"Day\",\n    name: \"user1-day\"\n  },\n  month: {\n    label: \"Month\",\n    name: \"user1-month\"\n  },\n  year: {\n    label: \"Year\",\n    name: \"user1-year\"\n  },\n  values: {\n    \"dob-user1-day\": 31,\n    \"dob-user1-month\": 3,\n    \"dob-user1-year\": 1980\n  }\n}) }}"
+        },
+        {
+          "name": "with errors only",
+          "code": "{{ govukDateInput({\n  id: \"dob-errors\",\n  fieldset: {\n    legend: {\n      text: \"What is your date of birth?\"\n    }\n  },\n  day: {\n    error: true\n  },\n  month: {\n    error: true\n  },\n  year: {\n    error: true\n  }\n}) }}"
+        },
+        {
+          "name": "with values",
+          "code": "{{ govukDateInput({\n  id: \"with-values\",\n  fieldset: {\n    legend: {\n      text: \"What is your date of birth?\"\n    }\n  },\n  hint: {\n    text: \"For example, 31 3 1980\"\n  },\n  values: {\n    day: 31,\n    month: 3,\n    year: 1980\n  }\n}) }}"
+        }
+      ]
     },
     "details": {
       "name": "details",
@@ -1558,7 +1747,20 @@
           "description": "HTML attributes (for example data attributes) to add to the `<details>` element."
         }
       ],
-      "example": "{% from \"govuk/components/details/macro.njk\" import govukDetails %}\n\n{{ govukDetails({\n  summaryText: 'summaryText value',\n  summaryHtml: 'summaryHtml value',\n  text: 'text value',\n  html: 'html value',\n  caller: 'caller value' {# optional #},\n  id: 'id value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukDetails({\n  summaryText: \"Help with nationality\",\n  text: \"We need to know your nationality so we can work out which elections you’re entitled to vote in. If you can’t provide your nationality, you’ll have to send copies of identity documents through the post.\"\n}) }}"
+        },
+        {
+          "name": "expanded",
+          "code": "{{ govukDetails({\n  id: \"help-with-nationality\",\n  summaryText: \"Help with nationality\",\n  text: \"We need to know your nationality so we can work out which elections you’re entitled to vote in. If you can’t provide your nationality, you’ll have to send copies of identity documents through the post.\",\n  open: true\n}) }}"
+        },
+        {
+          "name": "with html",
+          "code": "{{ govukDetails({\n  summaryText: \"Where to find your National Insurance Number\",\n  html: \"Your National Insurance number can be found on\n<ul>\n  <li>your National Insurance card</li>\n  <li>your payslip</li>\n  <li>P60</li>\n  <li>benefits information</li>\n  <li>tax return</li>\n</ul>\n\"\n}) }}"
+        }
+      ]
     },
     "error-message": {
       "name": "error-message",
@@ -1602,7 +1804,16 @@
           "description": "A visually hidden prefix used before the error message. Defaults to `\"Error\"`."
         }
       ],
-      "example": "{% from \"govuk/components/error-message/macro.njk\" import govukErrorMessage %}\n\n{{ govukErrorMessage({\n  text: 'text value',\n  html: 'html value',\n  id: 'id value' {# optional #},\n  classes: 'classes value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukErrorMessage({\n  text: \"Error message about full name goes here\"\n}) }}"
+        },
+        {
+          "name": "translated",
+          "code": "{{ govukErrorMessage({\n  visuallyHiddenText: \"\",\n  html: '<span class=\"govuk-visually-hidden\">Gwall:</span> Neges gwall am yr enw llawn yn mynd yma'\n}) }}"
+        }
+      ]
     },
     "error-summary": {
       "name": "error-summary",
@@ -1690,7 +1901,16 @@
           "description": "HTML attributes (for example data attributes) to add to the error-summary container."
         }
       ],
-      "example": "{% from \"govuk/components/error-summary/macro.njk\" import govukErrorSummary %}\n\n{{ govukErrorSummary({\n  titleText: 'titleText value',\n  titleHtml: 'titleHtml value',\n  descriptionText: 'descriptionText value' {# optional #},\n  descriptionHtml: 'descriptionHtml value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukErrorSummary({\n  titleText: \"There is a problem\",\n  errorList: [\n    {\n      text: \"The date your passport was issued must be in the past\",\n      href: \"#example-error-1\"\n    },\n    {\n      text: \"Enter a postcode, like AA1 1AA\",\n      href: \"#example-error-2\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with description only",
+          "code": "{{ govukErrorSummary({\n  titleText: \"There is a problem\",\n  descriptionText: \"The file couldn't be loaded. Try again later.\"\n}) }}"
+        }
+      ]
     },
     "exit-this-page": {
       "name": "exit-this-page",
@@ -1758,7 +1978,73 @@
           "description": "Text announced by screen readers when the user must press <kbd>Shift</kbd> one more time to activate the button. Defaults to `\"Shift, press 1 more time to exit.\"`."
         }
       ],
-      "example": "{% from \"govuk/components/exit-this-page/macro.njk\" import govukExitThisPage %}\n\n{{ govukExitThisPage({\n  text: 'text value' {# optional #},\n  html: 'html value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukExitThisPage({\n  redirectUrl: \"/full-page-examples/announcements\",\n  id: null,\n  classes: null,\n  attributes: {}\n}) }}"
+        }
+      ]
+    },
+    "feedback": {
+      "name": "feedback",
+      "macroName": "govukFeedback",
+      "importPath": "govuk/components/feedback/macro.njk",
+      "options": [
+        {
+          "name": "titleText",
+          "type": "string",
+          "required": true,
+          "description": "Text to use within the title of the Feedback component. If `titleHtml` is provided, the `titleText` option will be ignored."
+        },
+        {
+          "name": "titleHtml",
+          "type": "string",
+          "required": true,
+          "description": "HTML to use within the title of the Feedback component. If `titleHtml` is provided, the `titleText` option will be ignored."
+        },
+        {
+          "name": "headingLevel",
+          "type": "integer",
+          "required": false,
+          "description": "Heading level, from `1` to `6`. Default is `2`."
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "Text to use within the Feedback component content. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "html",
+          "type": "string",
+          "required": true,
+          "description": "HTML to use within the Feedback component content. If `html` is provided, the `text` option will be ignored."
+        },
+        {
+          "name": "caller",
+          "type": "nunjucks-block",
+          "required": false,
+          "description": "Not strictly a parameter but a [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block lets you call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you'll need to wrap the entire Feedback component in a `call` block."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the Feedback component container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example, data attributes) to add to the Feedback component container."
+        }
+      ],
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukFeedback({\n  titleText: \"Help us improve this service\",\n  html: '<p class=\"govuk-body\">Tell us about your experience using this service. <a href=\"#\" class=\"govuk-link\">Give us your feedback</a></p>\n'\n}) }}"
+        }
+      ]
     },
     "fieldset": {
       "name": "fieldset",
@@ -1834,7 +2120,28 @@
           "description": "Not strictly a parameter but [Nunjucks code convention](https://mozilla.github.io/nunjucks/templating.html#call). Using a `call` block enables you to call a macro with all the text inside the tag. This is helpful if you want to pass a lot of content into a macro. To use it, you will need to wrap the entire fieldset component in a `call` block."
         }
       ],
-      "example": "{% from \"govuk/components/fieldset/macro.njk\" import govukFieldset %}\n\n{{ govukFieldset({\n  describedBy: 'describedBy value' {# optional #},\n  legend: {} {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukFieldset({\n  legend: {\n    text: \"What is your address?\"\n  }\n}) }}"
+        },
+        {
+          "name": "as page heading l",
+          "code": "{{ govukFieldset({\n  legend: {\n    text: \"What is your address?\",\n    classes: \"govuk-fieldset__legend--l\",\n    isPageHeading: true\n  }\n}) }}"
+        },
+        {
+          "name": "styled as medium text",
+          "code": "{{ govukFieldset({\n  legend: {\n    text: \"What is your address?\",\n    classes: \"govuk-fieldset__legend--m\"\n  }\n}) }}"
+        },
+        {
+          "name": "styled as small text",
+          "code": "{{ govukFieldset({\n  legend: {\n    text: \"What is your address?\",\n    classes: \"govuk-fieldset__legend--s\"\n  }\n}) }}"
+        },
+        {
+          "name": "styled as xl text",
+          "code": "{{ govukFieldset({\n  legend: {\n    text: \"What is your address?\",\n    classes: \"govuk-fieldset__legend--xl\"\n  }\n}) }}"
+        }
+      ]
     },
     "file-upload": {
       "name": "file-upload",
@@ -1851,7 +2158,7 @@
           "name": "id",
           "type": "string",
           "required": false,
-          "description": "The ID of the input. Defaults to the value of `name`."
+          "description": "The ID of the input. Defaults to the value of `name`. If `javascript` is provided, this ID will be on the button of the improved version, and the hidden input's ID will get the suffix \"-input\"."
         },
         {
           "name": "disabled",
@@ -2106,16 +2413,49 @@
           "name": "classes",
           "type": "string",
           "required": false,
-          "description": "Classes to add to the file upload component."
+          "description": "Classes to add to the file upload `<input>` element. If `javascript` is provided, these are not copied to the visible button. To use classes for the visible button, use the `wrapperClasses` option."
         },
         {
           "name": "attributes",
           "type": "object",
           "required": false,
-          "description": "HTML attributes (for example data attributes) to add to the file upload component."
+          "description": "HTML attributes (for example data attributes) to add to the file upload  `<input>` element. If `javascript` is provided, these are not copied to the visible button. To add attributes to the container, use the `wrapperAttributes` option instead."
+        },
+        {
+          "name": "wrapperClasses",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the improved file upload component's wrapper. If `javascript` is not provided, this option will be ignored."
+        },
+        {
+          "name": "wrapperAttributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example data attributes) to add to the improved file upload component's wrapper. If `javascript` is not provided, this option will be ignored."
         }
       ],
-      "example": "{% from \"govuk/components/file-upload/macro.njk\" import govukFileUpload %}\n\n{{ govukFileUpload({\n  name: 'name value',\n  label: {},\n  id: 'id value' {# optional #},\n  disabled: true {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukFileUpload({\n  name: \"file-upload-1\",\n  label: {\n    text: \"Upload a file\"\n  }\n}) }}"
+        },
+        {
+          "name": "with error message and hint",
+          "code": "{{ govukFileUpload({\n  id: \"file-upload-3\",\n  name: \"file-upload-3\",\n  label: {\n    text: \"Upload a file\"\n  },\n  hint: {\n    text: \"Your photo may be in your Pictures, Photos, Downloads or Desktop folder. Or in an app like iPhoto.\"\n  },\n  errorMessage: {\n    text: \"Error message goes here\"\n  }\n}) }}"
+        },
+        {
+          "name": "translated",
+          "code": "{{ govukFileUpload({\n  id: \"file-upload-1\",\n  name: \"file-upload-1\",\n  label: {\n    text: \"Llwythwch ffeil i fyny\"\n  },\n  multiple: true,\n  javascript: true,\n  chooseFilesButtonText: \"Dewiswch ffeil\",\n  dropInstructionText: \"neu ollwng ffeil\",\n  noFileChosenText: \"Dim ffeil wedi'i dewis\",\n  multipleFilesChosenText: {\n    other: \"%{count} ffeil wedi'u dewis\",\n    one: \"%{count} ffeil wedi'i dewis\"\n  },\n  enteredDropZoneText: \"Wedi mynd i mewn i'r parth gollwng\",\n  leftDropZoneText: \"Parth gollwng i'r chwith\"\n}) }}"
+        },
+        {
+          "name": "with label as page heading",
+          "code": "{{ govukFileUpload({\n  id: \"file-upload-1\",\n  name: \"file-upload-1\",\n  label: {\n    text: \"Upload a file\",\n    classes: \"govuk-label--l\",\n    isPageHeading: true\n  }\n}) }}"
+        },
+        {
+          "name": "enhanced, custom wrapper classes and attributes",
+          "code": "{{ govukFileUpload({\n  javascript: true,\n  id: \"file-upload-3\",\n  name: \"file-upload-3\",\n  label: {\n    text: \"Upload files\"\n  },\n  wrapperClasses: \"app-file-upload--custom-class\",\n  wrapperAttributes: {\n    \"data-custom-attribute\": \"custom-value\",\n    \"data-custom-attribute-2\": \"custom-value-2\"\n  }\n}) }}"
+        }
+      ]
     },
     "footer": {
       "name": "footer",
@@ -2285,7 +2625,81 @@
           "description": "HTML attributes (for example data attributes) to add to the footer component container."
         }
       ],
-      "example": "{% from \"govuk/components/footer/macro.njk\" import govukFooter %}\n\n{{ govukFooter({\n  meta: {} {# optional #},\n  navigation: [] {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukFooter({}) }}"
+        },
+        {
+          "name": "with custom HTML content licence and copyright notice",
+          "code": "{{ govukFooter({\n  contentLicence: {\n    html: 'Mae’r holl gynnwys ar gael dan <a class=\"govuk-footer__link\" href=\"https://www.nationalarchives.gov.uk/doc/open-government-licence-cymraeg/version/3/\" rel=\"license\">Drwydded y Llywodraeth Agored v3.0</a>, ac eithrio lle nodir yn wahanol'\n  },\n  copyright: {\n    html: \"<span>Hawlfraint y Goron</span>\"\n  }\n}) }}"
+        },
+        {
+          "name": "with custom text content licence and copyright notice",
+          "code": "{{ govukFooter({\n  contentLicence: {\n    text: \"Mae’r holl gynnwys ar gael dan Drwydded y Llywodraeth Agored v3.0, ac eithrio lle nodir yn wahanol\"\n  },\n  copyright: {\n    text: \"© Hawlfraint y Goron\"\n  }\n}) }}"
+        },
+        {
+          "name": "with no content licence",
+          "code": "{{ govukFooter({\n  contentLicence: null\n}) }}"
+        },
+        {
+          "name": "with custom meta",
+          "code": "{{ govukFooter({\n  meta: {\n    text: \"GOV.UK Prototype Kit v7.0.1\"\n  }\n}) }}"
+        }
+      ]
+    },
+    "generic-header": {
+      "name": "generic-header",
+      "macroName": "govukGenericHeader",
+      "importPath": "govuk/components/generic-header/macro.njk",
+      "options": [
+        {
+          "name": "url",
+          "type": "string",
+          "required": false,
+          "description": "The URL of the logo link. Defaults to the root of the current web domain (\"/\")."
+        },
+        {
+          "name": "logoText",
+          "type": "string",
+          "required": true,
+          "description": "If `logoHtml` is set, this is not required. Text content for the logo section of the Generic header."
+        },
+        {
+          "name": "logoHtml",
+          "type": "string",
+          "required": true,
+          "description": "If `logoText` is set, this is not required. HTML content for the logo section of the Generic header."
+        },
+        {
+          "name": "containerClasses",
+          "type": "string",
+          "required": false,
+          "description": "Classes for the container. Useful if you want to make the Generic header fixed width."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the Generic header container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes (for example, data attributes) to add to the Generic header container."
+        }
+      ],
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukGenericHeader({\n  logoText: \"My cool service\"\n}) }}"
+        },
+        {
+          "name": "full width",
+          "code": "{{ govukGenericHeader({\n  containerClasses: \"govuk-generic-header__container--full-width\",\n  logoHtml: '<svg width=\"28\" height=\"30\" viewBox=\"0 0 28 30\" fill=\"currentColor\" xmlns=\"http://www.w3.org/2000/svg\">\n<title>HM Pizza Finder service</title>\n<circle cx=\"13.5549\" cy=\"4.21349\" r=\"4.21349\"/>\n<circle cx=\"13.5549\" cy=\"25.7865\" r=\"4.21349\"/>\n<circle cx=\"22.8963\" cy=\"9.6068\" r=\"4.21349\"/>\n<circle cx=\"4.2135\" cy=\"20.3932\" r=\"4.21349\"/>\n<circle cx=\"22.8963\" cy=\"20.3932\" r=\"4.21349\"/>\n<circle cx=\"4.21351\" cy=\"9.60674\" r=\"4.21349\"/>\n</svg> | HM Pizza Finder service\n'\n}) }}"
+        }
+      ]
     },
     "header": {
       "name": "header",
@@ -2323,7 +2737,20 @@
           "description": "HTML attributes (for example data attributes) to add to the header container."
         }
       ],
-      "example": "{% from \"govuk/components/header/macro.njk\" import govukHeader %}\n\n{{ govukHeader({\n  homepageUrl: 'homepageUrl value' {# optional #},\n  productName: 'productName value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukHeader({}) }}"
+        },
+        {
+          "name": "with product name",
+          "code": "{{ govukHeader({\n  productName: \"Product Name\"\n}) }}"
+        },
+        {
+          "name": "full width",
+          "code": "{{ govukHeader({\n  containerClasses: \"govuk-header__container--full-width\"\n}) }}"
+        }
+      ]
     },
     "hint": {
       "name": "hint",
@@ -2361,7 +2788,16 @@
           "description": "HTML attributes (for example data attributes) to add to the hint span tag."
         }
       ],
-      "example": "{% from \"govuk/components/hint/macro.njk\" import govukHint %}\n\n{{ govukHint({\n  text: 'text value',\n  html: 'html value',\n  id: 'id value' {# optional #},\n  classes: 'classes value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukHint({\n  text: \"It's on your National Insurance card, benefit letter, payslip or P60.\nFor example, 'QQ 12 34 56 C'.\n\"\n}) }}"
+        },
+        {
+          "name": "with html",
+          "code": "{{ govukHint({\n  html: \"It's on your National Insurance card, benefit letter, payslip or <a class=\\\"govuk-link\\\" href=\\\"#\\\">P60</a>.\nFor example, 'QQ 12 34 56 C'.\n\"\n}) }}"
+        }
+      ]
     },
     "input": {
       "name": "input",
@@ -2720,7 +3156,28 @@
           "description": "HTML attributes (for example data attributes) to add to the input."
         }
       ],
-      "example": "{% from \"govuk/components/input/macro.njk\" import govukInput %}\n\n{{ govukInput({\n  name: 'name value',\n  label: {},\n  id: 'id value' {# optional #},\n  type: 'type value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukInput({\n  label: {\n    text: \"National Insurance number\"\n  },\n  name: \"test-name\"\n}) }}"
+        },
+        {
+          "name": "with error message",
+          "code": "{{ govukInput({\n  label: {\n    text: \"National Insurance number\"\n  },\n  id: \"input-with-error-message\",\n  name: \"test-name-3\",\n  errorMessage: {\n    text: \"Enter a National Insurance number in the correct format\"\n  }\n}) }}"
+        },
+        {
+          "name": "with prefix and suffix and width modifier",
+          "code": "{{ govukInput({\n  label: {\n    text: \"Cost per item, in pounds\"\n  },\n  id: \"input-with-prefix-suffix\",\n  name: \"cost\",\n  classes: \"govuk-input--width-5\",\n  prefix: {\n    text: \"£\"\n  },\n  suffix: {\n    text: \"per item\"\n  }\n}) }}"
+        },
+        {
+          "name": "with extra letter spacing",
+          "code": "{{ govukInput({\n  id: \"input-with-extra-letter-spacing\",\n  name: \"input-with-extra-letter-spacing\",\n  label: {\n    text: \"National insurance number\"\n  },\n  classes: \"govuk-input--width-30 govuk-input--extra-letter-spacing\",\n  value: \"QQ 12 34 56 C\"\n}) }}"
+        },
+        {
+          "name": "with label as page heading",
+          "code": "{{ govukInput({\n  label: {\n    text: \"National Insurance number\",\n    classes: \"govuk-label--l\",\n    isPageHeading: true\n  },\n  id: \"input-with-page-heading\",\n  name: \"test-name\"\n}) }}"
+        }
+      ]
     },
     "inset-text": {
       "name": "inset-text",
@@ -2764,7 +3221,16 @@
           "description": "HTML attributes (for example data attributes) to add to the inset text container."
         }
       ],
-      "example": "{% from \"govuk/components/inset-text/macro.njk\" import govukInsetText %}\n\n{{ govukInsetText({\n  text: 'text value',\n  html: 'html value',\n  caller: 'caller value' {# optional #},\n  id: 'id value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukInsetText({\n  text: \"It can take up to 8 weeks to register a lasting power of attorney if there are no mistakes in the application.\"\n}) }}"
+        },
+        {
+          "name": "with html",
+          "code": "{{ govukInsetText({\n  html: '<p class=\"govuk-body\">It can take up to 8 weeks to register a lasting power of attorney if there are no mistakes in the application.</p>\n<div class=\"govuk-warning-text\">\n  <span class=\"govuk-warning-text__icon\" aria-hidden=\"true\">!</span>\n  <strong class=\"govuk-warning-text__text\">\n    <span class=\"govuk-warning-text__assistive\">Warning</span>\n    You can be fined up to £5,000 if you don’t register.\n  </strong>\n</div>\n<p class=\"govuk-body\">It can take up to 8 weeks to register a lasting power of attorney if there are no mistakes in the application.</p>\n'\n}) }}"
+        }
+      ]
     },
     "label": {
       "name": "label",
@@ -2808,7 +3274,143 @@
           "description": "HTML attributes (for example data attributes) to add to the label tag."
         }
       ],
-      "example": "{% from \"govuk/components/label/macro.njk\" import govukLabel %}\n\n{{ govukLabel({\n  text: 'text value',\n  html: 'html value',\n  for: 'for value' {# optional #},\n  isPageHeading: true {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukLabel({\n  text: \"National Insurance number\"\n}) }}"
+        },
+        {
+          "name": "as page heading l",
+          "code": "{{ govukLabel({\n  text: \"National Insurance number\",\n  classes: \"govuk-label--l\",\n  isPageHeading: true\n}) }}"
+        },
+        {
+          "name": "with bold text",
+          "code": "{{ govukLabel({\n  classes: \"govuk-label--s\",\n  text: \"National Insurance number\"\n}) }}"
+        },
+        {
+          "name": "styled as medium text",
+          "code": "{{ govukLabel({\n  text: \"National Insurance number\",\n  classes: \"govuk-label--m\"\n}) }}"
+        },
+        {
+          "name": "styled as xl text",
+          "code": "{{ govukLabel({\n  text: \"National Insurance number\",\n  classes: \"govuk-label--xl\"\n}) }}"
+        }
+      ]
+    },
+    "language-navigation": {
+      "name": "language-navigation",
+      "macroName": "govukLanguageNavigation",
+      "importPath": "govuk/components/language-navigation/macro.njk",
+      "options": [
+        {
+          "name": "items",
+          "type": "array",
+          "required": true,
+          "description": "The languages to display within the language navigation.",
+          "params": [
+            {
+              "name": "text",
+              "type": "string",
+              "required": true,
+              "description": "If `html` is set, this is not required. Name of the language, written in that language (for example, <span lang=\"cy\">\"Cymraeg\"</span> for Welsh). If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "html",
+              "type": "string",
+              "required": true,
+              "description": "If `text` is set, this is not required. HTML to use for the language item. If `html` is provided, the `text` option will be ignored."
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "required": true,
+              "description": "The language tag for the language item text (for example, `cy` for Welsh). Added as a `lang` attribute so that assistive technologies pronounce the language name correctly."
+            },
+            {
+              "name": "hrefLang",
+              "type": "string",
+              "required": false,
+              "description": "The language tag for the linked page (for example, `cy` for Welsh). Added as an `hreflang` attribute for search engines and other machine readers. Defaults to `lang` when omitted."
+            },
+            {
+              "name": "dir",
+              "type": "string",
+              "required": false,
+              "description": "The text direction of the script the language name is written in (`ltr` for left-to-right scripts or `rtl` for right-to-left). Set this on every item if the navigation includes scripts written in different directions."
+            },
+            {
+              "name": "href",
+              "type": "string",
+              "required": false,
+              "description": "Link to the current page in this language."
+            },
+            {
+              "name": "current",
+              "type": "boolean",
+              "required": false,
+              "description": "Whether this is the language of the current page. Defaults to `true` when `href` is not provided."
+            },
+            {
+              "name": "languageDescriptionText",
+              "type": "string",
+              "required": false,
+              "description": "Visually hidden text after a language link to indicate what the link will do. Write it in the language of the link (for example, \"Change the language to English\")."
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "Classes to add to the language item anchor."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "HTML attributes to add to the language item anchor."
+            }
+          ]
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "description": "Plain text label identifying the navigation landmark to screen readers. Write it in the language of the current page. Defaults to \"Language\"."
+        },
+        {
+          "name": "classes",
+          "type": "string",
+          "required": false,
+          "description": "Classes to add to the language navigation container."
+        },
+        {
+          "name": "attributes",
+          "type": "object",
+          "required": false,
+          "description": "HTML attributes to add to the language navigation container."
+        }
+      ],
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukLanguageNavigation({\n  items: [\n    {\n      text: \"English\",\n      lang: \"en\",\n      current: true\n    },\n    {\n      text: \"Cymraeg\",\n      lang: \"cy\",\n      href: \"#/cy\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "inverse",
+          "code": "{{ govukLanguageNavigation({\n  classes: \"govuk-language-navigation--inverse\",\n  items: [\n    {\n      text: \"English\",\n      lang: \"en\",\n      current: true\n    },\n    {\n      text: \"Cymraeg\",\n      lang: \"cy\",\n      href: \"#/cy\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with translated navigation label",
+          "code": "{{ govukLanguageNavigation({\n  ariaLabel: \"Dewis iaith\",\n  attributes: {\n    lang: \"cy\"\n  },\n  items: [\n    {\n      text: \"English\",\n      lang: \"en\",\n      href: \"#/en\"\n    },\n    {\n      text: \"Cymraeg\",\n      lang: \"cy\",\n      current: true\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with language description",
+          "code": "{{ govukLanguageNavigation({\n  attributes: {\n    lang: \"cy\"\n  },\n  items: [\n    {\n      text: \"English\",\n      lang: \"en\",\n      current: true\n    },\n    {\n      text: \"Cymraeg\",\n      lang: \"cy\",\n      href: \"#/cy\",\n      languageDescriptionText: \"Newid yr iaith i'r Cymraeg\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with mixed text directions",
+          "code": "{{ govukLanguageNavigation({\n  items: [\n    {\n      text: \"English\",\n      lang: \"en\",\n      dir: \"ltr\",\n      current: true\n    },\n    {\n      text: \"العربية\",\n      lang: \"ar\",\n      dir: \"rtl\",\n      href: \"#/ar\"\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "notification-banner": {
       "name": "notification-banner",
@@ -2888,7 +3490,20 @@
           "description": "The HTML attributes that you want to add to the notification banner, for example, data attributes."
         }
       ],
-      "example": "{% from \"govuk/components/notification-banner/macro.njk\" import govukNotificationBanner %}\n\n{{ govukNotificationBanner({\n  text: 'text value',\n  html: 'html value',\n  caller: 'caller value' {# optional #},\n  titleText: 'titleText value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukNotificationBanner({\n  text: \"This publication was withdrawn on 7 March 2014.\"\n}) }}"
+        },
+        {
+          "name": "with type as success",
+          "code": "{{ govukNotificationBanner({\n  type: \"success\",\n  text: \"Email sent to example@email.com\"\n}) }}"
+        },
+        {
+          "name": "with text as html",
+          "code": "{{ govukNotificationBanner({\n  html: '<h3 class=\"govuk-notification-banner__heading\">\n  This publication was withdrawn on 7 March 2014\n</h3>\n<p class=\"govuk-body\">\n  The following 4 files are available\n</p>\n<ul class=\"govuk-list govuk-list--bullet govuk-!-margin-bottom-0\">\n  <li><a href=\"#\" class=\"govuk-notification-banner__link\">government-strategy.pdf</a></li>\n  <li><a href=\"#\" class=\"govuk-notification-banner__link\">government-strategy-v2.pdf</a></li>\n  <li><a href=\"#\" class=\"govuk-notification-banner__link\">government-strategy-v3-FINAL.pdf</a></li>\n  <li><a href=\"#\" class=\"govuk-notification-banner__link\">government-strategy-v4-FINAL-v2.pdf</a></li>\n</ul>\n'\n}) }}"
+        }
+      ]
     },
     "pagination": {
       "name": "pagination",
@@ -3034,7 +3649,20 @@
           "description": "The HTML attributes (for example, data attributes) you want to add to the pagination `nav` parent."
         }
       ],
-      "example": "{% from \"govuk/components/pagination/macro.njk\" import govukPagination %}\n\n{{ govukPagination({\n  items: [] {# optional #},\n  previous: {} {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukPagination({\n  previous: {\n    href: \"/previous\"\n  },\n  next: {\n    href: \"/next\"\n  },\n  items: [\n    {\n      number: 1,\n      href: \"/page/1\"\n    },\n    {\n      number: 2,\n      href: \"/page/2\",\n      current: true\n    },\n    {\n      number: 3,\n      href: \"/page/3\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with prev and next only and labels",
+          "code": "{{ govukPagination({\n  previous: {\n    text: \"Previous page\",\n    labelText: \"Paying VAT and duty\",\n    href: \"/previous\"\n  },\n  next: {\n    text: \"Next page\",\n    labelText: \"Registering an imported vehicle\",\n    href: \"/next\"\n  }\n}) }}"
+        },
+        {
+          "name": "with many pages",
+          "code": "{{ govukPagination({\n  previous: {\n    href: \"/previous\"\n  },\n  next: {\n    href: \"/next\"\n  },\n  items: [\n    {\n      number: 1,\n      href: \"/page/1\"\n    },\n    {\n      ellipsis: true\n    },\n    {\n      number: 8,\n      href: \"/page/8\"\n    },\n    {\n      number: 9,\n      href: \"/page/9\"\n    },\n    {\n      number: 10,\n      href: \"/page/10\",\n      current: true\n    },\n    {\n      number: 11,\n      href: \"/page/11\"\n    },\n    {\n      number: 12,\n      href: \"/page/12\"\n    },\n    {\n      ellipsis: true\n    },\n    {\n      number: 40,\n      href: \"/page/40\"\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "panel": {
       "name": "panel",
@@ -3088,9 +3716,80 @@
           "type": "object",
           "required": false,
           "description": "HTML attributes (for example data attributes) to add to the panel container."
+        },
+        {
+          "name": "actions",
+          "type": "object",
+          "required": false,
+          "description": "Can be used when creating an [interruption panel](https://design-system.service.gov.uk/components/panel/#interruption-panel) which will add a button or link. Default is `button` unless you set `href` which will show the action as a link.",
+          "params": [
+            {
+              "name": "items",
+              "type": "array",
+              "required": false,
+              "description": "The list of buttons or links to display at the end of an Interruption panel.",
+              "params": [
+                {
+                  "name": "text",
+                  "type": "string",
+                  "required": true,
+                  "description": "The button or link text."
+                },
+                {
+                  "name": "type",
+                  "type": "string",
+                  "required": false,
+                  "description": "The type of button – `\"button\"` or `\"submit\"`. If `href` is provided, set `type` to `\"button\"` render a link styled as a button."
+                },
+                {
+                  "name": "href",
+                  "type": "string",
+                  "required": false,
+                  "description": "The `href` for a link. Set `type` to `\"button\"` and set `href` to render a link styled as a button."
+                },
+                {
+                  "name": "classes",
+                  "type": "string",
+                  "required": false,
+                  "description": "The additional classes that you want to add to the button or link."
+                },
+                {
+                  "name": "attributes",
+                  "type": "object",
+                  "required": false,
+                  "description": "The additional attributes that you want to add to the button or link. For example, data attributes."
+                }
+              ]
+            },
+            {
+              "name": "classes",
+              "type": "string",
+              "required": false,
+              "description": "The additional classes that you want to add to the `govuk-panel__actions` element that wraps the buttons or links."
+            },
+            {
+              "name": "attributes",
+              "type": "object",
+              "required": false,
+              "description": "The additional attributes that you want to add to the `govuk-panel__actions` element that wraps the buttons or links. For example, data attributes."
+            }
+          ]
         }
       ],
-      "example": "{% from \"govuk/components/panel/macro.njk\" import govukPanel %}\n\n{{ govukPanel({\n  titleText: 'titleText value',\n  titleHtml: 'titleHtml value',\n  text: 'text value',\n  html: 'html value',\n  headingLevel: 1 {# optional #},\n  caller: 'caller value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukPanel({\n  titleHtml: \"Application complete\",\n  html: \"Your reference number<br><strong>HDJ2123F</strong>\"\n}) }}"
+        },
+        {
+          "name": "interruption",
+          "code": "{{ govukPanel({\n  classes: \"govuk-panel--interruption\",\n  titleText: \"Is your age correct?\",\n  html: '<p class=\"govuk-body\">You entered your age as <strong>109</strong>.</p>\n',\n  actions: {\n    items: [\n      {\n        text: \"Yes, this is correct\",\n        type: \"button\"\n      },\n      {\n        text: \"No, change my age\",\n        href: \"#\"\n      }\n    ]\n  }\n}) }}"
+        },
+        {
+          "name": "interruption-with-content-with-long-line-length",
+          "code": "{{ govukPanel({\n  classes: \"govuk-panel--interruption\",\n  titleText: \"Are you sure you want to change this?\",\n  html: \"<p class=\\\"govuk-body\\\">You've changed the person's address from Wales to England. This means that the referral needs to be cancelled.</p>\n<p class=\\\"govuk-body\\\">Previous home address: 1 Willow Lane, Newchurch, Kington, HR5 3QF</p>\n<p class=\\\"govuk-body\\\">New home address: 9 Elm Street, Whitney-on-Wye, Hereford, HR3 6EH</p>\n<p class=\\\"govuk-body\\\">You can go back to undo this change.</p>\n\",\n  actions: {\n    items: [\n      {\n        text: \"Are you sure you want to change this?\",\n        type: \"submit\",\n        attributes: {\n          form: \"the-form-id\"\n        }\n      },\n      {\n        text: \"Go back to application\",\n        href: \"#\"\n      }\n    ]\n  }\n}) }}"
+        }
+      ]
     },
     "password-input": {
       "name": "password-input",
@@ -3385,7 +4084,24 @@
           ]
         }
       ],
-      "example": "{% from \"govuk/components/password-input/macro.njk\" import govukPasswordInput %}\n\n{{ govukPasswordInput({\n  name: 'name value',\n  label: {},\n  id: 'id value' {# optional #},\n  value: 'value value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukPasswordInput({\n  label: {\n    text: \"Password\"\n  },\n  name: \"password\"\n}) }}"
+        },
+        {
+          "name": "with error message",
+          "code": "{{ govukPasswordInput({\n  label: {\n    text: \"Password\"\n  },\n  hint: {\n    text: \"It probably has some letters, numbers and maybe even some symbols in it.\"\n  },\n  id: \"password-input-with-error-message\",\n  name: \"test-name-3\",\n  errorMessage: {\n    text: \"Error message goes here\"\n  }\n}) }}"
+        },
+        {
+          "name": "with label as page heading",
+          "code": "{{ govukPasswordInput({\n  label: {\n    text: \"Password\",\n    classes: \"govuk-label--l\",\n    isPageHeading: true\n  },\n  id: \"password-input-with-page-heading\",\n  name: \"test-name\"\n}) }}"
+        },
+        {
+          "name": "with input width class",
+          "code": "{{ govukPasswordInput({\n  label: {\n    text: \"Password\"\n  },\n  id: \"password-input-width\",\n  name: \"password\",\n  classes: \"govuk-input--width-10\"\n}) }}"
+        }
+      ]
     },
     "phase-banner": {
       "name": "phase-banner",
@@ -3450,7 +4166,12 @@
           "description": "HTML attributes (for example data attributes) to add to the phase banner container."
         }
       ],
-      "example": "{% from \"govuk/components/phase-banner/macro.njk\" import govukPhaseBanner %}\n\n{{ govukPhaseBanner({\n  text: 'text value',\n  html: 'html value',\n  tag: {},\n  classes: 'classes value' {# optional #},\n  attributes: {} {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukPhaseBanner({\n  tag: {\n    text: \"Alpha\"\n  },\n  html: 'This is a new service - your <a href=\"#\" class=\"govuk-link\">feedback</a> will help us to improve it.'\n}) }}"
+        }
+      ]
     },
     "radios": {
       "name": "radios",
@@ -3839,7 +4560,28 @@
           "description": "HTML attributes (for example data attributes) to add to the radio container."
         }
       ],
-      "example": "{% from \"govuk/components/radios/macro.njk\" import govukRadios %}\n\n{{ govukRadios({\n  name: 'name value',\n  items: [],\n  fieldset: {} {# optional #},\n  hint: {} {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukRadios({\n  name: \"example-default\",\n  fieldset: {\n    legend: {\n      text: \"Have you changed your name?\"\n    }\n  },\n  items: [\n    {\n      value: \"yes\",\n      text: \"Yes\"\n    },\n    {\n      value: \"no\",\n      text: \"No\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with fieldset and error message",
+          "code": "{{ govukRadios({\n  idPrefix: \"example\",\n  name: \"example\",\n  errorMessage: {\n    text: \"Please select an option\"\n  },\n  fieldset: {\n    legend: {\n      text: \"Have you changed your name?\"\n    }\n  },\n  items: [\n    {\n      value: \"yes\",\n      text: \"Yes\"\n    },\n    {\n      value: \"no\",\n      text: \"No\",\n      checked: true\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "small inline",
+          "code": "{{ govukRadios({\n  idPrefix: \"sort\",\n  classes: \"govuk-radios--small govuk-radios--inline\",\n  name: \"example\",\n  fieldset: {\n    legend: {\n      text: \"Sort by\"\n    }\n  },\n  items: [\n    {\n      value: \"relevance\",\n      text: \"relevance\"\n    },\n    {\n      value: \"title\",\n      text: \"A to Z\"\n    },\n    {\n      value: \"created\",\n      text: \"creation date\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with hints on items",
+          "code": "{{ govukRadios({\n  idPrefix: \"gov\",\n  name: \"gov\",\n  fieldset: {\n    legend: {\n      text: \"How do you want to sign in?\",\n      classes: \"govuk-fieldset__legend--l\",\n      isPageHeading: true\n    }\n  },\n  items: [\n    {\n      value: \"gateway\",\n      text: \"Sign in with Government Gateway\",\n      id: \"gateway\",\n      hint: {\n        text: \"You’ll have a user ID if you’ve registered for Self Assessment or filed a tax return online before.\"\n      }\n    },\n    {\n      value: \"verify\",\n      text: \"Sign in with GOV.UK Verify\",\n      id: \"verify\",\n      hint: {\n        text: \"You’ll have an account if you’ve already proved your identity with either Barclays, CitizenSafe, Digidentity, Experian, Post Office, Royal Mail or SecureIdentity.\"\n      }\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "small with conditional reveal",
+          "code": "{{ govukRadios({\n  idPrefix: \"how-contacted-2\",\n  name: \"how-contacted-2\",\n  formGroup: {\n    classes: \"govuk-radios--small\"\n  },\n  fieldset: {\n    legend: {\n      text: \"How do you want to be contacted?\"\n    }\n  },\n  items: [\n    {\n      value: \"email\",\n      text: \"Email\",\n      conditional: {\n        html: '<label class=\"govuk-label\" for=\"context-email\">Foo</label>\n<input class=\"govuk-input govuk-!-width-one-third\" name=\"context-email\" type=\"text\" id=\"context-email\">\n'\n      }\n    },\n    {\n      value: \"phone\",\n      text: \"Phone\"\n    },\n    {\n      value: \"text\",\n      text: \"Text message\"\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "select": {
       "name": "select",
@@ -4116,7 +4858,24 @@
           "description": "HTML attributes (for example data attributes) to add to the select."
         }
       ],
-      "example": "{% from \"govuk/components/select/macro.njk\" import govukSelect %}\n\n{{ govukSelect({\n  name: 'name value',\n  items: [],\n  label: {},\n  id: 'id value' {# optional #},\n  value: 'value value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukSelect({\n  name: \"select-1\",\n  label: {\n    text: \"Label text goes here\"\n  },\n  items: [\n    {\n      value: 1,\n      text: \"GOV.UK frontend option 1\"\n    },\n    {\n      value: 2,\n      text: \"GOV.UK frontend option 2\",\n      selected: true\n    },\n    {\n      value: 3,\n      text: \"GOV.UK frontend option 3\",\n      disabled: true\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with hint text and error message",
+          "code": "{{ govukSelect({\n  id: \"select-2\",\n  name: \"select-2\",\n  label: {\n    text: \"Label text goes here\"\n  },\n  hint: {\n    text: \"Hint text goes here\"\n  },\n  errorMessage: {\n    text: \"Error message goes here\"\n  },\n  items: [\n    {\n      value: 1,\n      text: \"GOV.UK frontend option 1\"\n    },\n    {\n      value: 2,\n      text: \"GOV.UK frontend option 2\"\n    },\n    {\n      value: 3,\n      text: \"GOV.UK frontend option 3\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with label as page heading",
+          "code": "{{ govukSelect({\n  id: \"select-3\",\n  name: \"select-3\",\n  label: {\n    text: \"Label text goes here\",\n    classes: \"govuk-label--l\",\n    isPageHeading: true\n  },\n  items: [\n    {\n      value: 1,\n      text: \"GOV.UK frontend option 1\"\n    },\n    {\n      value: 2,\n      text: \"GOV.UK frontend option 2\",\n      selected: true\n    },\n    {\n      value: 3,\n      text: \"GOV.UK frontend option 3\",\n      disabled: true\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with full width override",
+          "code": "{{ govukSelect({\n  id: \"select-1\",\n  name: \"select-1\",\n  classes: \"govuk-!-width-full\",\n  label: {\n    text: \"Label text goes here\"\n  },\n  items: [\n    {\n      value: 1,\n      text: \"GOV.UK frontend option 1\"\n    },\n    {\n      value: 2,\n      text: \"GOV.UK frontend option 2\",\n      selected: true\n    },\n    {\n      value: 3,\n      text: \"GOV.UK frontend option 3\",\n      disabled: true\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "service-navigation": {
       "name": "service-navigation",
@@ -4252,6 +5011,26 @@
               "description": "HTML injected at the end of the service header container."
             },
             {
+              "name": "end",
+              "type": "object",
+              "required": false,
+              "description": "Options for injecting HTML at the end of the service header container.",
+              "params": [
+                {
+                  "name": "html",
+                  "type": "string",
+                  "required": false,
+                  "description": "HTML injected at the end of the service header container."
+                },
+                {
+                  "name": "align",
+                  "type": "string",
+                  "required": false,
+                  "description": "By default, the `end` slot renders below the navigation items. Use `inline` to render it on the same line as the navigation items when space is available."
+                }
+              ]
+            },
+            {
               "name": "navigationStart",
               "type": "string",
               "required": false,
@@ -4266,7 +5045,28 @@
           ]
         }
       ],
-      "example": "{% from \"govuk/components/service-navigation/macro.njk\" import govukServiceNavigation %}\n\n{{ govukServiceNavigation({\n  navigation: [],\n  classes: 'classes value' {# optional #},\n  attributes: {} {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukServiceNavigation({\n  navigation: [\n    {\n      href: \"#/1\",\n      text: \"Navigation item 1\"\n    },\n    {\n      href: \"#/2\",\n      text: \"Navigation item 2\"\n    },\n    {\n      href: \"#/3\",\n      text: \"Navigation item 3\"\n    },\n    {\n      href: \"#/4\",\n      text: \"Navigation item 4\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with navigation with a current item",
+          "code": "{{ govukServiceNavigation({\n  navigation: [\n    {\n      href: \"#/1\",\n      text: \"Navigation item 1\"\n    },\n    {\n      href: \"#/2\",\n      text: \"Navigation item 2\",\n      current: true\n    },\n    {\n      href: \"#/3\",\n      text: \"Navigation item 3\"\n    },\n    {\n      href: \"#/4\",\n      text: \"Navigation item 4\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "inverse",
+          "code": "{{ govukServiceNavigation({\n  classes: \"govuk-service-navigation--inverse\",\n  serviceName: \"Apply for a juggling license\",\n  serviceUrl: \"#/\",\n  navigation: [\n    {\n      href: \"#/1\",\n      text: \"Navigation item 1\"\n    },\n    {\n      href: \"#/2\",\n      text: \"Navigation item 2\",\n      active: true\n    },\n    {\n      href: \"#/3\",\n      text: \"Navigation item 3\"\n    },\n    {\n      href: \"#/4\",\n      text: \"Navigation item 4\"\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with language navigation",
+          "code": "{{ govukServiceNavigation({\n  serviceName: \"Service name\",\n  navigation: [\n    {\n      href: \"#/1\",\n      text: \"Navigation item 1\",\n      active: true\n    },\n    {\n      href: \"#/2\",\n      text: \"Navigation item 2\"\n    },\n    {\n      href: \"#/3\",\n      text: \"Navigation item 3\"\n    }\n  ],\n  slots: {\n    end: '<nav class=\"govuk-language-navigation\" aria-label=\"Language navigation\">\n  <ul class=\"govuk-language-navigation__list\">\n    <li class=\"govuk-language-navigation__list-item\">\n      <span class=\"govuk-language-navigation__text\" lang=\"en\" aria-current=\"true\">English</span>\n    </li>\n    <li class=\"govuk-language-navigation__list-item\">\n      <a class=\"govuk-language-navigation__link\" href=\"#/cy\" lang=\"cy\" hreflang=\"cy\" rel=\"alternate\">Cymraeg</a>\n    </li>\n  </ul>\n</nav>'\n  }\n}) }}"
+        },
+        {
+          "name": "with `inline` end slot",
+          "code": "{{ govukServiceNavigation({\n  serviceName: \"Service name\",\n  navigation: [\n    {\n      href: \"#/1\",\n      text: \"Navigation item 1\"\n    }\n  ],\n  slots: {\n    end: {\n      html: \"<div>[end]</div>\",\n      align: \"inline\"\n    }\n  }\n}) }}"
+        }
+      ]
     },
     "skip-link": {
       "name": "skip-link",
@@ -4304,7 +5104,12 @@
           "description": "HTML attributes (for example data attributes) to add to the skip link."
         }
       ],
-      "example": "{% from \"govuk/components/skip-link/macro.njk\" import govukSkipLink %}\n\n{{ govukSkipLink({\n  text: 'text value',\n  html: 'html value',\n  href: 'href value' {# optional #},\n  classes: 'classes value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukSkipLink({\n  text: \"Skip to main content\",\n  href: \"#test-target-element\"\n}) }}"
+        }
+      ]
     },
     "summary-list": {
       "name": "summary-list",
@@ -4558,7 +5363,24 @@
           "description": "HTML attributes (for example data attributes) to add to the container."
         }
       ],
-      "example": "{% from \"govuk/components/summary-list/macro.njk\" import govukSummaryList %}\n\n{{ govukSummaryList({\n  rows: [],\n  card: {} {# optional #},\n  classes: 'classes value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukSummaryList({\n  rows: [\n    {\n      key: {\n        text: \"Name\"\n      },\n      value: {\n        text: \"Firstname Lastname\"\n      }\n    },\n    {\n      key: {\n        text: \"Date of birth\"\n      },\n      value: {\n        text: \"13/08/1980\"\n      }\n    },\n    {\n      key: {\n        text: \"Contact information\"\n      },\n      value: {\n        html: '<p class=\"govuk-body\">\n  email@email.com\n</p>\n<p class=\"govuk-body\">\n  Address line 1<br>\n  Address line 2<br>\n  Address line 3<br>\n  Address line 4<br>\n  Address line 5\n</p>\n'\n      }\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "as a summary card with actions",
+          "code": "{{ govukSummaryList({\n  card: {\n    title: {\n      text: \"Undergraduate teaching assistant\"\n    },\n    actions: {\n      items: [\n        {\n          text: \"Delete job history\",\n          href: \"#\"\n        },\n        {\n          text: \"Withdraw job history\",\n          href: \"#\"\n        }\n      ]\n    }\n  },\n  rows: [\n    {\n      key: {\n        text: \"Name\"\n      },\n      value: {\n        text: \"Firstname Lastname\"\n      }\n    },\n    {\n      key: {\n        text: \"Date of birth\"\n      },\n      value: {\n        text: \"13/08/1980\"\n      }\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "as a summary card with a html header",
+          "code": "{{ govukSummaryList({\n  card: {\n    title: {\n      html: \"<em>Undergraduate teaching assistant</em>\"\n    }\n  },\n  rows: [\n    {\n      key: {\n        text: \"Name\"\n      },\n      value: {\n        text: \"Firstname Lastname\"\n      }\n    },\n    {\n      key: {\n        text: \"Date of birth\"\n      },\n      value: {\n        text: \"13/08/1980\"\n      }\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "no-border",
+          "code": "{{ govukSummaryList({\n  classes: \"govuk-summary-list--no-border\",\n  rows: [\n    {\n      key: {\n        text: \"Name\"\n      },\n      value: {\n        text: \"Firstname Lastname\"\n      }\n    },\n    {\n      key: {\n        text: \"Date of birth\"\n      },\n      value: {\n        text: \"13/08/1980\"\n      }\n    },\n    {\n      key: {\n        text: \"Contact information\"\n      },\n      value: {\n        html: '<p class=\"govuk-body\">\n  email@email.com\n</p>\n<p class=\"govuk-body\">\n  Address line 1<br>\n  Address line 2<br>\n  Address line 3<br>\n  Address line 4<br>\n  Address line 5\n</p>\n'\n      }\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "table": {
       "name": "table",
@@ -4696,7 +5518,16 @@
           "description": "HTML attributes (for example data attributes) to add to the table container."
         }
       ],
-      "example": "{% from \"govuk/components/table/macro.njk\" import govukTable %}\n\n{{ govukTable({\n  rows: [],\n  head: [] {# optional #},\n  caption: 'caption value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukTable({\n  rows: [\n    [\n      {\n        text: \"January\"\n      },\n      {\n        text: \"£85\",\n        format: \"numeric\"\n      },\n      {\n        text: \"£95\",\n        format: \"numeric\"\n      }\n    ],\n    [\n      {\n        text: \"February\"\n      },\n      {\n        text: \"£75\",\n        format: \"numeric\"\n      },\n      {\n        text: \"£55\",\n        format: \"numeric\"\n      }\n    ],\n    [\n      {\n        text: \"March\"\n      },\n      {\n        text: \"£165\",\n        format: \"numeric\"\n      },\n      {\n        text: \"£125\",\n        format: \"numeric\"\n      }\n    ]\n  ]\n}) }}"
+        },
+        {
+          "name": "with head and caption",
+          "code": "{{ govukTable({\n  caption: \"Caption 1: Months and rates\",\n  captionClasses: \"govuk-table__caption--m\",\n  firstCellIsHeader: true,\n  head: [\n    {\n      text: \"Month you apply\"\n    },\n    {\n      text: \"Rate for bicycles\",\n      format: \"numeric\"\n    },\n    {\n      text: \"Rate for vehicles\",\n      format: \"numeric\"\n    }\n  ],\n  rows: [\n    [\n      {\n        text: \"January\"\n      },\n      {\n        text: \"£85\",\n        format: \"numeric\"\n      },\n      {\n        text: \"£95\",\n        format: \"numeric\"\n      }\n    ],\n    [\n      {\n        text: \"February\"\n      },\n      {\n        text: \"£75\",\n        format: \"numeric\"\n      },\n      {\n        text: \"£55\",\n        format: \"numeric\"\n      }\n    ],\n    [\n      {\n        text: \"March\"\n      },\n      {\n        text: \"£165\",\n        format: \"numeric\"\n      },\n      {\n        text: \"£125\",\n        format: \"numeric\"\n      }\n    ]\n  ]\n}) }}"
+        }
+      ]
     },
     "tabs": {
       "name": "tabs",
@@ -4786,7 +5617,12 @@
           "description": "HTML attributes (for example data attributes) to add to the tabs component."
         }
       ],
-      "example": "{% from \"govuk/components/tabs/macro.njk\" import govukTabs %}\n\n{{ govukTabs({\n  items: [],\n  id: 'id value' {# optional #},\n  idPrefix: 'idPrefix value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "tabs-with-anchor-in-panel",
+          "code": "{{ govukTabs({\n  items: [\n    {\n      label: \"Tab 1\",\n      id: \"tab-1\",\n      panel: {\n        html: '<h2 class=\"govuk-heading-l\">Tab 1</h2>\n<p class=\"govuk-body\">Testing that when you click the anchor it moves to the anchor point successfully</p>\n<p class=\"govuk-body\"><a class=\"govuk-link\" href=\"#anchor\">Anchor</a></p>\n<p class=\"govuk-body\"><a id=\"anchor\" tabindex=\"0\">Anchor Point</a></p>\n'\n      }\n    },\n    {\n      label: \"Tab 2\",\n      id: \"tab-2\",\n      panel: {\n        html: '<h2 class=\"govuk-heading-l\">Tab 2</h2>\n'\n      }\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "tag": {
       "name": "tag",
@@ -4818,7 +5654,28 @@
           "description": "HTML attributes (for example data attributes) to add to the tag."
         }
       ],
-      "example": "{% from \"govuk/components/tag/macro.njk\" import govukTag %}\n\n{{ govukTag({\n  text: 'text value',\n  html: 'html value',\n  classes: 'classes value' {# optional #},\n  attributes: {} {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukTag({\n  text: \"Alpha\"\n}) }}"
+        },
+        {
+          "name": "red",
+          "code": "{{ govukTag({\n  text: \"Red\",\n  classes: \"govuk-tag--red\"\n}) }}"
+        },
+        {
+          "name": "grey",
+          "code": "{{ govukTag({\n  text: \"Grey\",\n  classes: \"govuk-tag--grey\"\n}) }}"
+        },
+        {
+          "name": "turquoise",
+          "code": "{{ govukTag({\n  text: \"Teal\",\n  classes: \"govuk-tag--teal\"\n}) }}"
+        },
+        {
+          "name": "green",
+          "code": "{{ govukTag({\n  text: \"Green\",\n  classes: \"govuk-tag--green\"\n}) }}"
+        }
+      ]
     },
     "task-list": {
       "name": "task-list",
@@ -4969,7 +5826,16 @@
           "description": "Optional prefix. This is used to prefix the `id` attribute for the task list item tag and hint, separated by `-`. Defaults to `\"task-list\"`."
         }
       ],
-      "example": "{% from \"govuk/components/task-list/macro.njk\" import govukTaskList %}\n\n{{ govukTaskList({\n  items: [],\n  classes: 'classes value' {# optional #},\n  attributes: {} {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukTaskList({\n  items: [\n    {\n      title: {\n        text: \"Company Directors\"\n      },\n      href: \"#\",\n      status: {\n        text: \"Completed\"\n      }\n    },\n    {\n      title: {\n        text: \"Registered company details\"\n      },\n      href: \"#\",\n      status: {\n        tag: {\n          text: \"Incomplete\",\n          classes: \"govuk-tag--blue\"\n        }\n      }\n    },\n    {\n      title: {\n        text: \"Business plan\"\n      },\n      href: \"#\",\n      status: {\n        tag: {\n          text: \"Incomplete\",\n          classes: \"govuk-tag--blue\"\n        }\n      }\n    }\n  ]\n}) }}"
+        },
+        {
+          "name": "with empty values",
+          "code": "{{ govukTaskList({\n  items: [\n    null,\n    null,\n    {\n      title: {\n        text: \"Task A\"\n      },\n      href: \"#\",\n      status: {\n        text: \"Completed\"\n      }\n    },\n    false,\n    \"\",\n    {\n      title: {\n        text: \"Task B\"\n      },\n      href: \"#\",\n      status: {\n        text: \"Completed\"\n      }\n    }\n  ]\n}) }}"
+        }
+      ]
     },
     "textarea": {
       "name": "textarea",
@@ -5226,7 +6092,28 @@
           "description": "HTML attributes (for example data attributes) to add to the textarea."
         }
       ],
-      "example": "{% from \"govuk/components/textarea/macro.njk\" import govukTextarea %}\n\n{{ govukTextarea({\n  name: 'name value',\n  label: {},\n  id: 'id value' {# optional #},\n  spellcheck: true {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukTextarea({\n  name: \"more-detail\",\n  label: {\n    text: \"Can you provide more detail?\"\n  }\n}) }}"
+        },
+        {
+          "name": "with error message",
+          "code": "{{ govukTextarea({\n  name: \"no-ni-reason\",\n  id: \"no-ni-reason\",\n  label: {\n    text: \"Why can’t you provide a National Insurance number?\"\n  },\n  errorMessage: {\n    text: \"You must provide an explanation\"\n  }\n}) }}"
+        },
+        {
+          "name": "with label as page heading",
+          "code": "{{ govukTextarea({\n  id: \"textarea-with-page-heading\",\n  name: \"address\",\n  label: {\n    text: \"Full address\",\n    classes: \"govuk-label--l\",\n    isPageHeading: true\n  }\n}) }}"
+        },
+        {
+          "name": "with custom rows",
+          "code": "{{ govukTextarea({\n  id: \"full-address\",\n  name: \"address\",\n  label: {\n    text: \"Full address\"\n  },\n  rows: 8\n}) }}"
+        },
+        {
+          "name": "with default value",
+          "code": "{{ govukTextarea({\n  id: \"full-address\",\n  name: \"address\",\n  value: \"221B Baker Street\nLondon\nNW1 6XE\n\",\n  label: {\n    text: \"Full address\"\n  }\n}) }}"
+        }
+      ]
     },
     "warning-text": {
       "name": "warning-text",
@@ -5264,7 +6151,12 @@
           "description": "HTML attributes (for example data attributes) to add to the warning text."
         }
       ],
-      "example": "{% from \"govuk/components/warning-text/macro.njk\" import govukWarningText %}\n\n{{ govukWarningText({\n  text: 'text value',\n  html: 'html value',\n  iconFallbackText: 'iconFallbackText value' {# optional #},\n  classes: 'classes value' {# optional #}\n}) }}"
+      "examples": [
+        {
+          "name": "default",
+          "code": "{{ govukWarningText({\n  text: \"You can be fined up to £5,000 if you don’t register.\",\n  iconFallbackText: \"Warning\"\n}) }}"
+        }
+      ]
     }
   },
   "pageTemplate": "{% from \"./macros/attributes.njk\" import govukAttributes -%}\n{% from \"./components/skip-link/macro.njk\" import govukSkipLink -%}\n{% from \"./components/header/macro.njk\" import govukHeader -%}\n{% from \"./components/service-navigation/macro.njk\" import govukServiceNavigation -%}\n{% from \"./components/footer/macro.njk\" import govukFooter -%}\n\n{# Hardcoded value is $govuk-brand-blue -#}\n{% set themeColor = themeColor | default(\"#1d70b8\", true) -%}\n{% set assetPath = assetPath | default(\"/assets\", true) -%}\n\n<!DOCTYPE html>\n<html lang=\"{{ htmlLang | default(\"en\", true) }}\" class=\"govuk-template {%- if htmlClasses %} {{ htmlClasses }}{% endif %}\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title {%- if pageTitleLang %} lang=\"{{ pageTitleLang }}\"{% endif %}>{% block pageTitle %}GOV.UK - The best place to find government services and information{% endblock %}</title>\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n    <meta name=\"theme-color\" content=\"{{ themeColor }}\">\n\n    {% block head %}{% endblock %}\n\n    {% block headIcons %}\n      <link rel=\"icon\" sizes=\"48x48\" href=\"{{ assetPath }}/images/favicon.ico\">\n      <link rel=\"icon\" sizes=\"any\" href=\"{{ assetPath }}/images/favicon.svg\" type=\"image/svg+xml\">\n      <link rel=\"mask-icon\" href=\"{{ assetPath }}/images/govuk-icon-mask.svg\" color=\"{{ themeColor }}\">\n      <link rel=\"apple-touch-icon\" href=\"{{ assetPath }}/images/govuk-icon-180.png\">\n      <link rel=\"manifest\" href=\"{{ assetPath }}/manifest.json\">\n    {% endblock %}\n\n    {#- OpenGraph images needs to be absolute, so we need either a URL for the image or for assetUrl to be set #}\n    {% if opengraphImageUrl or assetUrl %}\n    <meta property=\"og:image\" content=\"{{ opengraphImageUrl | default(assetUrl + \"/images/govuk-opengraph-image.png\", true) }}\">\n    {% endif %}\n  </head>\n  <body class=\"govuk-template__body {%- if bodyClasses %} {{ bodyClasses }}{% endif %}\" {{- govukAttributes(bodyAttributes) }}>\n    <script {%- if cspNonce %} nonce=\"{{ cspNonce }}\"{% endif %}>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>\n    {% block bodyStart %}{% endblock %}\n\n    {% block govukSkipLink %}\n      {%- block skipLink %}\n        {{ govukSkipLink({\n          href: '#main-content',\n          text: 'Skip to main content'\n        }) }}\n      {% endblock -%}\n    {% endblock %}\n\n    {# Only output <header> if any of its child blocks have content. #}\n    {% macro _govukTemplateHeader() %}\n      {%- if caller() | trim | length > 0 %}\n        <header class=\"govuk-template__header {%- if headerClasses %} {{ headerClasses }}{% endif %}\" {{- govukAttributes(headerAttributes)}}>\n          {{ caller() }}\n        </header>\n      {%- endif %}\n    {% endmacro %}\n\n    {% block header %}\n      {% call _govukTemplateHeader() %}\n        {% block headerStart %}{% endblock %}\n        {% block govukHeader %}\n          {{ govukHeader() }}\n        {% endblock %}\n        {% block govukServiceNavigation %}\n          {%- if serviceName %}\n            {{ govukServiceNavigation({\n              serviceName: serviceName,\n              serviceUrl: serviceUrl\n            }) }}\n          {%- endif  %}\n        {% endblock %}\n        {% block headerEnd %}{% endblock %}\n      {% endcall %}\n    {% endblock %}\n\n    {% block container %}\n      <div class=\"govuk-width-container {%- if containerClasses %} {{ containerClasses }}{% endif %}\" {{- govukAttributes(containerAttributes) }}>\n        {% block containerStart %}{% block beforeContent %}{% endblock %}{% endblock %}\n        {% block main %}\n        <main class=\"govuk-main-wrapper {%- if mainClasses %} {{ mainClasses }}{% endif %}\" id=\"main-content\" {%- if mainLang %} lang=\"{{ mainLang }}\"{% endif %} {{- govukAttributes(mainAttributes) }}>\n          {% block content %}{% endblock %}\n        </main>\n        {% endblock %}\n        {% block containerEnd %}{% endblock %}\n      </div>\n    {% endblock %}\n\n    {# Only output <footer> if any of its child blocks have content. #}\n    {% macro _govukTemplateFooter() %}\n      {%- if caller() | trim | length > 0 %}\n        <footer class=\"govuk-template__footer {%- if footerClasses %} {{ footerClasses }}{% endif %}\" {{- govukAttributes(footerAttributes)}}>\n          {{ caller() }}\n        </footer>\n      {%- endif %}\n    {% endmacro %}\n\n    {% block footer %}\n      {% call _govukTemplateFooter() %}\n        {% block footerStart %}{% endblock %}\n        {% block govukFooter %}\n          {{ govukFooter() }}\n        {% endblock %}\n        {% block footerEnd %}{% endblock %}\n      {% endcall %}\n    {% endblock %}\n\n    {% block bodyEnd %}{% endblock %}\n  </body>\n</html>\n"

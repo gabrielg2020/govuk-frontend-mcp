@@ -25,7 +25,7 @@ Models can call these by themselves to look things up:
 ## Available resources
 
 - `govuk://components` — list all components
-- `govuk://component/{name}` — get a specific component (macro signature, options, example)
+- `govuk://component/{name}` — get a specific component (macro signature, options, examples)
 - `govuk://patterns` — list all Design System patterns
 - `govuk://pattern/{name}` — get a specific pattern
 - `govuk://styles` — list all Design System styles
