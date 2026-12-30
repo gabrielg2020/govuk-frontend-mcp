@@ -59,6 +59,10 @@ function toWords(text: string): string[] {
     .map(singularise);
 }
 
+function stripCode(content: string): string {
+  return content.replace(/^```[\s\S]*?^```/gm, '');
+}
+
 function flattenOptions(options: ComponentOption[]): string {
   return options
     .map(option => `${option.name} ${option.description} ${flattenOptions(option.params ?? [])}`)
@@ -94,7 +98,7 @@ function createGuidanceEntries(
   entries: Record<string, GuidanceEntry>
 ): SearchEntry[] {
   return Object.entries(entries).map(([name, { title, description, content }]) =>
-    createEntry(type, name, title, description || summarise(content), content)
+    createEntry(type, name, title, description || summarise(content), stripCode(content))
   );
 }
 

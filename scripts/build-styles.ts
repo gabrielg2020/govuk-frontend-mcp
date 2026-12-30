@@ -1,5 +1,6 @@
 import { writeFileSync } from 'fs';
 import { join } from 'path';
+import { fetchPages, fetchSources, restoreContent } from './guidance-content.js';
 
 const DEFAULT_BRANCH = 'main';
 const BRANCH_PATTERN = /^[A-Za-z0-9._/-]+$/;
@@ -15,7 +16,6 @@ function parseBranchArg(): string {
 
 const BRANCH = parseBranchArg();
 const GITHUB_API_BASE = 'https://api.github.com/repos/alphagov/govuk-design-system';
-const GITHUB_RAW_BASE = 'https://raw.githubusercontent.com/alphagov/govuk-design-system';
 const STYLES_PATH = 'src/styles';
 
 const headers: Record<string, string> = {
@@ -82,18 +82,6 @@ function cleanNunjucks(source: string): string {
   // 1. Remove {% from ... %} import lines
   let cleaned = source.replace(/^\{%-?\s*from\s+.*-?%\}\s*\n?/gm, '');
 
-  // 2. Replace {{ example({ ... }) }} calls with placeholders
-  cleaned = cleaned.replace(
-    /\{\{\s*example\(\s*\{([\s\S]*?)\}\s*\)\s*\}\}/g,
-    (_match, inner: string) => {
-      const itemMatch = inner.match(/item\s*:\s*"([^"]+)"/);
-      const exampleMatch = inner.match(/example\s*:\s*"([^"]+)"/);
-      const item = itemMatch?.[1] ?? 'unknown';
-      const example = exampleMatch?.[1] ?? 'unknown';
-      return `[Example: ${item}/${example}]`;
-    }
-  );
-
   // 3. Extract text from simple Nunjucks component calls like {{ govukInsetText({ text: "..." }) }}
   cleaned = cleaned.replace(
     /\{\{\s*govukInsetText\(\s*\{[\s\S]*?text\s*:\s*"([^"]*)"[\s\S]*?\}\s*\)\s*\}\}/g,
@@ -117,26 +105,13 @@ function cleanNunjucks(source: string): string {
   );
   cleaned = cleaned.replace(/^\{%-?\s*endcall\s*-?%\}\n?/gm, '');
 
-  // 4. Strip {% include "..." %} lines
-  cleaned = cleaned.replace(/^\{%-?\s*include\s+.*-?%\}\s*\n?/gm, '');
-
   // 5. Strip {% set variableName %}...{% endset %} blocks (multiline)
   cleaned = cleaned.replace(/\{%-?\s*set\s+\w+\s*-?%\}[\s\S]*?\{%-?\s*endset\s*-?%\}\s*\n?/g, '');
 
-  // 6. Strip {{ govukTable(...) }}, {{ colourTable(...) }} and {{ govukDetails(...) }} macro calls
-  cleaned = cleaned.replace(
-    /\{\{\s*(?:govukTable|colourTable)\([\s\S]*?\)\s*\}\}/g,
-    '[Table: see Design System]'
-  );
+  // 6. Strip {{ govukDetails(...) }} macro calls
   cleaned = cleaned.replace(
     /\{\{\s*govukDetails\([\s\S]*?\)\s*\}\}/g,
     '[Details: see Design System]'
-  );
-
-  // 7. Strip raw HTML tables
-  cleaned = cleaned.replace(
-    /<table[\s\S]*?<\/table>/gi,
-    '[Table: refer to the GOV.UK Design System website for visual reference]'
   );
 
   // 7b. Strip HTML comments
@@ -174,16 +149,7 @@ async function fetchDirectoryListing(commit: string): Promise<DirectoryEntry[]> 
   return entries.filter(entry => entry.type === 'dir');
 }
 
-async function fetchStyleMarkdown(commit: string, name: string): Promise<string> {
-  const url = `${GITHUB_RAW_BASE}/${commit}/${STYLES_PATH}/${name}/index.md`;
-  const response = await fetch(url, { headers: { 'User-Agent': 'govuk-frontend-mcp' } });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} ${response.statusText}`);
-  }
-  return response.text();
-}
-
-async function main() {
+async function main(): Promise<void> {
   let commit: string;
   let directories: DirectoryEntry[];
   try {
@@ -197,29 +163,31 @@ async function main() {
   const styles: Record<string, Style> = {};
   const skipped: string[] = [];
 
-  for (const dir of directories) {
-    try {
-      const raw = await fetchStyleMarkdown(commit, dir.name);
-      const { frontmatter, body } = parseFrontmatter(raw);
-      const content = cleanMarkdown(body);
+  const results = await fetchPages(commit, directories.map(dir => `${STYLES_PATH}/${dir.name}/index.md`));
+  const pages = results.flatMap((result, index) => {
+    const { name } = directories[index];
+    if (result.status === 'fulfilled') return [{ name, ...parseFrontmatter(result.value) }];
 
-      const style: Style = {
-        title: frontmatter.title ?? dir.name,
-        description: frontmatter.description ?? '',
-        content,
-      };
-      if (frontmatter.theme) {
-        style.theme = frontmatter.theme;
-      }
-      if (frontmatter.order !== undefined && !isNaN(frontmatter.order)) {
-        style.order = frontmatter.order;
-      }
+    console.warn(`Warning: Skipping style "${name}":`, result.reason);
+    skipped.push(name);
+    return [];
+  });
+  const sources = await fetchSources(commit, pages.map(({ body }) => body));
 
-      styles[dir.name] = style;
-    } catch (error) {
-      console.warn(`Warning: Skipping style "${dir.name}":`, error);
-      skipped.push(dir.name);
+  for (const { name, frontmatter, body } of pages) {
+    const style: Style = {
+      title: frontmatter.title ?? name,
+      description: frontmatter.description ?? '',
+      content: restoreContent(body, sources, cleanMarkdown),
+    };
+    if (frontmatter.theme) {
+      style.theme = frontmatter.theme;
     }
+    if (frontmatter.order !== undefined && !isNaN(frontmatter.order)) {
+      style.order = frontmatter.order;
+    }
+
+    styles[name] = style;
   }
 
   if (skipped.length > 0) {
@@ -238,4 +206,7 @@ async function main() {
   }
 }
 
-main();
+main().catch((error: unknown) => {
+  console.error('Error: Could not build styles.', error);
+  process.exit(1);
+});

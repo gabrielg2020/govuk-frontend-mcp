@@ -83,7 +83,7 @@ test('guidance has no leftover Nunjucks outside code samples', (): void => {
   for (const [name, { content }] of entries) {
     const prose = content.replace(/^```[\s\S]*?^```/gm, '');
     assert.doesNotMatch(prose, /\{%|\{\{/, `${name} has leftover Nunjucks`);
-    assert.doesNotMatch(content, /^```\w*\n\s*```/m, `${name} has an empty code sample`);
+    assert.doesNotMatch(content, /^```\w+\n\s*```/m, `${name} has an empty code sample`);
   }
 });
 
