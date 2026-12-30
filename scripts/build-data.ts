@@ -1,6 +1,8 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'fs';
 import { join } from 'path';
 import { spawnSync } from 'child_process';
+import { selectExamples } from './component-examples.js';
+import type { ComponentExample, Fixture } from './component-examples.js';
 
 const VERSION_PATTERN = /^[A-Za-z0-9._^~/-]+$/;
 
@@ -68,7 +70,7 @@ type Component = {
   macroName: string;
   importPath: string;
   options: MacroOption[];
-  example: string;
+  examples: ComponentExample[];
 };
 
 function toMacroName(componentName: string): string {
@@ -78,29 +80,12 @@ function toMacroName(componentName: string): string {
     .join('');
 }
 
-function generateExample(componentName: string, macroName: string, options: MacroOption[]): string {
-  const required = options.filter(o => o.required);
-  const optional = options.filter(o => !o.required).slice(0, 2);
+function loadExamples(componentName: string, macroName: string): ComponentExample[] {
+  const fixturesPath = join(GOVUK_PATH, componentName, 'fixtures.json');
+  if (!existsSync(fixturesPath)) return [];
 
-  const params = [...required, ...optional]
-    .map(o => {
-      const value = o.type === 'boolean' ? 'true'
-        : o.type === 'integer' ? '1'
-          : o.type === 'array' ? '[]'
-            : o.type === 'object' ? '{}'
-              : `'${o.name} value'`;
-      const comment = o.required ? '' : ' {# optional #}';
-      return `  ${o.name}: ${value}${comment}`;
-    })
-    .join(',\n');
-
-  return [
-    `{% from "govuk/components/${componentName}/macro.njk" import ${macroName} %}`,
-    '',
-    `{{ ${macroName}({`,
-    params,
-    `}) }}`
-  ].join('\n');
+  const { fixtures }: { fixtures: Fixture[] } = JSON.parse(readFileSync(fixturesPath, 'utf8'));
+  return selectExamples(macroName, fixtures);
 }
 
 let componentDirs: string[];
@@ -118,15 +103,16 @@ const skipped: string[] = [];
 
 for (const name of componentDirs) {
   const optionsPath = join(GOVUK_PATH, name, 'macro-options.json');
+  const macroName = toMacroName(name);
+  const examples = loadExamples(name, macroName);
   try {
     const options: MacroOption[] = JSON.parse(readFileSync(optionsPath, 'utf8'));
-    const macroName = toMacroName(name);
     components[name] = {
       name,
       macroName,
       importPath: `govuk/components/${name}/macro.njk`,
       options,
-      example: generateExample(name, macroName, options),
+      examples,
     };
   } catch (error) {
     skipped.push(name);
@@ -155,6 +141,11 @@ for (const component of Object.values(components)) {
 
 if (skipped.length > 0) {
   console.log(`Skipped ${skipped.length} components without macro-options.json:`, skipped.join(', '));
+}
+
+const withoutExamples = Object.values(components).filter(({ examples }) => examples.length === 0);
+if (withoutExamples.length > 0) {
+  console.log('Components without a usable example:', withoutExamples.map(({ name }) => name).join(', '));
 }
 
 const TEMPLATE_PATH = join(

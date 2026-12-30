@@ -17,6 +17,7 @@ src/
 
 test/                     # node:test tests, run against the server over stdio
 
+scripts/component-examples.ts # Selects and formats component examples from govuk-frontend fixtures
 scripts/build-data.ts     # Extracts data from govuk-frontend package
 scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, main branch)
 scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-design-system, main branch)
