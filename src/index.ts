@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { ReadResourceResult } from '@modelcontextprotocol/sdk/types.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { handleComponentList } from './resources/list-components.js';
@@ -12,10 +13,11 @@ import { handlePatternGet } from './resources/get-pattern.js';
 import { handleStyleList } from './resources/list-styles.js';
 import { handleStyleGet } from './resources/get-style.js';
 import { handleVersionGet } from './resources/get-version.js';
+import { getEntrySummaries } from './services/catalogue.js';
+import type { EntryType } from './services/catalogue.js';
 import { registerSearchGovuk } from './tools/search-govuk.js';
 import { registerGetGovuk } from './tools/get-govuk.js';
 import { decodeUriName } from './utils/lookup.js';
-import { getComponentData, getPatternData, getStyleData } from './utils/tool-helpers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(
@@ -26,8 +28,35 @@ const server = new McpServer({
   name: 'govuk-frontend-mcp',
   version: pkg.version,
 }, {
-  instructions: 'Look up GOV.UK Frontend components and GOV.UK Design System patterns and styles. Call search_govuk to find the type and exact name of what you need, then get_govuk for its options, example or guidance.',
+  instructions: 'Look up GOV.UK Frontend components and GOV.UK Design System patterns and styles. Call search_govuk to find the type and exact name of what you need, then get_govuk for its guidance and, for components, its options and examples.',
 });
+
+function registerEntries(
+  type: EntryType,
+  templateDescription: string,
+  handleGet: (name: string) => ReadResourceResult
+): void {
+  server.registerResource(
+    type,
+    new ResourceTemplate(`govuk://${type}/{name}`, {
+      list: () => ({
+        resources: getEntrySummaries(type).map(({ name, title, description }) => ({
+          uri: `govuk://${type}/${name}`,
+          name,
+          title,
+          description
+        }))
+      }),
+      complete: {
+        name: (value) => getEntrySummaries(type)
+          .map(({ name }) => name)
+          .filter(name => name.startsWith(value))
+      }
+    }),
+    { description: templateDescription, mimeType: 'text/plain' },
+    async (_uri, variables) => handleGet(decodeUriName(variables.name as string))
+  );
+}
 
 try {
   // List all components
@@ -42,29 +71,7 @@ try {
   );
 
   // Get individual component by name
-  server.registerResource(
-    'component',
-    new ResourceTemplate('govuk://component/{name}', {
-      list: async () => ({
-        resources: Object.keys(getComponentData().components).map(name => ({
-          uri: `govuk://component/${name}`,
-          name,
-        }))
-      }),
-      complete: {
-        name: (value) => Object.keys(getComponentData().components)
-          .filter(n => n.startsWith(value))
-      }
-    }),
-    {
-      description: 'Get a specific GOV.UK Frontend component by name',
-      mimeType: 'text/plain'
-    },
-    async (_uri, variables) => {
-      const name = decodeUriName(variables.name as string);
-      return handleComponentGet(name);
-    }
-  );
+  registerEntries('component', 'Get a specific GOV.UK Frontend component by name', handleComponentGet);
 
   // List all patterns
   server.registerResource(
@@ -78,29 +85,7 @@ try {
   );
 
   // Get individual pattern by name
-  server.registerResource(
-    'pattern',
-    new ResourceTemplate('govuk://pattern/{name}', {
-      list: async () => ({
-        resources: Object.keys(getPatternData().patterns).map(name => ({
-          uri: `govuk://pattern/${name}`,
-          name,
-        }))
-      }),
-      complete: {
-        name: (value) => Object.keys(getPatternData().patterns)
-          .filter(n => n.startsWith(value))
-      }
-    }),
-    {
-      description: 'Get a specific GOV.UK Design System pattern by name',
-      mimeType: 'text/plain'
-    },
-    async (_uri, variables) => {
-      const name = decodeUriName(variables.name as string);
-      return handlePatternGet(name);
-    }
-  );
+  registerEntries('pattern', 'Get a specific GOV.UK Design System pattern by name', handlePatternGet);
 
   // List all styles
   server.registerResource(
@@ -114,36 +99,14 @@ try {
   );
 
   // Get individual style by name
-  server.registerResource(
-    'style',
-    new ResourceTemplate('govuk://style/{name}', {
-      list: async () => ({
-        resources: Object.keys(getStyleData().styles).map(name => ({
-          uri: `govuk://style/${name}`,
-          name,
-        }))
-      }),
-      complete: {
-        name: (value) => Object.keys(getStyleData().styles)
-          .filter(n => n.startsWith(value))
-      }
-    }),
-    {
-      description: 'Get a specific GOV.UK Design System style by name',
-      mimeType: 'text/plain'
-    },
-    async (_uri, variables) => {
-      const name = decodeUriName(variables.name as string);
-      return handleStyleGet(name);
-    }
-  );
+  registerEntries('style', 'Get a specific GOV.UK Design System style by name', handleStyleGet);
 
   // Version metadata
   server.registerResource(
     'version',
     'govuk://version',
     {
-      description: 'Version metadata for the MCP server, the wrapped govuk-frontend package, and the design-system branches and commits used for patterns and styles',
+      description: 'Version metadata for the MCP server, the wrapped govuk-frontend package, and the design-system branches and commits used for component guidance, patterns and styles',
       mimeType: 'application/json'
     },
     async () => handleVersionGet()

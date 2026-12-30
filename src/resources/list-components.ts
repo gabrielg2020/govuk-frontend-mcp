@@ -1,17 +1,20 @@
+import { getEntrySummaries } from '../services/catalogue.js';
 import { getComponentData } from '../utils/tool-helpers.js';
 
 export function handleComponentList() {
-  const data = getComponentData();
-  const names = Object.keys(data.components);
+  const components: Record<string, { macroName: string }> = getComponentData().components;
+  const summaries = getEntrySummaries('component');
 
-  if (names.length === 0) {
+  if (summaries.length === 0) {
     throw new Error('No components found. Run `npm run build:data` to generate component data.');
   }
 
   const content = [
-    `GOV.UK Frontend - ${names.length} components:`,
+    `GOV.UK Frontend - ${summaries.length} components:`,
     '',
-    names.map(n => `- ${n} (${data.components[n as keyof typeof data.components].macroName})`).join('\n')
+    ...summaries.map(({ name, description }) =>
+      `- ${name} (${components[name].macroName}) — ${description}`
+    )
   ].join('\n');
 
   return {

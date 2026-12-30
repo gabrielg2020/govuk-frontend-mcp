@@ -1,14 +1,10 @@
 import { stripCode } from '../utils/markdown.js';
 import { getComponentData, getComponentGuidance, getPatternData, getStyleData } from '../utils/tool-helpers.js';
 import type { ComponentOption } from '../utils/tool-helpers.js';
+import { getEntrySummaries } from './catalogue.js';
+import type { EntrySummary, EntryType } from './catalogue.js';
 
-export type EntryType = 'component' | 'pattern' | 'style';
-
-export type SearchResult = {
-  type: EntryType;
-  name: string;
-  description: string;
-};
+export type SearchResult = Omit<EntrySummary, 'title'>;
 
 type SearchEntry = SearchResult & {
   labels: string[][];
@@ -23,14 +19,7 @@ type Score = {
   occurrences: number;
 };
 
-type GuidanceEntry = {
-  title: string;
-  description: string;
-  content: string;
-};
-
 const MAX_RESULTS = 5;
-const MAX_DESCRIPTION_LENGTH = 200;
 const MIN_PREFIX_LENGTH = 3;
 
 const STOP_WORDS = new Set([
@@ -61,77 +50,50 @@ function flattenOptions(options: ComponentOption[]): string {
     .join(' ');
 }
 
-function summarise(content: string): string {
-  const firstLine = content.split('\n')[0].replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');
-  return firstLine.length > MAX_DESCRIPTION_LENGTH
-    ? `${firstLine.slice(0, MAX_DESCRIPTION_LENGTH).trimEnd()}…`
-    : firstLine;
-}
-
 function createEntry(
-  type: EntryType,
-  name: string,
-  titles: string[],
-  description: string,
+  { type, name, title, description }: EntrySummary,
   body: string,
-  aliases = ''
+  { macroName = '', aliases = '' }: { macroName?: string; aliases?: string } = {}
 ): SearchEntry {
   return {
     type,
     name,
     description,
-    labels: [name, ...titles].map(toWords),
+    labels: [name, title, macroName].filter(Boolean).map(toWords),
     descriptionWords: toWords(`${description} ${aliases}`),
     bodyWords: toWords(body)
   };
 }
 
-function createComponentEntry(name: string, macroName: string, options: ComponentOption[]): SearchEntry {
-  const guidance = getComponentGuidance(name);
-  if (!guidance) {
-    return createEntry(
-      'component',
-      name,
-      [macroName],
-      `GOV.UK Frontend component (${macroName} Nunjucks macro)`,
-      flattenOptions(options)
-    );
-  }
+function createComponentEntries(): SearchEntry[] {
+  const components: Record<string, { macroName: string; options: ComponentOption[] }> =
+    getComponentData().components;
 
-  const { title, description, content, aliases } = guidance;
-  return createEntry(
-    'component',
-    name,
-    [macroName, title],
-    description || summarise(content),
-    `${stripCode(content)} ${flattenOptions(options)}`,
-    aliases
-  );
+  return getEntrySummaries('component').map(summary => {
+    const { macroName, options } = components[summary.name];
+    const guidance = getComponentGuidance(summary.name);
+    return createEntry(
+      summary,
+      `${stripCode(guidance?.content ?? '')} ${flattenOptions(options)}`,
+      { macroName, aliases: guidance?.aliases }
+    );
+  });
 }
 
 function createGuidanceEntries(
   type: EntryType,
-  entries: Record<string, GuidanceEntry>
+  pages: Record<string, { content: string }>
 ): SearchEntry[] {
-  return Object.entries(entries).map(([name, { title, description, content }]) =>
-    createEntry(type, name, [title], description || summarise(content), stripCode(content))
+  return getEntrySummaries(type).map(summary =>
+    createEntry(summary, stripCode(pages[summary.name].content))
   );
 }
 
-function createEntries(): SearchEntry[] {
-  const components: Record<string, { macroName: string; options: ComponentOption[] }> =
-    getComponentData().components;
-
-  return [
-    ...Object.entries(components).map(([name, { macroName, options }]) =>
-      createComponentEntry(name, macroName, options)
-    ),
-    ...createGuidanceEntries('pattern', getPatternData().patterns),
-    ...createGuidanceEntries('style', getStyleData().styles)
-  ];
-}
-
-const ENTRIES = createEntries();
+const ENTRIES: SearchEntry[] = [
+  ...createComponentEntries(),
+  ...createGuidanceEntries('pattern', getPatternData().patterns),
+  ...createGuidanceEntries('style', getStyleData().styles)
+];
 
 function scoreLabel(terms: string[], label: string[]): number {
   // Ranks above any partial match, and lets "text area" find "textarea"

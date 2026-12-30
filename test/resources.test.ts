@@ -53,6 +53,37 @@ test('listing contains every component, pattern and style', async (): Promise<vo
   assert.deepEqual(expected.filter(uri => !uris.has(uri)), []);
 });
 
+for (const type of ['component', 'pattern', 'style']) {
+  test(`every listed ${type} has its own title and a description`, async (): Promise<void> => {
+    const { resources } = await client.listResources();
+    const entries = resources.filter(({ uri }) => uri.startsWith(`govuk://${type}/`));
+    assert.ok(entries.length > 0, `no ${type}s listed`);
+
+    for (const { uri, title, description } of entries) {
+      assert.ok(title?.trim(), `${uri} has no title`);
+      assert.ok(description?.trim(), `${uri} has no description`);
+    }
+
+    // Two upstream pages can share a description, so only titles must be unique
+    assert.equal(new Set(entries.map(({ title }) => title)).size, entries.length);
+    assert.ok(new Set(entries.map(({ description }) => description)).size > entries.length / 2);
+  });
+}
+
+test('listing falls back when a page has no description', async (): Promise<void> => {
+  const { resources } = await client.listResources();
+  const find = (uri: string): { title?: string; description?: string } => {
+    const { title, description } = resources.find(resource => resource.uri === uri) ?? {};
+    return { title, description };
+  };
+
+  assert.deepEqual(find('govuk://component/hint'), {
+    title: 'Hint',
+    description: 'GOV.UK Frontend component (govukHint Nunjucks macro)'
+  });
+  assert.match(find('govuk://pattern/start-pages').description ?? '', /Start using a service/);
+});
+
 test('every listed resource can be read', async (): Promise<void> => {
   const uris = await listUris();
   assert.ok(uris.length > 0, 'no resources listed');
