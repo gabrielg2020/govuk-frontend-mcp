@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0](https://github.com/gabrielg2020/govuk-frontend-mcp/compare/v0.2.0...v0.3.0) (2026-12-30)
+
+
+### Features
+
+* improve search for common terms ([#32](https://github.com/gabrielg2020/govuk-frontend-mcp/issues/32)) ([5a4f923](https://github.com/gabrielg2020/govuk-frontend-mcp/commit/5a4f9230ef56128a5f74bc416fa49ca138105970))
+* link to design system pages ([#31](https://github.com/gabrielg2020/govuk-frontend-mcp/issues/31)) ([6ac35a5](https://github.com/gabrielg2020/govuk-frontend-mcp/commit/6ac35a52339ba0ed89ad92f89f46b3f878e2c22f))
+* support the 2026-07-28 MCP specification ([#33](https://github.com/gabrielg2020/govuk-frontend-mcp/issues/33)) ([7d50e08](https://github.com/gabrielg2020/govuk-frontend-mcp/commit/7d50e087e6105571202779538c6558da0155f441))
+* tell models when to look things up ([#35](https://github.com/gabrielg2020/govuk-frontend-mcp/issues/35)) ([2a952ca](https://github.com/gabrielg2020/govuk-frontend-mcp/commit/2a952caed5d16170ef6037ef55b8b7b0cf1afad7))
+
+
+### Bug Fixes
+
+* find the input component as text-input ([#36](https://github.com/gabrielg2020/govuk-frontend-mcp/issues/36)) ([e435c72](https://github.com/gabrielg2020/govuk-frontend-mcp/commit/e435c72b805319bbeac365bcba9e5f6a50d327fa))
+
 ## [0.2.0](https://github.com/gabrielg2020/govuk-frontend-mcp/compare/v0.1.0...v0.2.0) (2026-12-30)
 
 

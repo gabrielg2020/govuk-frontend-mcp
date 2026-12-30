@@ -1,6 +1,6 @@
 {
   "name": "govuk-frontend-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System patterns and styles as tools and resources.",
   "main": "dist/index.js",
   "files": [
