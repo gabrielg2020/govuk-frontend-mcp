@@ -1,3 +1,4 @@
+import { findEntry } from '../utils/lookup.js';
 import { getComponentData } from '../utils/tool-helpers.js';
 
 function formatOptions(options: any[], indent = 0): string {
@@ -41,20 +42,7 @@ export function handleComponentGet(name: string) {
   }
 
   const data = getComponentData();
-  const normalised = name.toLowerCase().trim().replace(/\s+/g, '-');
-  const component = data.components[normalised as keyof typeof data.components];
-
-  if (!component) {
-    const allComponents = Object.keys(data.components);
-    const close = allComponents
-      .filter(k => k.includes(normalised) || normalised.includes(k));
-
-    const message = close.length
-      ? `Component "${name}" not found. Did you mean: ${close.join(', ')}?`
-      : `Component "${name}" not found. Available components: ${allComponents.join(', ')}`;
-
-    throw new Error(message);
-  }
+  const { key, entry: component } = findEntry('Component', data.components, name);
 
   if (!component.options || !component.examples) {
     throw new Error(`Component "${name}" is missing required data (options or examples)`);
@@ -74,7 +62,7 @@ export function handleComponentGet(name: string) {
   return {
     contents: [
       {
-        uri: `govuk://component/${normalised}`,
+        uri: `govuk://component/${key}`,
         mimeType: 'text/plain',
         text: content
       }

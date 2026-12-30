@@ -1,0 +1,28 @@
+type EntryLabel = 'Component' | 'Pattern' | 'Style';
+
+export function decodeUriName(name: string): string {
+  try {
+    return decodeURIComponent(name);
+  } catch {
+    return name;
+  }
+}
+
+export function findEntry<T extends object>(
+  label: EntryLabel,
+  entries: T,
+  name: string
+): { key: string; entry: T[keyof T] } {
+  const key = name.toLowerCase().trim().replace(/\s+/g, '-');
+
+  if (Object.prototype.hasOwnProperty.call(entries, key)) {
+    return { key, entry: entries[key as keyof T] };
+  }
+
+  const allNames = Object.keys(entries);
+  const close = allNames.filter(k => k.includes(key) || key.includes(k));
+
+  throw new Error(close.length
+    ? `${label} "${name}" not found. Did you mean: ${close.join(', ')}?`
+    : `${label} "${name}" not found. Available ${label.toLowerCase()}s: ${allNames.join(', ')}`);
+}

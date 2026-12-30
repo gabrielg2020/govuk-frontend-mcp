@@ -14,6 +14,7 @@ import { handleStyleGet } from './resources/get-style.js';
 import { handleVersionGet } from './resources/get-version.js';
 import { registerSearchGovuk } from './tools/search-govuk.js';
 import { registerGetGovuk } from './tools/get-govuk.js';
+import { decodeUriName } from './utils/lookup.js';
 import { getComponentData, getPatternData, getStyleData } from './utils/tool-helpers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -60,7 +61,7 @@ try {
       mimeType: 'text/plain'
     },
     async (_uri, variables) => {
-      const name = variables.name as string;
+      const name = decodeUriName(variables.name as string);
       return handleComponentGet(name);
     }
   );
@@ -96,7 +97,7 @@ try {
       mimeType: 'text/plain'
     },
     async (_uri, variables) => {
-      const name = variables.name as string;
+      const name = decodeUriName(variables.name as string);
       return handlePatternGet(name);
     }
   );
@@ -132,7 +133,7 @@ try {
       mimeType: 'text/plain'
     },
     async (_uri, variables) => {
-      const name = variables.name as string;
+      const name = decodeUriName(variables.name as string);
       return handleStyleGet(name);
     }
   );
