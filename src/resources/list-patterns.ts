@@ -27,7 +27,7 @@ export function handlePatternList() {
     : '';
 
   const content = [
-    `GOV.UK Design System Patterns (${data.version}) - ${names.length} patterns:`,
+    `GOV.UK Design System Patterns - ${names.length} patterns:`,
     '',
     themed + unthemed
   ].join('\n');
