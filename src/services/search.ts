@@ -1,4 +1,6 @@
-import { getComponentData, getPatternData, getStyleData } from '../utils/tool-helpers.js';
+import { stripCode } from '../utils/markdown.js';
+import { getComponentData, getComponentGuidance, getPatternData, getStyleData } from '../utils/tool-helpers.js';
+import type { ComponentOption } from '../utils/tool-helpers.js';
 
 export type EntryType = 'component' | 'pattern' | 'style';
 
@@ -19,12 +21,6 @@ type Score = {
   description: number;
   body: number;
   occurrences: number;
-};
-
-type ComponentOption = {
-  name: string;
-  description: string;
-  params?: ComponentOption[];
 };
 
 type GuidanceEntry = {
@@ -59,10 +55,6 @@ function toWords(text: string): string[] {
     .map(singularise);
 }
 
-function stripCode(content: string): string {
-  return content.replace(/^```[\s\S]*?^```/gm, '');
-}
-
 function flattenOptions(options: ComponentOption[]): string {
   return options
     .map(option => `${option.name} ${option.description} ${flattenOptions(option.params ?? [])}`)
@@ -79,18 +71,42 @@ function summarise(content: string): string {
 function createEntry(
   type: EntryType,
   name: string,
-  title: string,
+  titles: string[],
   description: string,
-  body: string
+  body: string,
+  aliases = ''
 ): SearchEntry {
   return {
     type,
     name,
     description,
-    labels: [toWords(name), toWords(title)],
-    descriptionWords: toWords(description),
+    labels: [name, ...titles].map(toWords),
+    descriptionWords: toWords(`${description} ${aliases}`),
     bodyWords: toWords(body)
   };
+}
+
+function createComponentEntry(name: string, macroName: string, options: ComponentOption[]): SearchEntry {
+  const guidance = getComponentGuidance(name);
+  if (!guidance) {
+    return createEntry(
+      'component',
+      name,
+      [macroName],
+      `GOV.UK Frontend component (${macroName} Nunjucks macro)`,
+      flattenOptions(options)
+    );
+  }
+
+  const { title, description, content, aliases } = guidance;
+  return createEntry(
+    'component',
+    name,
+    [macroName, title],
+    description || summarise(content),
+    `${stripCode(content)} ${flattenOptions(options)}`,
+    aliases
+  );
 }
 
 function createGuidanceEntries(
@@ -98,7 +114,7 @@ function createGuidanceEntries(
   entries: Record<string, GuidanceEntry>
 ): SearchEntry[] {
   return Object.entries(entries).map(([name, { title, description, content }]) =>
-    createEntry(type, name, title, description || summarise(content), stripCode(content))
+    createEntry(type, name, [title], description || summarise(content), stripCode(content))
   );
 }
 
@@ -108,13 +124,7 @@ function createEntries(): SearchEntry[] {
 
   return [
     ...Object.entries(components).map(([name, { macroName, options }]) =>
-      createEntry(
-        'component',
-        name,
-        macroName,
-        `GOV.UK Frontend component (${macroName} Nunjucks macro)`,
-        flattenOptions(options)
-      )
+      createComponentEntry(name, macroName, options)
     ),
     ...createGuidanceEntries('pattern', getPatternData().patterns),
     ...createGuidanceEntries('style', getStyleData().styles)

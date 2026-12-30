@@ -77,6 +77,7 @@ describe('search_govuk', () => {
     ['date input', 'component', 'date-input'],
     ['govukDateInput', 'component', 'date-input'],
     ['text area', 'component', 'textarea'],
+    ['dropdown', 'component', 'select'],
     ['colour', 'style', 'colour']
   ];
 

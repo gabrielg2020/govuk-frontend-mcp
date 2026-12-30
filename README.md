@@ -10,8 +10,8 @@ An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System p
 
 Data is pulled from two independent sources, each with its own release cadence:
 
-- **Components** come from the [`govuk-frontend`](https://www.npmjs.com/package/govuk-frontend) npm package.
-- **Patterns and styles** come from the [`alphagov/govuk-design-system`](https://github.com/alphagov/govuk-design-system) GitHub repository, from the `main` branch by default.
+- **Component options and examples** come from the [`govuk-frontend`](https://www.npmjs.com/package/govuk-frontend) npm package.
+- **Component guidance, patterns and styles** come from the [`alphagov/govuk-design-system`](https://github.com/alphagov/govuk-design-system) GitHub repository, from the `main` branch by default.
 
 These are separate projects with separate versioning — do not expect a single version number to describe both.
 
@@ -25,7 +25,7 @@ Models can call these by themselves to look things up:
 ## Available resources
 
 - `govuk://components` — list all components
-- `govuk://component/{name}` — get a specific component (macro signature, options, examples)
+- `govuk://component/{name}` — get a specific component (guidance, macro import, options, examples)
 - `govuk://patterns` — list all Design System patterns
 - `govuk://pattern/{name}` — get a specific pattern
 - `govuk://styles` — list all Design System styles
@@ -47,10 +47,10 @@ The build step compiles TypeScript using the data committed in `src/data/`, so i
 ## Refreshing the data
 
 ```bash
-npm run build:all-data   # refresh components, patterns and styles in src/data/
+npm run build:all-data   # refresh components, patterns, styles and component guidance in src/data/
 ```
 
-This uses the `govuk-frontend` version in `node_modules` and the `main` branch of `govuk-design-system`, so run `npm ci` first. Patterns and styles need network access. Review and commit the changes to `src/data/`, then run `npm run build`.
+This uses the `govuk-frontend` version in `node_modules` and the `main` branch of `govuk-design-system`, so run `npm ci` first. Everything except the components needs network access. Review and commit the changes to `src/data/`, then run `npm run build`.
 
 If any page or component cannot be fetched or processed, the command stops with an error that names each one, and leaves that data file unchanged. Files refreshed earlier in the same run keep their new data.
 
@@ -62,6 +62,7 @@ If any page or component cannot be fetched or processed, the command stops with 
 npm run build:data -- 6.1.0       # build components from govuk-frontend@6.1.0
 npm run build:patterns -- v5      # fetch patterns from the v5 branch
 npm run build:styles -- v5        # fetch styles from the v5 branch
+npm run build:component-guidance -- v5   # fetch component guidance from the v5 branch
 ```
 
 `build:data` installs the requested version with `npm install --no-save --no-package-lock`, so your `package.json` is not modified. Run `npm ci` afterwards to go back to the pinned version.

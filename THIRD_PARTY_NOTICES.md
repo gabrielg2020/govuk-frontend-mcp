@@ -32,7 +32,7 @@ SOFTWARE.
 
 ## GOV.UK Design System
 
-Pattern and style guidance comes from [`alphagov/govuk-design-system`](https://github.com/alphagov/govuk-design-system), under [this licence](https://github.com/alphagov/govuk-design-system/blob/main/LICENSE):
+Component, pattern and style guidance comes from [`alphagov/govuk-design-system`](https://github.com/alphagov/govuk-design-system), under [this licence](https://github.com/alphagov/govuk-design-system/blob/main/LICENSE):
 
 ```text
 MIT License

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { getComponentData, getPatternData, getStyleData } from '../utils/tool-helpers.js';
+import { getComponentData, getComponentGuidanceData, getPatternData, getStyleData } from '../utils/tool-helpers.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(
@@ -10,6 +10,7 @@ const pkg = JSON.parse(
 
 export function handleVersionGet() {
   const componentData = getComponentData();
+  const guidanceData = getComponentGuidanceData();
   const patternData = getPatternData() as { version?: string; branch?: string; commit?: string };
   const styleData = getStyleData() as { version?: string; branch?: string; commit?: string };
 
@@ -18,6 +19,11 @@ export function handleVersionGet() {
     components: {
       source: 'govuk-frontend npm package',
       version: componentData.version
+    },
+    componentGuidance: {
+      source: 'alphagov/govuk-design-system',
+      branch: guidanceData.branch,
+      commit: guidanceData.commit
     },
     patterns: {
       source: 'alphagov/govuk-design-system',

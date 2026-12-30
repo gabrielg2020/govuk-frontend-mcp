@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import componentData from '../src/data/components.json' with { type: 'json' };
+import guidanceData from '../src/data/component-guidance.json' with { type: 'json' };
 import patternData from '../src/data/patterns.json' with { type: 'json' };
 import styleData from '../src/data/styles.json' with { type: 'json' };
 import { handleComponentList } from '../src/resources/list-components.js';
@@ -10,6 +11,8 @@ import { handleStyleList } from '../src/resources/list-styles.js';
 const LISTS = { components: handleComponentList, patterns: handlePatternList, styles: handleStyleList };
 const VERSION_DETAILS: string[] = [
   componentData.version,
+  guidanceData.branch,
+  guidanceData.commit,
   patternData.branch,
   patternData.commit,
   styleData.branch,

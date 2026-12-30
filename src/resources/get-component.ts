@@ -1,5 +1,7 @@
 import { findEntry } from '../utils/lookup.js';
-import { getComponentData } from '../utils/tool-helpers.js';
+import { extractCode, nestHeadings } from '../utils/markdown.js';
+import { getComponentData, getComponentGuidance } from '../utils/tool-helpers.js';
+import type { ComponentOption } from '../utils/tool-helpers.js';
 
 function formatOptions(options: any[], indent = 0): string {
   return options.map(opt => {
@@ -17,10 +19,15 @@ function formatOptions(options: any[], indent = 0): string {
   }).join('\n');
 }
 
+type ComponentExample = {
+  name: string;
+  code: string;
+};
+
 type ExampleSource = {
   macroName: string;
   importPath: string;
-  examples: { name: string; code: string }[];
+  examples: ComponentExample[];
 };
 
 export function formatExamples({ macroName, importPath, examples }: ExampleSource): string {
@@ -36,6 +43,30 @@ export function formatExamples({ macroName, importPath, examples }: ExampleSourc
   ].join('\n');
 }
 
+function listOptionNames(options: ComponentOption[]): string[] {
+  return options.flatMap(({ name, params }) => [name, ...listOptionNames(params ?? [])]);
+}
+
+function usesOption(code: string, name: string): boolean {
+  return new RegExp(`(?<![\\w-])${name}: `).test(code);
+}
+
+// Guidance examples come with advice, so another example only helps if it uses an option not shown yet
+export function selectExtraExamples(
+  examples: ComponentExample[],
+  options: ComponentOption[],
+  guidance: string
+): ComponentExample[] {
+  const names = [...new Set(listOptionNames(options))];
+  let shownCode = extractCode(guidance);
+
+  return examples.filter(({ code }) => {
+    const isNew = names.some(name => usesOption(code, name) && !usesOption(shownCode, name));
+    if (isNew) shownCode += `\n${code}`;
+    return isNew;
+  });
+}
+
 export function handleComponentGet(name: string) {
   if (!name || typeof name !== 'string') {
     throw new Error('Component name is required and must be a string');
@@ -48,15 +79,24 @@ export function handleComponentGet(name: string) {
     throw new Error(`Component "${name}" is missing required data (options or examples)`);
   }
 
+  const guidance = getComponentGuidance(key)?.content;
+  const examples = guidance
+    ? selectExtraExamples(component.examples, component.options, guidance)
+    : component.examples;
+
   const content = [
     `## ${component.macroName}`,
     `Import: {% from "${component.importPath}" import ${component.macroName} %}`,
     '',
+    ...(guidance
+      ? ['### Guidance', '', nestHeadings(guidance)]
+      : ['The GOV.UK Design System has no guidance page for this component.']),
+    '',
     '### Options',
     formatOptions(component.options),
-    '',
-    '### Examples',
-    formatExamples(component)
+    ...(guidance && examples.length === 0
+      ? []
+      : ['', guidance ? '### More examples' : '### Examples', formatExamples({ ...component, examples })])
   ].join('\n');
 
   return {
