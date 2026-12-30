@@ -36,7 +36,7 @@ src/
 ├── utils/
 │   ├── tool-helpers.ts         # Data access and tool responses
 │   ├── lookup.ts               # Finds an entry by name, with not-found errors
-│   ├── guidance-pages.ts       # Maps component names to guidance page names
+│   ├── guidance-pages.ts       # Guidance page names and links
 │   └── markdown.ts             # Code block and heading helpers
 └── data/                       # Generated JSON (don't edit)
 

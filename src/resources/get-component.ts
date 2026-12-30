@@ -1,3 +1,4 @@
+import { formatSource, getGuidancePageName } from '../utils/guidance-pages.js';
 import { findEntry } from '../utils/lookup.js';
 import { extractCode, nestHeadings } from '../utils/markdown.js';
 import { getComponentData, getComponentGuidance } from '../utils/tool-helpers.js';
@@ -92,6 +93,7 @@ export function handleComponentGet(name: string) {
 
   const content = [
     `## ${component.macroName}`,
+    ...(guidance ? [formatSource('components', getGuidancePageName(key))] : []),
     `Import: {% from "${component.importPath}" import ${component.macroName} %}`,
     '',
     ...(guidance

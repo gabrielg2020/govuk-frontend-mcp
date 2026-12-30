@@ -1,3 +1,4 @@
+import { formatSource } from '../utils/guidance-pages.js';
 import { findEntry } from '../utils/lookup.js';
 import { getStyleData, getComponentData } from '../utils/tool-helpers.js';
 
@@ -51,6 +52,7 @@ export function handleStyleGet(name: string) {
 
   const parts = [
     `## ${style.title}`,
+    formatSource('styles', key),
     style.description,
     '',
     'theme' in style && style.theme ? `Theme: ${style.theme}` : '',
