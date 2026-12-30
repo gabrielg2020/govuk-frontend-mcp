@@ -70,6 +70,16 @@ The data scripts send `GITHUB_TOKEN`, if set, to `api.github.com` only. They exi
 
 Register new tools from `src/index.ts` with a `register...(server)` function exported from `src/tools/`.
 
+## Releasing
+
+Release Please keeps a release PR open with the next version and `CHANGELOG.md`. Merging it creates the tag and GitHub release, then publishes to npm through trusted publishing (`.github/workflows/release-please.yml`). Don't bump the version or edit `CHANGELOG.md` by hand.
+
+- `feat`, `fix`, `perf`, `revert` and breaking changes appear in the changelog. Other types are hidden and don't trigger a release
+- Below 1.0.0, features and breaking changes bump the minor version, and fixes the patch version
+- To choose a version, such as 1.0.0, squash-merge a PR with exactly one commit whose message ends with a `Release-As: 1.0.0` footer. The footer is ignored in a PR with several commits
+- If publishing fails, fix the cause and re-run only the `publish` job, within 30 days. Re-running all jobs skips publishing, because the release already exists
+- npm matches the workflow filename, so renaming `release-please.yml` means adding a new trusted publisher
+
 ## Adding a New Resource
 
 **1. Create `src/resources/my-resource.ts`:**
