@@ -6,6 +6,34 @@ An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System p
 
 > **Note:** This is an unofficial, third-party tool and is not affiliated with or endorsed by GOV.UK or the UK Government.
 
+## Setup
+
+You need Node.js 22.12 or later. There is nothing to clone or build: `npx` downloads the published package and runs it.
+
+For Claude Code, run:
+
+```bash
+claude mcp add govuk-frontend -- npx -y govuk-frontend-mcp
+```
+
+For other MCP clients, add the server to the client's config file (for Claude Desktop this is `claude_desktop_config.json`; many other clients use the same shape), then restart the client:
+
+```json
+{
+  "mcpServers": {
+    "govuk-frontend": {
+      "command": "npx",
+      "args": ["-y", "govuk-frontend-mcp"]
+    }
+  }
+}
+```
+
+Then try asking:
+
+- "Build a GOV.UK page in Nunjucks that asks for a date of birth, with an error message."
+- "Which GOV.UK Design System pattern should I use to ask for an address?"
+
 ## What's covered
 
 Data is pulled from two independent sources, each with its own release cadence:
@@ -17,7 +45,7 @@ These are separate projects with separate versioning — do not expect a single 
 
 ## Available tools
 
-Models can call these by themselves to look things up:
+Models can call these by themselves to look things up. The tools need version 0.2.0 or later; earlier versions only have resources.
 
 - `search_govuk` — search components, patterns and styles by keyword. Takes a `query` and returns up to five matches, best first.
 - `get_govuk` — get one component, pattern or style. Takes a `type` (`component`, `pattern` or `style`) and a `name`, and returns the same text as the matching resource.
@@ -35,16 +63,42 @@ Models can call these by themselves to look things up:
 
 Sass design tokens, component JavaScript behaviours and GOV.UK Service Manual content are out of scope.
 
-## Setup
+## Development
 
-You need Node.js 22.12 or later.
+To run the server from a checkout, using Node.js 22.12 or later:
 
 ```bash
+git clone https://github.com/gabrielg2020/govuk-frontend-mcp.git
+cd govuk-frontend-mcp
 npm install
 npm run build
 ```
 
 The build step compiles TypeScript using the data committed in `src/data/`, so it needs no network access. Run it before starting the server.
+
+To use your checkout in an MCP client, set `command` to `node` and `args` to the absolute path of the compiled server:
+
+```json
+{
+  "mcpServers": {
+    "govuk-frontend": {
+      "command": "node",
+      "args": ["/absolute/path/to/govuk-frontend-mcp/dist/index.js"]
+    }
+  }
+}
+```
+
+### Other commands
+
+```bash
+npm run dev         # run the server with tsx, no build step
+npm run start       # run the compiled server from dist/
+npm run typecheck   # type-check src/, scripts/ and test/ without emitting
+npm test            # run the tests, including a smoke test of the server over stdio
+```
+
+CI runs the type-check, tests and build on every pull request and push to `main`. Publishing to npm runs the same steps first. Both use the committed data rather than refetching it.
 
 ## Refreshing the data
 
@@ -80,34 +134,6 @@ npm run build:component-guidance -- v5   # fetch component guidance from the v5 
 `build:data` installs the requested version with `npm install --no-save --no-package-lock`, so your `package.json` is not modified. Run `npm ci` afterwards to go back to the pinned version.
 
 Heads-up: the `--` separator before the argument is required. Without it, npm swallows the value and the script never sees it.
-
-## MCP client configuration
-
-Add the server to your MCP client's config file (for Claude Desktop this is `claude_desktop_config.json`; other clients use the same shape):
-
-```json
-{
-  "mcpServers": {
-    "govuk-frontend": {
-      "command": "node",
-      "args": ["/absolute/path/to/govuk-frontend-mcp/dist/index.js"]
-    }
-  }
-}
-```
-
-Replace the path with the absolute path to `dist/index.js` in your checkout. Restart your client after saving.
-
-## Other commands
-
-```bash
-npm run dev         # run the server with tsx, no build step
-npm run start       # run the compiled server from dist/
-npm run typecheck   # type-check src/, scripts/ and test/ without emitting
-npm test            # run the tests, including a smoke test of the server over stdio
-```
-
-CI runs the type-check, tests and build on every pull request and push to `main`. Publishing to npm runs the same steps first. Both use the committed data rather than refetching it.
 
 ## Licence
 

@@ -35,12 +35,6 @@ export function createSuccessResponse(text: string): ToolResponse {
   };
 }
 
-export function validateComponentData(): void {
-  if (!data || !data.components) {
-    throw new Error('Component data not loaded or invalid');
-  }
-}
-
 export function getComponentData() {
   return data;
 }
@@ -54,36 +48,10 @@ export function getComponentGuidance(componentName: string): ComponentGuidance |
   return pages[getGuidancePageName(componentName)];
 }
 
-export function validatePatternData(): void {
-  if (!patternData || !patternData.patterns) {
-    throw new Error('Pattern data not loaded or invalid');
-  }
-}
-
 export function getPatternData() {
   return patternData;
 }
 
-export function validateStyleData(): void {
-  if (!styleData || !styleData.styles) {
-    throw new Error('Style data not loaded or invalid');
-  }
-}
-
 export function getStyleData() {
   return styleData;
-}
-
-export function withErrorHandling<T extends any[], R>(
-  handler: (...args: T) => Promise<ToolResponse>
-): (...args: T) => Promise<ToolResponse> {
-  return async (...args: T): Promise<ToolResponse> => {
-    try {
-      validateComponentData();
-      return await handler(...args);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : 'Unknown error';
-      return createErrorResponse(`Error: ${message}`);
-    }
-  };
 }

@@ -129,7 +129,7 @@ if (Object.keys(components).length === 0) {
 
 function resolveComponentParams(options: MacroOption[]): MacroOption[] {
   return options.map(option => {
-    if ((option as any).isComponent === true && !option.params) {
+    if (option.isComponent === true && !option.params) {
       const referencedName = option.name.replace(/([A-Z])/g, '-$1').toLowerCase();
       const referenced = components[referencedName];
       if (referenced) {
