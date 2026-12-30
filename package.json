@@ -46,14 +46,14 @@
     "url": "https://github.com/gabrielg2020/govuk-frontend-mcp/issues"
   },
   "engines": {
-    "node": ">=18.20"
+    "node": ">=22.12"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^25.9.13",
+    "@types/node": "~22.12.0",
     "govuk-frontend": "^6.6.0",
     "tsx": "^4.23.18",
     "typescript": "^6.0.3"
