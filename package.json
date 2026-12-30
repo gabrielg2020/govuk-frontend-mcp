@@ -4,7 +4,8 @@
   "description": "An MCP server that exposes GOV.UK Frontend components and GOV.UK Design System patterns and styles as resources.",
   "main": "dist/index.js",
   "files": [
-    "dist"
+    "dist",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "bin": {
     "govuk-frontend-mcp": "dist/index.js"
