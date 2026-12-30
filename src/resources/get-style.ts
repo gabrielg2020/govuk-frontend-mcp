@@ -2,50 +2,43 @@ import { findEntry } from '../utils/lookup.js';
 import { getStyleData, getComponentData } from '../utils/tool-helpers.js';
 
 const BLOCK_ANNOTATIONS: Record<string, string> = {
-  head: 'Add custom <meta> tags, additional CSS, or other <head> content here',
-  pageTitle: 'Override the full <title> element — defaults to "GOV.UK"',
-  bodyStart: 'Insert content immediately after the opening <body> tag',
-  skipLink: 'Override the skip to main content link — rarely needed',
-  cookieBanner: 'Add a cookie banner above the header',
-  header: 'Wraps the entire <header> element — prefer govukHeader for component-only changes',
-  govukHeader: 'Override the govukHeader component only, without affecting the <header> element',
-  govukServiceNavigation: 'Override the service navigation — set serviceName/serviceUrl variables instead if possible',
-  main: 'Wraps the <main> element and the width container — prefer content block for page content',
-  container: 'Wraps the govuk-width-container div — use instead of main when you need to control the container',
-  beforeContent: 'Add back links, breadcrumbs, or phase banners before the main content area',
-  content: 'Your page content goes here — this is the block you will use most',
-  footer: 'Wraps the entire <footer> element — prefer govukFooter for component-only changes',
-  govukFooter: 'Override the govukFooter component only',
-  bodyEnd: 'Insert content immediately before the closing </body> tag — for analytics scripts etc',
+  pageTitle: 'Text inside <title>, not the element itself; set `pageTitleLang` for its lang attribute',
+  head: 'Extra <head> content, such as stylesheets and <meta> tags',
+  headIcons: 'Replaces all the icon links and the web manifest link',
+  bodyStart: 'Before the skip link and header; use for a cookie banner',
+  govukSkipLink: 'Replaces the skip link, which targets #main-content',
+  skipLink: 'Deprecated, use govukSkipLink',
+  header: 'Replaces the whole <header> element and the blocks inside it',
+  headerStart: 'Start of <header>, before the GOV.UK header',
+  govukHeader: 'Replaces only the GOV.UK header component',
+  govukServiceNavigation: 'Rendered only if `serviceName` is set, linked if `serviceUrl` is too; override to add navigation items',
+  headerEnd: 'End of <header>, after the service navigation; use for a phase banner',
+  container: 'Replaces the width container and everything in it, including <main>',
+  containerStart: 'Inside the width container, before <main>; use for back links and breadcrumbs',
+  beforeContent: 'Deprecated, use containerStart',
+  main: 'Replaces the <main> element but not its width container; keep id="main-content" for the skip link',
+  content: 'Page content, inside <main>; the block most pages need',
+  containerEnd: 'Inside the width container, after <main>',
+  footer: 'Replaces the whole <footer> element and the blocks inside it',
+  footerStart: 'Start of <footer>, before the GOV.UK footer',
+  govukFooter: 'Replaces only the GOV.UK footer component',
+  footerEnd: 'End of <footer>, after the GOV.UK footer',
+  bodyEnd: 'Just before </body>; use for scripts'
 };
 
-const TEMPLATE_VARIABLES = `
-{# ─── Template variables ────────────────────────────────────────────────────
-   Set these with {% set %} in your extending template:
-
-   serviceName    string   Displays the service name in the header and
-                           automatically adds a Service Navigation component
-   serviceUrl     string   URL for the service name link in the header
-   htmlLang       string   Language of the page — defaults to "en"
-   htmlClasses    string   Additional classes on the <html> element
-   bodyClasses    string   Additional classes on the <body> element
-   mainClasses    string   Additional classes on the <main> element
-   containerClasses string Additional classes on the width container
-   themeColor     string   Browser theme colour (meta name="theme-color")
-   assetUrl       string   Base URL for GOV.UK Frontend assets
-   cspNonce       string   CSP nonce for inline scripts
-─────────────────────────────────────────────────────────────────────────── #}
-`;
-
+// Notes go on their own line above the block's line: a block can start mid-line, as pageTitle does inside <title>.
 function annotateTemplate(template: string): string {
-  let annotated = template;
-  for (const [block, description] of Object.entries(BLOCK_ANNOTATIONS)) {
-    annotated = annotated.replace(
-      new RegExp(`(\\{%[-\\s]*block ${block}\\s*[-\\s]*%\\})`, 'g'),
-      `{# ${description} #}\n$1`
-    );
-  }
-  return annotated;
+  return template
+    .split('\n')
+    .flatMap((line: string): string[] => {
+      const indent = line.slice(0, line.length - line.trimStart().length);
+      const notes = [...line.matchAll(/\{%-?\s*block\s+(\w+)/g)]
+        .map(([, block]) => block)
+        .filter(block => block in BLOCK_ANNOTATIONS)
+        .map(block => `${indent}{# ${block}: ${BLOCK_ANNOTATIONS[block]} #}`);
+      return [...notes, line];
+    })
+    .join('\n');
 }
 
 export function handleStyleGet(name: string) {
@@ -73,7 +66,7 @@ export function handleStyleGet(name: string) {
       parts.push(
         '',
         '### Annotated template',
-        TEMPLATE_VARIABLES,
+        '',
         '```nunjucks',
         annotated,
         '```'
