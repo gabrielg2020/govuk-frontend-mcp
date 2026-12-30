@@ -27,7 +27,6 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Check the compiled server responds
-        run: |
-          echo '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"0.0.0"}}}' \
-            | timeout 30 node dist/index.js \
-            | grep '"serverInfo"'
+        run: node --import tsx --test test/protocol.test.ts
+        env:
+          SERVER_ENTRY: dist/index.js

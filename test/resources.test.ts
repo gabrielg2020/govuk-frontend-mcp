@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { Client } from '@modelcontextprotocol/client';
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import pkg from '../package.json' with { type: 'json' };
 import componentData from '../src/data/components.json' with { type: 'json' };
 import guidanceData from '../src/data/component-guidance.json' with { type: 'json' };

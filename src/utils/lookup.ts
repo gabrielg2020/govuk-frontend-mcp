@@ -1,5 +1,7 @@
 type EntryLabel = 'Component' | 'Pattern' | 'Style';
 
+export class EntryNotFoundError extends Error {}
+
 export function decodeUriName(name: string): string {
   try {
     return decodeURIComponent(name);
@@ -22,7 +24,7 @@ export function findEntry<T extends object>(
   const allNames = Object.keys(entries);
   const close = allNames.filter(k => k.includes(key) || key.includes(k));
 
-  throw new Error(close.length
+  throw new EntryNotFoundError(close.length
     ? `${label} "${name}" not found. Did you mean: ${close.join(', ')}?`
     : `${label} "${name}" not found. Available ${label.toLowerCase()}s: ${allNames.join(', ')}`);
 }

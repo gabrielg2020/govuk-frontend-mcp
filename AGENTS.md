@@ -77,6 +77,8 @@ After `build:data` with a version, run `npm ci` to go back to the pinned version
 
 ## Server behaviour
 
+- `serveStdio` supports clients on the 2026-07-28 MCP specification and on older versions. `createServer` runs once as a startup check, then again when a client connects, so keep it free of side effects
+- `registerEntries` turns the not-found errors from `findEntry` into the invalid params error (`-32602`) that the specification requires. Any other error in a resource handler becomes an internal error
 - `get_govuk` reuses the resource handlers, so change formatting there
 - Look entries up by name with `findEntry` from `src/utils/lookup.ts`
 - Errors thrown in resource handlers are returned to the client automatically. `get_govuk` catches them and returns an error result
@@ -87,14 +89,14 @@ After `build:data` with a version, run `npm ci` to go back to the pinned version
 
 ## Adding a tool
 
-Export a `register...(server)` function from a new file in `src/tools/`, and call it from `src/index.ts`.
+Export a `register...(server)` function from a new file in `src/tools/`, and call it from `createServer` in `src/index.ts`.
 
 ## Adding a resource
 
 **1. Create `src/resources/my-resource.ts`:**
 
 ```typescript
-import type { ReadResourceResult } from '@modelcontextprotocol/sdk/types.js';
+import type { ReadResourceResult } from '@modelcontextprotocol/server';
 import { getComponentData } from '../utils/tool-helpers.js';
 
 export function handleMyResource(): ReadResourceResult {
@@ -112,7 +114,7 @@ export function handleMyResource(): ReadResourceResult {
 }
 ```
 
-**2. Register it in `src/index.ts`, next to the other resources:**
+**2. Register it in `createServer` in `src/index.ts`, next to the other resources:**
 
 ```typescript
 import { handleMyResource } from './resources/my-resource.js';
@@ -132,7 +134,7 @@ For a resource with a `{name}` in its URI, see `registerEntries` in `src/index.t
 
 ## CI and the weekly refresh
 
-`.github/workflows/ci.yml` runs `typecheck`, `test` and `build` on the minimum supported and current LTS Node versions, then checks that the compiled server responds. `prepublishOnly` runs the same three scripts, so releases contain the committed data.
+`.github/workflows/ci.yml` runs `typecheck`, `test` and `build` on the minimum supported and current LTS Node versions, then runs `test/protocol.test.ts` against the compiled server, by setting `SERVER_ENTRY`. `prepublishOnly` runs the same three scripts, so releases contain the committed data.
 
 `.github/workflows/refresh-data.yml` refreshes the data weekly and opens or updates one pull request from `feat/refresh-design-system-data`. Each refresh rebuilds that branch, so do not add commits to it. The workflow owns `govuk-frontend` updates within the current major version, because the package and `components.json` must change together.
 

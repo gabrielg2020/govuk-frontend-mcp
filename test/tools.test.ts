@@ -1,16 +1,15 @@
 import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
-import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
+import { Client } from '@modelcontextprotocol/client';
+import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 
 type ToolOutput = { text: string; isError: boolean };
 
 const client = new Client({ name: 'test-client', version: '0.0.0' });
 
 async function callTool(name: string, args: Record<string, string>): Promise<ToolOutput> {
-  const result = CallToolResultSchema.parse(await client.callTool({ name, arguments: args }));
+  const result = await client.callTool({ name, arguments: args });
   const [content] = result.content;
   assert.equal(content.type, 'text');
   return { text: content.text, isError: result.isError ?? false };

@@ -1,5 +1,4 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import type { CallToolResult, McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { searchGovuk } from '../services/search.js';
 import { createSuccessResponse } from '../utils/tool-helpers.js';
@@ -28,10 +27,10 @@ export function registerSearchGovuk(server: McpServer): void {
     {
       title: 'Search GOV.UK Frontend and Design System',
       description: 'Search GOV.UK Frontend components and GOV.UK Design System patterns and styles by keyword. Use this before writing GOV.UK Nunjucks markup or designing a GOV.UK page, to find which component, pattern or style fits and its exact name for get_govuk.',
-      inputSchema: {
+      inputSchema: z.object({
         query: z.string().trim().min(1)
           .describe('Keywords for what you need, such as "date input" or "address postcode"')
-      },
+      }),
       annotations: { readOnlyHint: true, openWorldHint: false }
     },
     ({ query }): CallToolResult => handleSearch(query)
