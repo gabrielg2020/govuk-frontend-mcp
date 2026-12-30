@@ -1,20 +1,21 @@
+import { getEntrySummaries } from '../services/catalogue.js';
 import { getPatternData } from '../utils/tool-helpers.js';
 
 export function handlePatternList() {
   const data = getPatternData();
-  const names = Object.keys(data.patterns);
+  const summaries = getEntrySummaries('pattern');
 
-  if (names.length === 0) {
+  if (summaries.length === 0) {
     throw new Error('No patterns found. Run `npm run build:patterns` to generate pattern data.');
   }
 
   const grouped: Record<string, string[]> = {};
 
-  for (const name of names) {
+  for (const { name, description } of summaries) {
     const pattern = data.patterns[name as keyof typeof data.patterns];
     const theme = ('theme' in pattern ? pattern.theme : undefined) || 'Unthemed';
     if (!grouped[theme]) grouped[theme] = [];
-    grouped[theme].push(`- ${name} — ${pattern.description}`);
+    grouped[theme].push(`- ${name} — ${description}`);
   }
 
   const themed = Object.entries(grouped)
@@ -27,7 +28,7 @@ export function handlePatternList() {
     : '';
 
   const content = [
-    `GOV.UK Design System Patterns - ${names.length} patterns:`,
+    `GOV.UK Design System Patterns - ${summaries.length} patterns:`,
     '',
     themed + unthemed
   ].join('\n');

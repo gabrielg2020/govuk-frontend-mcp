@@ -4,7 +4,7 @@ import { z } from 'zod';
 import { handleComponentGet } from '../resources/get-component.js';
 import { handlePatternGet } from '../resources/get-pattern.js';
 import { handleStyleGet } from '../resources/get-style.js';
-import type { EntryType } from '../services/search.js';
+import type { EntryType } from '../services/catalogue.js';
 import { createErrorResponse, createSuccessResponse } from '../utils/tool-helpers.js';
 
 const HANDLERS = {
