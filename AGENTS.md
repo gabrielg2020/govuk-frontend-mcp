@@ -6,7 +6,7 @@ MCP server exposing GOV.UK Frontend components and GOV.UK Design System patterns
 
 Follow the [AI code of conduct](AI_CODE_OF_CONDUCT.md). A human must check and test every change before it is merged.
 
-You are not that human. You can run commands and report the results, but you cannot do the human check or the human test. Never say or imply that either was done, including in commit messages and pull requests. Tell the person what they still need to check and test.
+You are not that human. You can run commands and report the results, but you cannot do the human check or the human test. Never say or imply that either was done, including in commit messages and pull requests. Tell the person what they still need to check and test. Leave the checkboxes in the pull request template unticked.
 
 ## Before you finish
 
