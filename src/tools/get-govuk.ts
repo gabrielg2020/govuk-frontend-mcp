@@ -26,7 +26,7 @@ export function registerGetGovuk(server: McpServer): void {
     'get_govuk',
     {
       title: 'Get a GOV.UK component, pattern or style',
-      description: 'Get the full details of one GOV.UK Frontend component (macro import, options and example) or one GOV.UK Design System pattern or style (guidance). Use this before writing GOV.UK Nunjucks markup, so that macro names and options are correct. Use search_govuk first if you do not know the exact name.',
+      description: 'Get the full details of one GOV.UK Frontend component (guidance, macro import, options and examples) or one GOV.UK Design System pattern or style (guidance). Use this before writing GOV.UK Nunjucks markup, so that macro names and options are correct. Use search_govuk first if you do not know the exact name.',
       inputSchema: {
         type: z.enum(['component', 'pattern', 'style'])
           .describe('Whether the name is a component, pattern or style'),

@@ -1,6 +1,21 @@
 import data from '../data/components.json' with { type: "json" }
+import guidanceData from '../data/component-guidance.json' with { type: "json" }
 import patternData from '../data/patterns.json' with { type: "json" }
 import styleData from '../data/styles.json' with { type: "json" }
+import { getGuidancePageName } from './guidance-pages.js';
+
+export type ComponentOption = {
+  name: string;
+  description: string;
+  params?: ComponentOption[];
+};
+
+export type ComponentGuidance = {
+  title: string;
+  description: string;
+  content: string;
+  aliases?: string;
+};
 
 type ToolResponse = {
   content: Array<{ type: 'text'; text: string }>;
@@ -28,6 +43,15 @@ export function validateComponentData(): void {
 
 export function getComponentData() {
   return data;
+}
+
+export function getComponentGuidanceData() {
+  return guidanceData;
+}
+
+export function getComponentGuidance(componentName: string): ComponentGuidance | undefined {
+  const pages: Record<string, ComponentGuidance> = guidanceData.components;
+  return pages[getGuidancePageName(componentName)];
 }
 
 export function validatePatternData(): void {

@@ -11,7 +11,10 @@ src/
 ├── tools/                # One file per tool - schema, handler, registration
 ├── services/search.ts    # Search and ranking, independent of the transport
 ├── utils/tool-helpers.ts # Shared utilities
+├── utils/guidance-pages.ts # Maps components to guidance pages with a different name
+├── utils/markdown.ts     # Code block and heading helpers for guidance
 ├── data/components.json  # Generated data (don't edit)
+├── data/component-guidance.json # Generated data (don't edit)
 ├── data/patterns.json    # Generated data (don't edit)
 └── data/styles.json      # Generated data (don't edit)
 
@@ -19,10 +22,12 @@ test/                     # node:test tests, run against the server over stdio
 
 scripts/component-examples.ts # Selects and formats component examples from govuk-frontend fixtures
 scripts/component-options.ts  # Parses and validates component macro options
-scripts/guidance-content.ts   # Fetches and renders the examples, tables and notices in design system pages, for patterns and styles
+scripts/guidance-content.ts   # Fetches and renders the examples, tables and notices in design system pages
+scripts/guidance-builder.ts   # Shared fetch, parse and write flow for the three guidance scripts
 scripts/build-data.ts     # Extracts data from govuk-frontend package
 scripts/build-patterns.ts # Fetches pattern data from GitHub (alphagov/govuk-design-system, main branch)
 scripts/build-styles.ts   # Fetches style data from GitHub (alphagov/govuk-design-system, main branch)
+scripts/build-component-guidance.ts # Fetches component guidance from GitHub (alphagov/govuk-design-system, main branch)
 ```
 
 ## Commands
@@ -32,7 +37,8 @@ npm run clean                         # Remove the dist/ directory
 npm run build:data -- <version>       # Extract component data from node_modules (optionally install govuk-frontend@<version> first, unsaved)
 npm run build:patterns -- <branch>    # Fetch pattern data from GitHub (defaults to main)
 npm run build:styles -- <branch>      # Fetch style data from GitHub (defaults to main)
-npm run build:all-data                # Refresh all three data files (build:data + build:patterns + build:styles, takes no arguments)
+npm run build:component-guidance -- <branch> # Fetch component guidance from GitHub (defaults to main)
+npm run build:all-data                # Refresh all four data files (runs the four scripts above, takes no arguments)
 npm run build                         # clean + compile TypeScript from the committed data, no network access
 npm run typecheck                     # Type-check src/, scripts/ and test/ without emitting
 npm test                              # Run the tests, including smoke tests of the server over stdio
@@ -48,7 +54,7 @@ The data scripts exit with an error that names every page or component that is m
 ## Available Resources
 
 - `govuk://components` - List all available components
-- `govuk://component/{name}` - Get specific component details
+- `govuk://component/{name}` - Get a component's guidance, options and examples
 - `govuk://patterns` - List all available Design System patterns
 - `govuk://pattern/{name}` - Get specific pattern guidance
 - `govuk://styles` - List all available Design System styles
@@ -120,6 +126,8 @@ npm run build
 ## Utilities (`src/utils/tool-helpers.ts`)
 
 - **`getComponentData()`** - Returns `{ version, components, pageTemplate }`
+- **`getComponentGuidanceData()`** - Returns `{ version, branch, commit, components }`, keyed by guidance page name
+- **`getComponentGuidance(name)`** - Returns the guidance page for a component, or `undefined` if it has none
 - **`getPatternData()`** - Returns `{ version, patterns }`
 - **`getStyleData()`** - Returns `{ version, styles }`
 
@@ -129,8 +137,10 @@ npm run build
 - Component lookup needs type assertion: `data.components[name as keyof typeof data.components]`
 - `components.json` is generated - run `npm run build:data` to regenerate
 - `patterns.json` is generated - run `npm run build:patterns` to regenerate (requires network access)
-- Pattern and style data is fetched from the `main` branch of `alphagov/govuk-design-system`
+- `component-guidance.json` is generated - run `npm run build:component-guidance` to regenerate (requires network access). It lists components without a guidance page and pages without a component; add renamed pages to `src/utils/guidance-pages.ts`
+- Component guidance, pattern and style data is fetched from the `main` branch of `alphagov/govuk-design-system`
 - `styles.json` is generated - run `npm run build:styles` to regenerate (requires network access)
-- Pattern and style examples come from the design system's own example files. A repeated example is shown once, and one that is too long or has no code becomes a link. A failed example fetch fails the build
-- Search ignores fenced code in patterns and styles, so example code does not affect ranking
+- Component text shows guidance first. An example from the fixtures is only added if it uses an option that no example above it uses
+- Guidance examples come from the design system's own example files. A repeated example is shown once, and one that is too long or has no code becomes a link. A failed example fetch fails the build
+- Search ignores fenced code in guidance, so example code does not affect ranking
 - Errors thrown in handlers will be returned to the client automatically

@@ -14,9 +14,8 @@ function fixture(name: string, options: Fixture['options'], extra: Partial<Fixtu
 
 describe('component text', () => {
   for (const component of Object.values(componentData.components)) {
-    it(`gives ${component.name} real examples or the fallback`, () => {
-      const { contents: [{ text }] } = handleComponentGet(component.name);
-      const section = text.slice(text.indexOf('### Examples'));
+    it(`formats real examples or the fallback for ${component.name}`, () => {
+      const section = formatExamples(component);
       assert.doesNotMatch(section, OLD_PLACEHOLDER);
 
       if (component.examples.length === 0) {
@@ -32,9 +31,9 @@ describe('component text', () => {
     });
   }
 
-  it('shows a real button example', () => {
-    const { contents: [{ text }] } = handleComponentGet('button');
-    assert.ok(text.includes('{{ govukButton({\n  text: "Save and continue"\n}) }}'), text);
+  it('shows every example when a component has no guidance', () => {
+    const { contents: [{ text }] } = handleComponentGet('label');
+    assert.ok(text.includes(`### Examples\n${formatExamples(componentData.components.label)}`), text);
   });
 
   it('says so when a component has no examples', () => {

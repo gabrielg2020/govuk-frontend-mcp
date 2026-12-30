@@ -12,6 +12,7 @@ import {
   renderHtmlTable,
   restoreContent
 } from '../scripts/guidance-content.js';
+import guidanceData from '../src/data/component-guidance.json' with { type: 'json' };
 import patternData from '../src/data/patterns.json' with { type: 'json' };
 import styleData from '../src/data/styles.json' with { type: 'json' };
 import { searchGovuk } from '../src/services/search.js';
@@ -40,8 +41,14 @@ const EXAMPLE_SOURCE = [
 const unchanged = (page: string): string => page;
 
 describe('generated guidance', () => {
-  for (const [name, { content }] of Object.entries({ ...patternData.patterns, ...styleData.styles })) {
-    it(`has restored content and balanced fences in ${name}`, () => {
+  const pages = Object.entries({
+    component: guidanceData.components,
+    pattern: patternData.patterns,
+    style: styleData.styles
+  }).flatMap(([type, entries]) => Object.entries(entries).map(([name, { content }]) => ({ type, name, content })));
+
+  for (const { type, name, content } of pages) {
+    it(`has restored content and balanced fences in the ${name} ${type}`, () => {
       assert.doesNotMatch(content, /\[Table:|\[Details:|\[Example: |@@RESTORED/);
 
       const fences = content.match(/^```.*$/gm) ?? [];

@@ -4,6 +4,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import pkg from '../package.json' with { type: 'json' };
 import componentData from '../src/data/components.json' with { type: 'json' };
+import guidanceData from '../src/data/component-guidance.json' with { type: 'json' };
 import patternData from '../src/data/patterns.json' with { type: 'json' };
 import styleData from '../src/data/styles.json' with { type: 'json' };
 
@@ -68,9 +69,15 @@ test('version resource reports the package version', async (): Promise<void> => 
 });
 
 test('version resource reports the design-system commits', async (): Promise<void> => {
-  const { patterns, styles } = JSON.parse(await readText('govuk://version')) as
-    Record<'patterns' | 'styles', { branch: string; commit: string }>;
+  const { componentGuidance, patterns, styles } = JSON.parse(await readText('govuk://version')) as
+    Record<'componentGuidance' | 'patterns' | 'styles', { source: string; branch: string; commit: string }>;
 
+  assert.deepEqual(componentGuidance, {
+    source: 'alphagov/govuk-design-system',
+    branch: guidanceData.branch,
+    commit: guidanceData.commit
+  });
+  assert.match(componentGuidance.commit, /^[0-9a-f]{40}$/);
   assert.match(patterns.commit, /^[0-9a-f]{40}$/);
   assert.match(styles.commit, /^[0-9a-f]{40}$/);
   assert.equal(patterns.commit, patternData.commit);
@@ -78,7 +85,8 @@ test('version resource reports the design-system commits', async (): Promise<voi
 });
 
 test('guidance has no leftover Nunjucks outside code samples', (): void => {
-  const entries = Object.entries({ ...patternData.patterns, ...styleData.styles });
+  const entries = [guidanceData.components, patternData.patterns, styleData.styles]
+    .flatMap(pages => Object.entries(pages));
 
   for (const [name, { content }] of entries) {
     const prose = content.replace(/^```[\s\S]*?^```/gm, '');
